@@ -67,7 +67,7 @@ export function MenuSemaine({ code, liste = true }: { code: string; liste?: bool
       {liste && (
         <div>
           <p className="text-zen-green-dark mb-3 text-lg font-bold">La liste de courses</p>
-          <ShoppingList result={r} />
+          <ShoppingList result={r} headingLevel="h3" />
           <PriceDisclaimer className="mt-3" />
         </div>
       )}

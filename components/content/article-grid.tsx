@@ -6,6 +6,8 @@ export function ArticleGrid({ articles }: { articles: Article[] }) {
     return <p className="text-zen-ink mt-8">Les premiers articles arrivent très bientôt.</p>;
   }
   return (
+    <>
+      <h2 className="sr-only">Les articles</h2>
     <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {articles.map((a) => (
         <li key={a.slug}>
@@ -13,5 +15,6 @@ export function ArticleGrid({ articles }: { articles: Article[] }) {
         </li>
       ))}
     </ul>
+    </>
   );
 }

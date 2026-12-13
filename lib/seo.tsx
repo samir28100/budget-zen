@@ -9,6 +9,7 @@ export function pageMetadata({
   type = "website",
   publishedTime,
   modifiedTime,
+  image = "/opengraph-image",
 }: {
   title: string;
   description: string;
@@ -16,6 +17,8 @@ export function pageMetadata({
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
+  /** Image de partage. Par défaut, celle du site (app/opengraph-image.tsx). */
+  image?: string;
 }): Metadata {
   return {
     title,
@@ -28,6 +31,7 @@ export function pageMetadata({
       type,
       siteName: site.name,
       locale: site.locale,
+      images: [{ url: image, width: 1200, height: 630 }],
       ...(type === "article" ? { publishedTime, modifiedTime } : {}),
     },
     twitter: { card: "summary_large_image", title, description },

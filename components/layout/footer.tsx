@@ -7,6 +7,7 @@ const columns = [
     links: [
       { href: "/", label: "Générateur de menus" },
       { href: "/conseils", label: "Conseils" },
+      { href: "/recettes", label: "Recettes" },
       { href: "/mon-budget-en-vrai", label: "Mon budget en vrai" },
     ],
   },

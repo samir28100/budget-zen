@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { catalog as defaultCatalog } from "./data";
+import { BUDGET_MAX, BUDGET_MIN, CHILD_PORTION } from "./constants";
 import { costPerServing } from "./cost";
 import { composeWeek, groupSlots, weekSlots, type Plan } from "./compose";
 import { allowedRecipes } from "./filter";
@@ -20,10 +21,7 @@ export { encodeInput, decodeInput } from "./code";
 export { randomSeed } from "./random";
 export { EXPRESS_MAX_MINUTES } from "./filter";
 
-export const BUDGET_MIN = 20;
-export const BUDGET_MAX = 120;
-/** Un enfant compte pour 0,6 portion adulte. */
-export const CHILD_PORTION = 0.6;
+export { BUDGET_MIN, BUDGET_MAX, CHILD_PORTION } from "./constants";
 const CHEAPEST_SEED = 20261213;
 
 export const DAY_LABELS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];

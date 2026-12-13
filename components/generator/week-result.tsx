@@ -19,6 +19,7 @@ interface Props {
 export function WeekResult({ result, actions, footer, headingLevel = "h2" }: Props) {
   const { input } = result;
   const Heading = headingLevel;
+  const Sub = headingLevel === "h1" ? "h2" : "h3";
   const mealCount = result.days.reduce((n, d) => n + d.meals.length, 0);
   const mealsLabel =
     input.meals.lunch && input.meals.dinner
@@ -66,9 +67,9 @@ export function WeekResult({ result, actions, footer, headingLevel = "h2" }: Pro
       </div>
 
       <section aria-labelledby="menu-semaine">
-        <h3 id="menu-semaine" className="text-2xl">
+        <Sub id="menu-semaine" className="text-2xl">
           Le menu
-        </h3>
+        </Sub>
         <p className="text-zen-gray mt-1 text-sm">
           Quantités pour {formatServings(result.servingsPerMeal)} par repas
           {input.children > 0 ? " (un enfant compte pour 0,6 portion)" : ""}. Touche un plat pour
@@ -97,15 +98,15 @@ export function WeekResult({ result, actions, footer, headingLevel = "h2" }: Pro
 
       <section aria-labelledby="liste-courses" className="grid gap-8 lg:grid-cols-[1fr_22rem]">
         <div>
-          <h3 id="liste-courses" className="text-2xl">
+          <Sub id="liste-courses" className="text-2xl">
             La liste de courses
-          </h3>
+          </Sub>
           <p className="text-zen-gray mt-1 mb-5 text-sm">
             Rangée par rayon. On compte des paquets entiers, comme en magasin.
             {result.leftoverValue >= 1 &&
               ` Il te restera environ ${formatEuros(result.leftoverValue, 0)} de produits entamés (riz, pâtes…) pour la semaine suivante.`}
           </p>
-          <ShoppingList result={result} />
+          <ShoppingList result={result} headingLevel={headingLevel === "h1" ? "h3" : "h4"} />
           <PriceDisclaimer className="mt-4" />
         </div>
         {footer && <div className="lg:pt-12">{footer}</div>}

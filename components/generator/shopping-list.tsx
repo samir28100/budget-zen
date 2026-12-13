@@ -2,15 +2,23 @@ import type { GeneratorSuccess } from "@/lib/generator/types";
 import { formatQuantity } from "@/lib/format";
 import { formatEuros } from "@/lib/utils";
 
-export function ShoppingList({ result }: { result: GeneratorSuccess }) {
+export function ShoppingList({
+  result,
+  headingLevel = "h4",
+}: {
+  result: GeneratorSuccess;
+  /** Niveau des titres de rayon, pour garder une hiérarchie de titres correcte. */
+  headingLevel?: "h3" | "h4";
+}) {
+  const H = headingLevel;
   return (
     <div className="space-y-6">
       {result.shoppingList.map((group) => (
         <section key={group.aisle} aria-labelledby={`rayon-${group.aisle}`}>
           <div className="border-border flex items-baseline justify-between border-b pb-1.5">
-            <h4 id={`rayon-${group.aisle}`} className="text-base">
+            <H id={`rayon-${group.aisle}`} className="text-base">
               {group.label}
-            </h4>
+            </H>
             <span className="text-zen-gray text-sm font-semibold">
               {formatEuros(group.subtotal)}
             </span>
@@ -33,9 +41,9 @@ export function ShoppingList({ result }: { result: GeneratorSuccess }) {
 
       {result.pantry.length > 0 && (
         <section aria-labelledby="placard" className="bg-zen-cream rounded-xl p-4">
-          <h4 id="placard" className="text-base">
+          <H id="placard" className="text-base">
             À vérifier dans tes placards
-          </h4>
+          </H>
           <p className="text-zen-ink mt-1 text-sm">
             Huile, épices, bouillon… On compte seulement ce que tu utilises cette semaine (
             {formatEuros(result.pantryTotal)} au total). Rachète-les uniquement s'il n'y en a plus.

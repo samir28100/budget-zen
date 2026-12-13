@@ -2,7 +2,12 @@ import { describe, expect, it } from "vitest";
 import { computeTotals, packsFor } from "@/lib/generator/cost";
 import type { Ingredient, Recipe } from "@/lib/generator/types";
 
-const ing = (id: string, size: number, price: number, extra: Partial<Ingredient> = {}): Ingredient => ({
+const ing = (
+  id: string,
+  size: number,
+  price: number,
+  extra: Partial<Ingredient> = {},
+): Ingredient => ({
   id,
   name: id,
   aisle: "epicerie-salee",
@@ -50,7 +55,10 @@ describe("coût au paquet entier", () => {
 
   it("le fond de placard est compté au prorata", () => {
     const oil = ing("huile", 1000, 3, { pantry: true, unit: "ml" });
-    const totals = computeTotals([{ recipe: recipe("a", [["huile", 10]]), servings: 2 }], new Map([["huile", oil]]));
+    const totals = computeTotals(
+      [{ recipe: recipe("a", [["huile", 10]]), servings: 2 }],
+      new Map([["huile", oil]]),
+    );
     expect(totals.groceries).toBe(0);
     expect(totals.pantry).toBeCloseTo(0.06);
   });

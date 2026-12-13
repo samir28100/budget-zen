@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/conseils/[slug]">
     type: "article",
     publishedTime: a.date,
     modifiedTime: a.updated,
+    image: `/conseils/${a.slug}/opengraph-image`,
   });
 }
 

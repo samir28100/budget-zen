@@ -7,7 +7,7 @@ import { formatPeople } from "@/lib/format";
 import { WeekResult } from "@/components/generator/week-result";
 import { ImpossibleBudget } from "@/components/generator/impossible-budget";
 import { AnotherWeekLink } from "@/components/generator/another-week-link";
-import { MenuEmailCard } from "@/components/generator/menu-generator";
+import { MenuEmailCard } from "@/components/generator/menu-email-card";
 import { Button } from "@/components/ui/button";
 
 export function generateStaticParams() {

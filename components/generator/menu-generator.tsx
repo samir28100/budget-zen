@@ -1,27 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, useTransition, type FormEvent } from "react";
+import dynamic from "next/dynamic";
+import { useRef, useState, type FormEvent } from "react";
 import { Link2, RefreshCw, Sparkles } from "lucide-react";
-import {
-  BUDGET_MAX,
-  BUDGET_MIN,
-  encodeInput,
-  generateWeek,
-  randomSeed,
-  type GeneratorInput,
-  type GeneratorResult,
-} from "@/lib/generator";
+import { BUDGET_MAX, BUDGET_MIN } from "@/lib/generator/constants";
+import { encodeInput } from "@/lib/generator/code";
+import { randomSeed } from "@/lib/generator/random";
+import type { GeneratorInput, GeneratorResult } from "@/lib/generator/types";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioTile } from "@/components/ui/radio-group";
 import { Slider } from "@/components/ui/slider";
 import { formatEuros } from "@/lib/utils";
-import { EmailForm } from "@/components/email/email-form";
 import { ImpossibleBudget } from "./impossible-budget";
 import { Stepper } from "./stepper";
-import { WeekResult } from "./week-result";
+import { MenuEmailCard } from "./menu-email-card";
+
+// L'algorithme, les données et l'affichage du résultat ne sont chargés qu'au premier usage :
+// la page d'accueil reste légère et rapide à afficher.
+const loadGenerator = () => import("@/lib/generator");
+const WeekResult = dynamic(() => import("./week-result").then((m) => m.WeekResult));
 
 const DEFAULT_INPUT: GeneratorInput = {
   budget: 40,
@@ -42,21 +42,22 @@ const CONSTRAINTS = [
 export function MenuGenerator() {
   const [input, setInput] = useState<GeneratorInput>(DEFAULT_INPUT);
   const [result, setResult] = useState<GeneratorResult | null>(null);
-  const [pending, startTransition] = useTransition();
+  const [pending, setPending] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
 
   const update = (patch: Partial<GeneratorInput>) => setInput((prev) => ({ ...prev, ...patch }));
   const noMeal = !input.meals.lunch && !input.meals.dinner;
 
-  function run(next: GeneratorInput) {
-    startTransition(() => {
-      setInput(next);
-      setResult(generateWeek(next));
-      requestAnimationFrame(() => {
-        resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-        resultRef.current?.focus({ preventScroll: true });
-      });
-    });
+  async function run(next: GeneratorInput) {
+    setPending(true);
+    const { generateWeek } = await loadGenerator();
+    setInput(next);
+    setResult(generateWeek(next));
+    setPending(false);
+    setTimeout(() => {
+      resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      resultRef.current?.focus({ preventScroll: true });
+    }, 50);
   }
 
   function onSubmit(e: FormEvent) {
@@ -71,6 +72,9 @@ export function MenuGenerator() {
         onSubmit={onSubmit}
         className="border-border shadow-lift space-y-6 rounded-2xl border bg-white p-5 sm:p-7"
         aria-label="Générateur de menus"
+        // Précharge l'algorithme dès que la personne commence à remplir le formulaire.
+        onFocus={() => void loadGenerator()}
+        onPointerEnter={() => void loadGenerator()}
       >
         {/* Budget */}
         <div>
@@ -175,17 +179,17 @@ export function MenuGenerator() {
           >
             <RadioTile value="express" className="flex-col gap-0.5 py-3">
               <span>Express</span>
-              <span className="text-zen-gray text-xs font-normal">20 min max</span>
+              <span className="text-zen-ink text-xs font-normal">20 min max</span>
             </RadioTile>
             <RadioTile value="batch" className="flex-col gap-0.5 py-3">
               <span>Batch cooking</span>
-              <span className="text-zen-gray text-xs font-normal">on cuisine en avance</span>
+              <span className="text-zen-ink text-xs font-normal">on cuisine en avance</span>
             </RadioTile>
           </RadioGroup>
         </fieldset>
 
         <Button type="submit" size="lg" className="w-full" disabled={pending || noMeal}>
-          <Sparkles aria-hidden /> Génère mon menu
+          <Sparkles aria-hidden /> {pending ? "Calcul en cours…" : "Génère mon menu"}
         </Button>
       </form>
 
@@ -225,24 +229,6 @@ export function MenuGenerator() {
           </div>
         )}
       </div>
-    </div>
-  );
-}
-
-export function MenuEmailCard({ code }: { code: string }) {
-  return (
-    <div className="bg-zen-cream rounded-2xl p-5 lg:sticky lg:top-24">
-      <h3 className="text-lg">Recevoir ma liste de courses par email</h3>
-      <p className="text-zen-ink mt-1 mb-4 text-sm">
-        Pratique pour l'avoir sous la main au magasin. On t'envoie le menu et la liste, plus nos
-        meilleurs conseils budget (1 à 2 emails par mois).
-      </p>
-      <EmailForm
-        source="menu"
-        menuCode={code}
-        submitLabel="Recevoir ma liste"
-        consentLabel="J'accepte de recevoir ma liste de courses et les emails de Budget Zen."
-      />
     </div>
   );
 }

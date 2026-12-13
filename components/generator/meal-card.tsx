@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Clock, Repeat } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { catalog } from "@/lib/generator/data";
@@ -56,6 +57,12 @@ export function MealCard({ meal, servings }: { meal: MealEntry; servings: number
               <li key={s}>{s}</li>
             ))}
           </ol>
+          <Link
+            href={`/recettes/${recipe.id}`}
+            className="text-zen-green-dark mt-3 inline-block font-semibold underline underline-offset-3"
+          >
+            Voir la fiche recette
+          </Link>
         </div>
       )}
       {meal.isLeftover && (

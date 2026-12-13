@@ -96,7 +96,11 @@ describe("generateWeek", () => {
           budget: 120,
           meals: { lunch: true, dinner: true },
           mode,
-          constraints: { vegetarian: !!(mask & 1), porkFree: !!(mask & 2), lactoseFree: !!(mask & 4) },
+          constraints: {
+            vegetarian: !!(mask & 1),
+            porkFree: !!(mask & 2),
+            lactoseFree: !!(mask & 4),
+          },
         };
         const r = generateWeek(input);
         expect(r.ok, `${mode} ${mask}`).toBe(true);
@@ -106,7 +110,12 @@ describe("generateWeek", () => {
   }, 30_000);
 
   it("le mode batch cuisine moins de plats que de repas (restes prévus)", () => {
-    const r = generateWeek({ ...base, budget: 80, meals: { lunch: true, dinner: true }, mode: "batch" });
+    const r = generateWeek({
+      ...base,
+      budget: 80,
+      meals: { lunch: true, dinner: true },
+      mode: "batch",
+    });
     expect(r.ok).toBe(true);
     if (r.ok) {
       expect(r.dishes.length).toBeLessThan(14);

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { catalog, catalogSchema } from "@/lib/generator/data";
+import { catalog } from "@/lib/generator/data";
+import { catalogSchema } from "@/lib/generator/schema";
 import { recipeDiet } from "@/lib/generator/filter";
 
 const byId = new Map(catalog.ingredients.map((i) => [i.id, i]));

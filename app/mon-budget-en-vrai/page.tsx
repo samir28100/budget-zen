@@ -22,13 +22,16 @@ export default function EpisodesPage() {
         {episodes.length === 0 ? (
           <p>Le premier épisode arrive très bientôt.</p>
         ) : (
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {episodes.map((e) => (
-              <li key={e.slug}>
-                <EpisodeCard episode={e} />
-              </li>
-            ))}
-          </ul>
+          <>
+            <h2 className="sr-only">Les épisodes</h2>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {episodes.map((e) => (
+                <li key={e.slug}>
+                  <EpisodeCard episode={e} />
+                </li>
+              ))}
+            </ul>
+          </>
         )}
       </div>
     </>

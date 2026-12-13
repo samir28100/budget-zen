@@ -27,7 +27,7 @@ export default function HomePage() {
       <section id="generateur" className="bg-zen-mint scroll-mt-16">
         <div className="container-zen grid gap-6 py-6 sm:gap-8 sm:py-12 lg:py-16 xl:grid-cols-[1fr_1.15fr] xl:gap-12">
           <div className="xl:pt-6">
-            <p className="text-zen-green text-sm font-bold tracking-wide uppercase">
+            <p className="text-zen-green-dark text-sm font-bold tracking-wide uppercase">
               Générateur de menus
             </p>
             <h1 className="mt-2 text-3xl leading-tight sm:text-5xl">

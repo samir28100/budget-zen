@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/mon-budget-en-vra
     type: "article",
     publishedTime: e.date,
     modifiedTime: e.updated,
+    image: `/mon-budget-en-vrai/${e.slug}/opengraph-image`,
   });
 }
 

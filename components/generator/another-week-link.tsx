@@ -3,7 +3,9 @@
 import { useRouter } from "next/navigation";
 import { RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { encodeInput, randomSeed, type GeneratorInput } from "@/lib/generator";
+import { encodeInput } from "@/lib/generator/code";
+import { randomSeed } from "@/lib/generator/random";
+import type { GeneratorInput } from "@/lib/generator/types";
 
 /** Sur la page /menu/[code] : ouvre une autre semaine avec les mêmes réglages. */
 export function AnotherWeekLink({ input }: { input: GeneratorInput }) {

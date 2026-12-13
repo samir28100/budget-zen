@@ -29,7 +29,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
-        <Analytics />
+        {/* Mesure d'audience sans cookie : active seulement une fois déployé sur Vercel. */}
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );
