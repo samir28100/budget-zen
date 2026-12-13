@@ -245,3 +245,63 @@ describe("budget minimum pour un grand foyer très contraint", () => {
     }
   });
 });
+
+describe("garde alternée", () => {
+  const weekend: GeneratorInput = {
+    ...base,
+    budget: 60,
+    adults: 1,
+    children: 2,
+    meals: { lunch: true, dinner: true },
+    childrenDays: 0b1100000, // samedi et dimanche
+  };
+
+  it("compte les portions des enfants seulement les jours où ils sont là", () => {
+    const r = generateWeek(weekend);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    checkWeek(r);
+    expect(r.partialChildren).toBe(true);
+    expect(r.days[0].servings).toBe(1); // lundi : 1 adulte
+    expect(r.days[5].servings).toBeCloseTo(2.2); // samedi : 1 + 2 × 0,6
+    expect(r.days.map((d) => d.childrenPresent)).toEqual([
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+    ]);
+    // Portions de chaque plat = somme des portions des repas qu'il couvre.
+    for (const dish of r.dishes) {
+      const expected = dish.slots.reduce((s, slot) => s + r.days[slot.day].servings, 0);
+      expect(dish.servings).toBeCloseTo(expected);
+    }
+  });
+
+  it("coûte moins cher qu'avec les enfants toute la semaine", () => {
+    const partial = generateWeek({ ...weekend, budget: 120 });
+    const full = generateWeek({ ...weekend, budget: 120, childrenDays: undefined });
+    expect(partial.ok && full.ok).toBe(true);
+    if (partial.ok && full.ok) {
+      const total = (r: typeof partial) =>
+        r.ok ? r.dishes.reduce((s, d) => s + d.servings, 0) : 0;
+      expect(total(partial)).toBeLessThan(total(full));
+    }
+  });
+
+  it("le code du menu garde les jours, et les anciens codes restent valides", () => {
+    expect(decodeInput(encodeInput(weekend))).toEqual(weekend);
+    // Un menu sans garde alternée garde le même code qu'avant.
+    expect(encodeInput({ ...weekend, childrenDays: undefined })).toBe(
+      encodeInput({ ...weekend, childrenDays: 0b1111111 }),
+    );
+    expect(decodeInput(sampleMenuCodes[2])?.childrenDays).toBeUndefined();
+  });
+
+  it("refuse une semaine sans aucun jour avec les enfants", () => {
+    const r = generateWeek({ ...weekend, childrenDays: 0 });
+    expect(r.ok).toBe(false);
+  });
+});

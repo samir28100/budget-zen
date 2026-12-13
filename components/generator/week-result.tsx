@@ -27,6 +27,8 @@ export function WeekResult({ result, actions, footer, headingLevel = "h2" }: Pro
       : input.meals.lunch
         ? "le midi"
         : "le soir";
+  const childDays = result.days.filter((d) => d.childrenPresent).map((d) => d.label.toLowerCase());
+  const minServings = Math.min(...result.days.map((d) => d.servings));
 
   return (
     <div className="space-y-10">
@@ -35,8 +37,11 @@ export function WeekResult({ result, actions, footer, headingLevel = "h2" }: Pro
           Ta semaine pour {formatEuros(input.budget, 0)}
         </Heading>
         <p className="mt-1 text-white/90">
-          {formatPeople(input.adults, input.children)}, {mealsLabel},{" "}
-          {input.mode === "batch" ? "en batch cooking" : "en mode express"}.
+          {formatPeople(input.adults, input.children)}
+          {result.partialChildren
+            ? ` (enfants : ${new Intl.ListFormat("fr", { type: "conjunction" }).format(childDays)})`
+            : ""}
+          , {mealsLabel}, {input.mode === "batch" ? "en batch cooking" : "en mode express"}.
         </p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-3">
           <li className="flex items-center gap-3 rounded-xl bg-white/10 p-3">
@@ -71,7 +76,9 @@ export function WeekResult({ result, actions, footer, headingLevel = "h2" }: Pro
           Le menu
         </Sub>
         <p className="text-zen-gray mt-1 text-sm">
-          {formatServings(result.servingsPerMeal)} par repas
+          {result.partialChildren
+            ? `De ${formatServings(minServings)} à ${formatServings(result.servingsPerMeal)} par repas selon les jours`
+            : `${formatServings(result.servingsPerMeal)} par repas`}
           {input.children > 0 ? " (un enfant compte pour 0,6 portion)" : ""}. Les ingrédients de
           chaque plat sont donnés pour tous les repas qu'il couvre. Touche un plat pour voir la
           recette.
@@ -79,7 +86,14 @@ export function WeekResult({ result, actions, footer, headingLevel = "h2" }: Pro
         <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {result.days.map((day) => (
             <li key={day.day} className="bg-zen-mint/60 rounded-2xl p-3">
-              <p className="text-zen-green-dark px-1 pb-2 font-bold">{day.label}</p>
+              <p className="text-zen-green-dark flex items-center justify-between gap-2 px-1 pb-2 font-bold">
+                {day.label}
+                {result.partialChildren && (
+                  <span className="text-zen-ink text-xs font-semibold">
+                    {day.childrenPresent ? "avec les enfants" : "sans les enfants"}
+                  </span>
+                )}
+              </p>
               <div className="space-y-2">
                 {day.meals.map((meal) => {
                   const dish = result.dishes.find((d) => d.recipeId === meal.recipeId);

@@ -2,7 +2,7 @@ import { z } from "zod";
 import { catalog as defaultCatalog } from "./data";
 import { BUDGET_MAX, BUDGET_MIN, CHILD_PORTION } from "./constants";
 import { costPerServing } from "./cost";
-import { composeWeek, groupSlots, weekSlots, type Plan } from "./compose";
+import { composeWeek, groupServings, groupSlots, weekSlots, type Plan } from "./compose";
 import { allowedRecipes } from "./filter";
 import { buildShoppingList, round2 } from "./shopping-list";
 import type {
@@ -39,11 +39,35 @@ export const inputSchema = z.object({
     lactoseFree: z.boolean(),
   }),
   mode: z.enum(["express", "batch"]),
+  childrenDays: z
+    .number()
+    .int()
+    .min(1, "Choisis au moins un jour avec les enfants")
+    .max(127)
+    .optional(),
   seed: z.number().int().min(0).max(0xffffff),
 });
 
+export const ALL_DAYS = 0b1111111;
+
 export function servingsFor(input: Pick<GeneratorInput, "adults" | "children">): number {
   return round2(input.adults + CHILD_PORTION * input.children);
+}
+
+/** Les enfants sont-ils là ce jour-là ? (0 = lundi) */
+export function childrenPresentOn(
+  input: Pick<GeneratorInput, "children" | "childrenDays">,
+  day: number,
+) {
+  if (input.children === 0) return false;
+  return (((input.childrenDays ?? ALL_DAYS) >> day) & 1) === 1;
+}
+
+/** Portions d'un repas, selon la présence des enfants ce jour-là. */
+export function servingsOnDay(input: GeneratorInput, day: number): number {
+  return round2(
+    input.adults + (childrenPresentOn(input, day) ? CHILD_PORTION * input.children : 0),
+  );
 }
 
 /** Point d'entrée unique : compose une semaine sous le budget, ou explique pourquoi c'est impossible. */
@@ -65,6 +89,7 @@ export function generateWeek(
   const recipes = allowedRecipes(catalog, input);
   const slots = weekSlots(input.meals);
   const servingsPerMeal = servingsFor(input);
+  const slotServings = (slot: Slot) => servingsOnDay(input, slot.day);
 
   if (recipes.length < 3) {
     return {
@@ -92,13 +117,13 @@ export function generateWeek(
       recipes,
       byId,
       groups,
-      servingsPerMeal,
+      slotServings,
       budget: input.budget,
       seed: input.seed,
       objective: "balanced",
     });
     if (plan.totals.total <= input.budget && isValidPlan(plan)) {
-      return buildSuccess(input, plan, groups, servingsPerMeal, byId);
+      return buildSuccess(input, plan, groups, servingsPerMeal, slotServings, byId);
     }
   }
 
@@ -109,7 +134,7 @@ export function generateWeek(
       recipes,
       byId,
       groups,
-      servingsPerMeal,
+      slotServings,
       budget: input.budget,
       seed: CHEAPEST_SEED,
       objective: "cheapest",
@@ -128,7 +153,7 @@ export function generateWeek(
     };
   }
   if (cheapest.plan.totals.total <= input.budget) {
-    return buildSuccess(input, cheapest.plan, cheapest.groups, servingsPerMeal, byId);
+    return buildSuccess(input, cheapest.plan, cheapest.groups, servingsPerMeal, slotServings, byId);
   }
   return impossible(input, cheapest.plan.totals.total, slots.length, servingsPerMeal);
 }
@@ -144,6 +169,7 @@ function impossible(
   servings: number,
 ): GeneratorFailure {
   const minimumBudget = Math.ceil(cheapestTotal / 5) * 5;
+  const partial = input.children > 0 && (input.childrenDays ?? ALL_DAYS) !== ALL_DAYS;
   const people =
     input.children > 0
       ? `${input.adults} adulte${input.adults > 1 ? "s" : ""} et ${input.children} enfant${input.children > 1 ? "s" : ""}`
@@ -155,7 +181,7 @@ function impossible(
     reason: "budget-too-low",
     minimumBudget,
     explanation:
-      `Pour ${people} (${String(servings).replace(".", ",")} portions par repas) et ${mealCount} repas dans la semaine, ` +
+      `Pour ${people} (${partial ? "jusqu'à " : ""}${String(servings).replace(".", ",")} portions par repas) et ${mealCount} repas dans la semaine, ` +
       `le panier le moins cher qu'on sait composer avec nos recettes coûte environ ${euros(cheapestTotal)}, ` +
       `en achetant des paquets entiers. Avec ${euros(input.budget)}, on ne peut pas tenir sans sauter des repas. ` +
       `Le budget minimum réaliste est de ${euros(minimumBudget)}.`,
@@ -167,9 +193,16 @@ function buildSuccess(
   plan: Plan,
   groups: Slot[][],
   servingsPerMeal: number,
+  slotServings: (slot: Slot) => number,
   byId: Map<string, Ingredient>,
 ): GeneratorSuccess {
-  const days: DayMenu[] = DAY_LABELS.map((label, day) => ({ day, label, meals: [] }));
+  const days: DayMenu[] = DAY_LABELS.map((label, day) => ({
+    day,
+    label,
+    servings: servingsOnDay(input, day),
+    childrenPresent: childrenPresentOn(input, day),
+    meals: [],
+  }));
   plan.recipes.forEach((recipe, i) => {
     const perServing = round2(costPerServing(recipe, byId));
     groups[i].forEach((slot, j) => {
@@ -190,12 +223,13 @@ function buildSuccess(
     ok: true,
     input,
     servingsPerMeal,
+    partialChildren: input.children > 0 && (input.childrenDays ?? ALL_DAYS) !== ALL_DAYS,
     days,
     dishes: plan.recipes.map((r, i) => ({
       recipeId: r.id,
       recipeName: r.name,
       slots: groups[i],
-      servings: round2(servingsPerMeal * groups[i].length),
+      servings: round2(groupServings(groups[i], slotServings)),
     })),
     shoppingList,
     pantry,

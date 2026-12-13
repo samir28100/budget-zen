@@ -4,7 +4,9 @@ import type { GeneratorInput } from "./types";
 /**
  * Encode les paramètres + la graine dans un code court (base 36), utilisé dans l'URL
  * /menu/[code]. Même code = même menu.
- * Bits : budget-20 (7) | adultes-1 (3) | enfants (3) | repas (2) | contraintes (3) | mode (1) | graine (24)
+ * Bits : jours sans enfants (7) | budget-20 (7) | adultes-1 (3) | enfants (3) | repas (2) |
+ * contraintes (3) | mode (1) | graine (24). Les jours sans enfants sont en tête et valent 0 par
+ * défaut : les codes créés avant le mode garde alternée restent valides.
  */
 export function encodeInput(input: GeneratorInput): string {
   let n = BigInt(input.seed & 0xffffff);
@@ -24,6 +26,7 @@ export function encodeInput(input: GeneratorInput): string {
   push(input.children, 3n);
   push(input.adults - 1, 3n);
   push(input.budget - BUDGET_MIN, 7n);
+  push(input.children > 0 ? 0b1111111 ^ (input.childrenDays ?? 0b1111111) : 0, 7n);
   return n.toString(36);
 }
 
@@ -43,7 +46,16 @@ export function decodeInput(code: string): GeneratorInput | null {
   const children = take(3n);
   const adults = take(3n) + 1;
   const budget = take(7n) + BUDGET_MIN;
-  if (n !== 0n || m === 0 || budget > BUDGET_MAX || adults > 6 || children > 6) return null;
+  const absentDays = take(7n);
+  if (
+    n !== 0n ||
+    m === 0 ||
+    absentDays === 0b1111111 ||
+    budget > BUDGET_MAX ||
+    adults > 6 ||
+    children > 6
+  )
+    return null;
   const input: GeneratorInput = {
     budget,
     adults,
@@ -51,6 +63,7 @@ export function decodeInput(code: string): GeneratorInput | null {
     meals: { lunch: (m & 1) === 1, dinner: (m & 2) === 2 },
     constraints: { vegetarian: (c & 1) === 1, porkFree: (c & 2) === 2, lactoseFree: (c & 4) === 4 },
     mode,
+    ...(absentDays !== 0 ? { childrenDays: 0b1111111 ^ absentDays } : {}),
     seed,
   };
   // Une seule écriture possible par menu (pas de zéros en tête) : une seule URL par menu.

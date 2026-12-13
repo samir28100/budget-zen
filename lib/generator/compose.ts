@@ -35,7 +35,8 @@ export interface ComposeOptions {
   recipes: Recipe[];
   byId: Map<string, Ingredient>;
   groups: Slot[][];
-  servingsPerMeal: number;
+  /** Portions à servir à chaque créneau (varie si les enfants ne sont pas là tous les jours). */
+  slotServings: (slot: Slot) => number;
   budget: number;
   seed: number;
   /** "balanced" : sous le budget, varié, peu de gaspillage. "cheapest" : le moins cher possible. */
@@ -105,12 +106,12 @@ function mutate(plan: Recipe[], recipes: Recipe[], rng: Random): Recipe[] {
 
 export function scorePlan(
   plan: Recipe[],
-  opts: Pick<ComposeOptions, "groups" | "servingsPerMeal" | "budget" | "objective" | "byId">,
+  opts: Pick<ComposeOptions, "groups" | "slotServings" | "budget" | "objective" | "byId">,
   taste?: Map<string, number>,
 ): { totals: Totals; score: number } {
   const dishes = plan.map((recipe, i) => ({
     recipe,
-    servings: opts.servingsPerMeal * opts.groups[i].length,
+    servings: groupServings(opts.groups[i], opts.slotServings),
   }));
   const totals = computeTotals(dishes, opts.byId);
 
@@ -146,4 +147,9 @@ export function scorePlan(
     totals.total * 0.15 +
     tastePenalty * 1.5;
   return { totals, score };
+}
+
+/** Portions totales d'un plat : la somme des portions de chaque repas qu'il couvre. */
+export function groupServings(group: Slot[], slotServings: (slot: Slot) => number): number {
+  return group.reduce((sum, slot) => sum + slotServings(slot), 0);
 }

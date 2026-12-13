@@ -81,6 +81,11 @@ export interface GeneratorInput {
   meals: { lunch: boolean; dinner: boolean };
   constraints: { vegetarian: boolean; porkFree: boolean; lactoseFree: boolean };
   mode: CookingMode;
+  /**
+   * Garde alternée : jours où les enfants sont là, en masque de bits (bit 0 = lundi … bit 6 =
+   * dimanche). 127 ou absent = toute la semaine.
+   */
+  childrenDays?: number;
   /** Graine : même graine et mêmes paramètres = même semaine. */
   seed: number;
 }
@@ -104,6 +109,9 @@ export interface MealEntry {
 export interface DayMenu {
   day: number;
   label: string;
+  /** Portions par repas ce jour-là. */
+  servings: number;
+  childrenPresent: boolean;
   meals: MealEntry[];
 }
 
@@ -140,7 +148,10 @@ export interface CookedDish {
 export interface GeneratorSuccess {
   ok: true;
   input: GeneratorInput;
+  /** Portions par repas quand tout le monde est là. */
   servingsPerMeal: number;
+  /** true si les enfants ne sont là que certains jours. */
+  partialChildren: boolean;
   days: DayMenu[];
   dishes: CookedDish[];
   shoppingList: ShoppingGroup[];

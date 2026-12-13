@@ -15,6 +15,7 @@ import { RadioGroup, RadioTile } from "@/components/ui/radio-group";
 import { Slider } from "@/components/ui/slider";
 import { formatEuros } from "@/lib/utils";
 import { ImpossibleBudget } from "./impossible-budget";
+import { ChildrenDays } from "./children-days";
 import { Stepper } from "./stepper";
 import { MenuEmailCard } from "./menu-email-card";
 
@@ -145,6 +146,12 @@ export function MenuGenerator({ intro, aside }: Props) {
                   max={6}
                   onChange={(children) => update({ children })}
                 />
+                {input.children > 0 && (
+                  <ChildrenDays
+                    value={input.childrenDays}
+                    onChange={(childrenDays) => update({ childrenDays })}
+                  />
+                )}
               </fieldset>
 
               {/* Repas */}
