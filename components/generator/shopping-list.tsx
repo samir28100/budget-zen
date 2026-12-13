@@ -40,7 +40,7 @@ export function ShoppingList({
       ))}
 
       {result.pantry.length > 0 && (
-        <section aria-labelledby="placard" className="bg-zen-cream rounded-xl p-4">
+        <section aria-labelledby="placard" className="bg-zen-cream @container rounded-xl p-4">
           <H id="placard" className="text-base">
             À vérifier dans tes placards
           </H>
@@ -48,14 +48,16 @@ export function ShoppingList({
             Huile, épices, bouillon… On compte seulement ce que tu utilises cette semaine (
             {formatEuros(result.pantryTotal)} au total). Rachète-les uniquement s'il n'y en a plus.
           </p>
-          <ul className="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
+          <ul className="mt-2 grid gap-x-6 gap-y-1 text-sm @md:grid-cols-2">
             {result.pantry.map((l) => (
-              <li key={l.ingredientId} className="flex justify-between gap-3">
-                <span>
+              <li key={l.ingredientId} className="flex items-baseline justify-between gap-3">
+                <span className="min-w-0">
                   {l.name}{" "}
                   <span className="text-zen-ink/70">({formatQuantity(l.needed, l.unit)})</span>
                 </span>
-                <span className="font-medium">{formatEuros(l.cost)}</span>
+                <span className="shrink-0 font-medium whitespace-nowrap">
+                  {formatEuros(l.cost)}
+                </span>
               </li>
             ))}
           </ul>

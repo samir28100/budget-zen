@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link2, RefreshCw, Sparkles } from "lucide-react";
 import { BUDGET_MAX, BUDGET_MIN } from "@/lib/generator/constants";
 import { encodeInput } from "@/lib/generator/code";
@@ -39,7 +39,18 @@ const CONSTRAINTS = [
   { key: "lactoseFree", label: "Sans lactose" },
 ] as const;
 
-export function MenuGenerator() {
+interface Props {
+  /** Titre et texte d'accroche, affichés à côté du formulaire. */
+  intro: ReactNode;
+  /** Affiché sous le formulaire (ex. mention sur les prix). */
+  aside?: ReactNode;
+}
+
+/**
+ * Le formulaire est dans le bandeau d'accueil ; le résultat s'affiche dessous, sur toute la
+ * largeur de la page (et pas dans la colonne étroite du formulaire).
+ */
+export function MenuGenerator({ intro, aside }: Props) {
   const [input, setInput] = useState<GeneratorInput>(DEFAULT_INPUT);
   const [result, setResult] = useState<GeneratorResult | null>(null);
   const [pending, setPending] = useState(false);
@@ -76,138 +87,157 @@ export function MenuGenerator() {
   }
 
   return (
-    <div>
-      <form
-        onSubmit={onSubmit}
-        className="border-border shadow-lift space-y-6 rounded-2xl border bg-white p-5 sm:p-7"
-        aria-label="Générateur de menus"
-        // Précharge l'algorithme dès que la personne commence à remplir le formulaire.
-        onFocus={() => void loadGenerator()}
-        onPointerEnter={() => void loadGenerator()}
-      >
-        {/* Budget */}
-        <div>
-          <div className="flex items-baseline justify-between gap-3">
-            <Label htmlFor="budget">Ton budget courses de la semaine</Label>
-            <output htmlFor="budget" className="text-zen-green-dark text-3xl font-extrabold">
-              {formatEuros(input.budget, 0)}
-            </output>
-          </div>
-          <Slider
-            id="budget"
-            aria-label="Budget courses de la semaine, en euros"
-            min={BUDGET_MIN}
-            max={BUDGET_MAX}
-            step={1}
-            value={[input.budget]}
-            onValueChange={([budget]) => update({ budget })}
-            className="mt-2"
-          />
-          <div className="text-zen-gray flex justify-between text-xs" aria-hidden>
-            <span>{BUDGET_MIN} €</span>
-            <span>{BUDGET_MAX} €</span>
+    <>
+      <section id="generateur" className="bg-zen-mint scroll-mt-16">
+        <div className="container-zen grid gap-6 py-6 sm:gap-8 sm:py-12 lg:py-16 xl:grid-cols-[1fr_1.15fr] xl:gap-12">
+          <div className="xl:pt-6">{intro}</div>
+          <div>
+            <form
+              onSubmit={onSubmit}
+              className="border-border shadow-lift space-y-6 rounded-2xl border bg-white p-5 sm:p-7"
+              aria-label="Générateur de menus"
+              // Précharge l'algorithme dès que la personne commence à remplir le formulaire.
+              onFocus={() => void loadGenerator()}
+              onPointerEnter={() => void loadGenerator()}
+            >
+              {/* Budget */}
+              <div>
+                <div className="flex items-baseline justify-between gap-3">
+                  <Label htmlFor="budget">Ton budget courses de la semaine</Label>
+                  <output htmlFor="budget" className="text-zen-green-dark text-3xl font-extrabold">
+                    {formatEuros(input.budget, 0)}
+                  </output>
+                </div>
+                <Slider
+                  id="budget"
+                  aria-label="Budget courses de la semaine, en euros"
+                  min={BUDGET_MIN}
+                  max={BUDGET_MAX}
+                  step={1}
+                  value={[input.budget]}
+                  onValueChange={([budget]) => update({ budget })}
+                  className="mt-2"
+                />
+                <div className="text-zen-gray flex justify-between text-xs" aria-hidden>
+                  <span>{BUDGET_MIN} €</span>
+                  <span>{BUDGET_MAX} €</span>
+                </div>
+              </div>
+
+              {/* Personnes */}
+              <fieldset className="space-y-3">
+                <legend className="text-zen-green-dark mb-3 text-sm font-bold">
+                  Vous êtes combien ?
+                </legend>
+                <Stepper
+                  id="adultes"
+                  label="Adultes"
+                  value={input.adults}
+                  min={1}
+                  max={6}
+                  onChange={(adults) => update({ adults })}
+                />
+                <Stepper
+                  id="enfants"
+                  label="Enfants"
+                  value={input.children}
+                  min={0}
+                  max={6}
+                  onChange={(children) => update({ children })}
+                />
+              </fieldset>
+
+              {/* Repas */}
+              <fieldset>
+                <legend className="text-zen-green-dark mb-3 text-sm font-bold">
+                  Repas à prévoir
+                </legend>
+                <div className="grid grid-cols-2 gap-2">
+                  {(["lunch", "dinner"] as const).map((meal) => (
+                    <label
+                      key={meal}
+                      className="border-input has-[button[data-state=checked]]:border-primary has-[button[data-state=checked]]:bg-zen-mint flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border bg-white px-4 py-2 text-sm font-semibold"
+                    >
+                      <Checkbox
+                        checked={input.meals[meal]}
+                        onCheckedChange={(v) =>
+                          update({ meals: { ...input.meals, [meal]: v === true } })
+                        }
+                      />
+                      {meal === "lunch" ? "Déjeuners" : "Dîners"}
+                    </label>
+                  ))}
+                </div>
+                {noMeal && (
+                  <p role="alert" className="text-destructive mt-2 text-sm font-semibold">
+                    Choisis au moins un repas.
+                  </p>
+                )}
+              </fieldset>
+
+              {/* Contraintes */}
+              <fieldset>
+                <legend className="text-zen-green-dark mb-3 text-sm font-bold">Contraintes</legend>
+                <div className="flex flex-wrap gap-x-6 gap-y-3">
+                  {CONSTRAINTS.map(({ key, label }) => (
+                    <div key={key} className="flex items-center gap-2">
+                      <Checkbox
+                        id={`c-${key}`}
+                        checked={input.constraints[key]}
+                        onCheckedChange={(v) =>
+                          update({ constraints: { ...input.constraints, [key]: v === true } })
+                        }
+                      />
+                      <Label htmlFor={`c-${key}`} className="font-medium">
+                        {label}
+                      </Label>
+                    </div>
+                  ))}
+                </div>
+              </fieldset>
+
+              {/* Temps */}
+              <fieldset>
+                <legend className="text-zen-green-dark mb-3 text-sm font-bold">
+                  Temps de cuisine
+                </legend>
+                <RadioGroup
+                  value={input.mode}
+                  onValueChange={(mode) => update({ mode: mode as GeneratorInput["mode"] })}
+                  className="grid-cols-2"
+                  aria-label="Temps de cuisine"
+                >
+                  <RadioTile value="express" className="flex-col gap-0.5 py-3">
+                    <span>Express</span>
+                    <span className="text-zen-ink text-xs font-normal">20 min max</span>
+                  </RadioTile>
+                  <RadioTile value="batch" className="flex-col gap-0.5 py-3">
+                    <span>Batch cooking</span>
+                    <span className="text-zen-ink text-xs font-normal">on cuisine en avance</span>
+                  </RadioTile>
+                </RadioGroup>
+              </fieldset>
+
+              {loadError && (
+                <p role="alert" className="text-destructive text-sm font-semibold">
+                  Le générateur n'a pas pu se charger. Recharge la page et réessaie.
+                </p>
+              )}
+              <Button type="submit" size="lg" className="w-full" disabled={pending || noMeal}>
+                <Sparkles aria-hidden /> {pending ? "Calcul en cours…" : "Génère mon menu"}
+              </Button>
+            </form>
+            {aside}
           </div>
         </div>
+      </section>
 
-        {/* Personnes */}
-        <fieldset className="space-y-3">
-          <legend className="text-zen-green-dark mb-3 text-sm font-bold">
-            Vous êtes combien ?
-          </legend>
-          <Stepper
-            id="adultes"
-            label="Adultes"
-            value={input.adults}
-            min={1}
-            max={6}
-            onChange={(adults) => update({ adults })}
-          />
-          <Stepper
-            id="enfants"
-            label="Enfants"
-            value={input.children}
-            min={0}
-            max={6}
-            onChange={(children) => update({ children })}
-          />
-        </fieldset>
-
-        {/* Repas */}
-        <fieldset>
-          <legend className="text-zen-green-dark mb-3 text-sm font-bold">Repas à prévoir</legend>
-          <div className="grid grid-cols-2 gap-2">
-            {(["lunch", "dinner"] as const).map((meal) => (
-              <label
-                key={meal}
-                className="border-input has-[button[data-state=checked]]:border-primary has-[button[data-state=checked]]:bg-zen-mint flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border bg-white px-4 py-2 text-sm font-semibold"
-              >
-                <Checkbox
-                  checked={input.meals[meal]}
-                  onCheckedChange={(v) => update({ meals: { ...input.meals, [meal]: v === true } })}
-                />
-                {meal === "lunch" ? "Déjeuners" : "Dîners"}
-              </label>
-            ))}
-          </div>
-          {noMeal && (
-            <p role="alert" className="text-destructive mt-2 text-sm font-semibold">
-              Choisis au moins un repas.
-            </p>
-          )}
-        </fieldset>
-
-        {/* Contraintes */}
-        <fieldset>
-          <legend className="text-zen-green-dark mb-3 text-sm font-bold">Contraintes</legend>
-          <div className="flex flex-wrap gap-x-6 gap-y-3">
-            {CONSTRAINTS.map(({ key, label }) => (
-              <div key={key} className="flex items-center gap-2">
-                <Checkbox
-                  id={`c-${key}`}
-                  checked={input.constraints[key]}
-                  onCheckedChange={(v) =>
-                    update({ constraints: { ...input.constraints, [key]: v === true } })
-                  }
-                />
-                <Label htmlFor={`c-${key}`} className="font-medium">
-                  {label}
-                </Label>
-              </div>
-            ))}
-          </div>
-        </fieldset>
-
-        {/* Temps */}
-        <fieldset>
-          <legend className="text-zen-green-dark mb-3 text-sm font-bold">Temps de cuisine</legend>
-          <RadioGroup
-            value={input.mode}
-            onValueChange={(mode) => update({ mode: mode as GeneratorInput["mode"] })}
-            className="grid-cols-2"
-            aria-label="Temps de cuisine"
-          >
-            <RadioTile value="express" className="flex-col gap-0.5 py-3">
-              <span>Express</span>
-              <span className="text-zen-ink text-xs font-normal">20 min max</span>
-            </RadioTile>
-            <RadioTile value="batch" className="flex-col gap-0.5 py-3">
-              <span>Batch cooking</span>
-              <span className="text-zen-ink text-xs font-normal">on cuisine en avance</span>
-            </RadioTile>
-          </RadioGroup>
-        </fieldset>
-
-        {loadError && (
-          <p role="alert" className="text-destructive text-sm font-semibold">
-            Le générateur n'a pas pu se charger. Recharge la page et réessaie.
-          </p>
-        )}
-        <Button type="submit" size="lg" className="w-full" disabled={pending || noMeal}>
-          <Sparkles aria-hidden /> {pending ? "Calcul en cours…" : "Génère mon menu"}
-        </Button>
-      </form>
-
-      <div ref={resultRef} tabIndex={-1} className="scroll-mt-20 outline-none" aria-live="polite">
+      <div
+        ref={resultRef}
+        tabIndex={-1}
+        className="container-zen scroll-mt-20 outline-none"
+        aria-live="polite"
+      >
         {result && (
           <div className="mt-10">
             {result.ok ? (
@@ -243,6 +273,6 @@ export function MenuGenerator() {
           </div>
         )}
       </div>
-    </div>
+    </>
   );
 }
