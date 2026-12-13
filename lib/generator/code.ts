@@ -1,0 +1,55 @@
+import type { GeneratorInput } from "./types";
+
+/**
+ * Encode les paramètres + la graine dans un code court (base 36), utilisé dans l'URL
+ * /menu/[code]. Même code = même menu.
+ * Bits : budget-20 (7) | adultes-1 (3) | enfants (3) | repas (2) | contraintes (3) | mode (1) | graine (24)
+ */
+export function encodeInput(input: GeneratorInput): string {
+  let n = BigInt(input.seed & 0xffffff);
+  let shift = 24n;
+  const push = (value: number, bits: bigint) => {
+    n |= BigInt(value) << shift;
+    shift += bits;
+  };
+  push(input.mode === "batch" ? 1 : 0, 1n);
+  push(
+    (input.constraints.vegetarian ? 1 : 0) |
+      (input.constraints.porkFree ? 2 : 0) |
+      (input.constraints.lactoseFree ? 4 : 0),
+    3n,
+  );
+  push((input.meals.lunch ? 1 : 0) | (input.meals.dinner ? 2 : 0), 2n);
+  push(input.children, 3n);
+  push(input.adults - 1, 3n);
+  push(input.budget - 20, 7n);
+  return n.toString(36);
+}
+
+export function decodeInput(code: string): GeneratorInput | null {
+  if (!/^[0-9a-z]{1,12}$/.test(code)) return null;
+  let n = 0n;
+  for (const ch of code) n = n * 36n + BigInt(parseInt(ch, 36));
+  const take = (bits: bigint) => {
+    const v = Number(n & ((1n << bits) - 1n));
+    n >>= bits;
+    return v;
+  };
+  const seed = take(24n);
+  const mode = take(1n) === 1 ? "batch" : "express";
+  const c = take(3n);
+  const m = take(2n);
+  const children = take(3n);
+  const adults = take(3n) + 1;
+  const budget = take(7n) + 20;
+  if (n !== 0n || m === 0 || budget > 120 || adults > 6 || children > 6) return null;
+  return {
+    budget,
+    adults,
+    children,
+    meals: { lunch: (m & 1) === 1, dinner: (m & 2) === 2 },
+    constraints: { vegetarian: (c & 1) === 1, porkFree: (c & 2) === 2, lactoseFree: (c & 4) === 4 },
+    mode,
+    seed,
+  };
+}

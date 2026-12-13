@@ -1,0 +1,1480 @@
+[
+  {
+    "id": "pates",
+    "name": "Pâtes (penne, coquillettes…)",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 500,
+      "label": "paquet de 500 g"
+    },
+    "price": 0.85,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "spaghetti",
+    "name": "Spaghetti",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 500,
+      "label": "paquet de 500 g"
+    },
+    "price": 0.85,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "riz",
+    "name": "Riz long",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 1000,
+      "label": "paquet de 1 kg"
+    },
+    "price": 1.69,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "semoule",
+    "name": "Semoule de blé",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 1000,
+      "label": "paquet de 1 kg"
+    },
+    "price": 1.45,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "boulgour",
+    "name": "Boulgour",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 500,
+      "label": "paquet de 500 g"
+    },
+    "price": 1.29,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "nouilles",
+    "name": "Nouilles chinoises",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 250,
+      "label": "paquet de 250 g"
+    },
+    "price": 0.99,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "lentilles-vertes",
+    "name": "Lentilles vertes",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 500,
+      "label": "paquet de 500 g"
+    },
+    "price": 1.35,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "lentilles-corail",
+    "name": "Lentilles corail",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 500,
+      "label": "paquet de 500 g"
+    },
+    "price": 1.79,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "pois-casses",
+    "name": "Pois cassés",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 500,
+      "label": "paquet de 500 g"
+    },
+    "price": 1.25,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "pois-chiches",
+    "name": "Pois chiches en conserve",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 265,
+      "label": "boîte de 400 g (265 g égouttés)"
+    },
+    "price": 0.79,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "haricots-rouges",
+    "name": "Haricots rouges en conserve",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 250,
+      "label": "boîte de 400 g (250 g égouttés)"
+    },
+    "price": 0.75,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "haricots-blancs",
+    "name": "Haricots blancs en conserve",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 250,
+      "label": "boîte de 400 g (250 g égouttés)"
+    },
+    "price": 0.75,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "mais",
+    "name": "Maïs en conserve",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 285,
+      "label": "boîte de 285 g"
+    },
+    "price": 0.79,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "tomates-concassees",
+    "name": "Tomates concassées",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 400,
+      "label": "boîte de 400 g"
+    },
+    "price": 0.65,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "coulis-tomate",
+    "name": "Coulis de tomate",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 500,
+      "label": "bouteille de 500 g"
+    },
+    "price": 0.79,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "concentre-tomate",
+    "name": "Concentré de tomate",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 140,
+      "label": "tube de 140 g"
+    },
+    "price": 0.69,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "lait-coco",
+    "name": "Lait de coco",
+    "aisle": "epicerie-salee",
+    "unit": "ml",
+    "pack": {
+      "size": 400,
+      "label": "boîte de 400 ml"
+    },
+    "price": 1.19,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "thon",
+    "name": "Thon au naturel",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 140,
+      "label": "boîte de 140 g"
+    },
+    "price": 1.49,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": false,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "sardines",
+    "name": "Sardines à l'huile",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 135,
+      "label": "boîte de 135 g"
+    },
+    "price": 1.15,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": false,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "flocons-avoine",
+    "name": "Flocons d'avoine",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 500,
+      "label": "paquet de 500 g"
+    },
+    "price": 0.89,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "pesto",
+    "name": "Pesto vert",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 190,
+      "label": "pot de 190 g"
+    },
+    "price": 1.29,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": false
+    }
+  },
+  {
+    "id": "bouillon",
+    "name": "Bouillon de légumes",
+    "aisle": "epicerie-salee",
+    "unit": "piece",
+    "pack": {
+      "size": 10,
+      "label": "boîte de 10 cubes"
+    },
+    "price": 0.99,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "pantry": true,
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "farine",
+    "name": "Farine de blé",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 1000,
+      "label": "paquet de 1 kg"
+    },
+    "price": 0.75,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "pantry": true,
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "huile",
+    "name": "Huile de tournesol",
+    "aisle": "epicerie-salee",
+    "unit": "ml",
+    "pack": {
+      "size": 1000,
+      "label": "bouteille de 1 L"
+    },
+    "price": 2.49,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "pantry": true,
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "huile-olive",
+    "name": "Huile d'olive",
+    "aisle": "epicerie-salee",
+    "unit": "ml",
+    "pack": {
+      "size": 500,
+      "label": "bouteille de 50 cl"
+    },
+    "price": 4.99,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "pantry": true,
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "vinaigre",
+    "name": "Vinaigre de vin",
+    "aisle": "epicerie-salee",
+    "unit": "ml",
+    "pack": {
+      "size": 500,
+      "label": "bouteille de 50 cl"
+    },
+    "price": 0.69,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "pantry": true,
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "sauce-soja",
+    "name": "Sauce soja",
+    "aisle": "epicerie-salee",
+    "unit": "ml",
+    "pack": {
+      "size": 250,
+      "label": "bouteille de 25 cl"
+    },
+    "price": 1.29,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "pantry": true,
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "moutarde",
+    "name": "Moutarde",
+    "aisle": "epicerie-salee",
+    "unit": "g",
+    "pack": {
+      "size": 370,
+      "label": "pot de 370 g"
+    },
+    "price": 0.89,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "pantry": true,
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "sel",
+    "name": "Sel",
+    "aisle": "condiments-epices",
+    "unit": "g",
+    "pack": {
+      "size": 1000,
+      "label": "paquet de 1 kg"
+    },
+    "price": 0.39,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "pantry": true,
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "poivre",
+    "name": "Poivre moulu",
+    "aisle": "condiments-epices",
+    "unit": "g",
+    "pack": {
+      "size": 50,
+      "label": "pot de 50 g"
+    },
+    "price": 1.29,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "pantry": true,
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "curry",
+    "name": "Curry en poudre",
+    "aisle": "condiments-epices",
+    "unit": "g",
+    "pack": {
+      "size": 50,
+      "label": "pot de 50 g"
+    },
+    "price": 1.19,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "pantry": true,
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "paprika",
+    "name": "Paprika",
+    "aisle": "condiments-epices",
+    "unit": "g",
+    "pack": {
+      "size": 50,
+      "label": "pot de 50 g"
+    },
+    "price": 1.19,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "pantry": true,
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "cumin",
+    "name": "Cumin moulu",
+    "aisle": "condiments-epices",
+    "unit": "g",
+    "pack": {
+      "size": 50,
+      "label": "pot de 50 g"
+    },
+    "price": 1.29,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "pantry": true,
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "herbes-provence",
+    "name": "Herbes de Provence",
+    "aisle": "condiments-epices",
+    "unit": "g",
+    "pack": {
+      "size": 30,
+      "label": "pot de 30 g"
+    },
+    "price": 0.99,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "pantry": true,
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "muscade",
+    "name": "Noix de muscade moulue",
+    "aisle": "condiments-epices",
+    "unit": "g",
+    "pack": {
+      "size": 40,
+      "label": "pot de 40 g"
+    },
+    "price": 1.19,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "pantry": true,
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "ras-el-hanout",
+    "name": "Ras el hanout",
+    "aisle": "condiments-epices",
+    "unit": "g",
+    "pack": {
+      "size": 40,
+      "label": "pot de 40 g"
+    },
+    "price": 1.29,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "pantry": true,
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "oeufs",
+    "name": "Œufs",
+    "aisle": "cremerie",
+    "unit": "piece",
+    "pack": {
+      "size": 12,
+      "label": "boîte de 12"
+    },
+    "price": 2.99,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "lait",
+    "name": "Lait demi-écrémé",
+    "aisle": "cremerie",
+    "unit": "ml",
+    "pack": {
+      "size": 1000,
+      "label": "bouteille de 1 L"
+    },
+    "price": 1.05,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": false
+    }
+  },
+  {
+    "id": "beurre",
+    "name": "Beurre doux",
+    "aisle": "cremerie",
+    "unit": "g",
+    "pack": {
+      "size": 250,
+      "label": "plaquette de 250 g"
+    },
+    "price": 2.39,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": false
+    }
+  },
+  {
+    "id": "creme",
+    "name": "Crème fraîche épaisse",
+    "aisle": "cremerie",
+    "unit": "g",
+    "pack": {
+      "size": 200,
+      "label": "pot de 20 cl"
+    },
+    "price": 0.99,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": false
+    }
+  },
+  {
+    "id": "emmental",
+    "name": "Emmental râpé",
+    "aisle": "cremerie",
+    "unit": "g",
+    "pack": {
+      "size": 200,
+      "label": "sachet de 200 g"
+    },
+    "price": 1.89,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": false
+    }
+  },
+  {
+    "id": "mozzarella",
+    "name": "Mozzarella",
+    "aisle": "cremerie",
+    "unit": "g",
+    "pack": {
+      "size": 125,
+      "label": "boule de 125 g"
+    },
+    "price": 0.79,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": false
+    }
+  },
+  {
+    "id": "feta",
+    "name": "Feta",
+    "aisle": "cremerie",
+    "unit": "g",
+    "pack": {
+      "size": 200,
+      "label": "bloc de 200 g"
+    },
+    "price": 1.79,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": false
+    }
+  },
+  {
+    "id": "yaourt",
+    "name": "Yaourt nature",
+    "aisle": "cremerie",
+    "unit": "g",
+    "pack": {
+      "size": 500,
+      "label": "pack de 4 × 125 g"
+    },
+    "price": 0.85,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": false
+    }
+  },
+  {
+    "id": "pate-brisee",
+    "name": "Pâte brisée",
+    "aisle": "cremerie",
+    "unit": "piece",
+    "pack": {
+      "size": 1,
+      "label": "rouleau de 230 g"
+    },
+    "price": 0.89,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": false
+    }
+  },
+  {
+    "id": "pate-pizza",
+    "name": "Pâte à pizza",
+    "aisle": "cremerie",
+    "unit": "piece",
+    "pack": {
+      "size": 1,
+      "label": "rouleau de 260 g"
+    },
+    "price": 1.09,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "tortillas",
+    "name": "Tortillas de blé",
+    "aisle": "boulangerie",
+    "unit": "piece",
+    "pack": {
+      "size": 8,
+      "label": "paquet de 8"
+    },
+    "price": 1.49,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "pain-mie",
+    "name": "Pain de mie complet",
+    "aisle": "boulangerie",
+    "unit": "g",
+    "pack": {
+      "size": 500,
+      "label": "paquet de 500 g"
+    },
+    "price": 1.29,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "poulet-filet",
+    "name": "Filets de poulet",
+    "aisle": "boucherie-volaille",
+    "unit": "g",
+    "pack": {
+      "size": 500,
+      "label": "barquette de 500 g"
+    },
+    "price": 5.49,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": false,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "poulet-cuisses",
+    "name": "Cuisses de poulet",
+    "aisle": "boucherie-volaille",
+    "unit": "g",
+    "pack": {
+      "size": 1000,
+      "label": "barquette de 1 kg"
+    },
+    "price": 3.99,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": false,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "viande-hachee",
+    "name": "Bœuf haché 5 %",
+    "aisle": "boucherie-volaille",
+    "unit": "g",
+    "pack": {
+      "size": 500,
+      "label": "barquette de 500 g"
+    },
+    "price": 5.29,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": false,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "lardons",
+    "name": "Lardons fumés",
+    "aisle": "boucherie-volaille",
+    "unit": "g",
+    "pack": {
+      "size": 200,
+      "label": "barquette de 2 × 100 g"
+    },
+    "price": 1.69,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": false,
+      "porkFree": false,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "jambon",
+    "name": "Jambon blanc",
+    "aisle": "boucherie-volaille",
+    "unit": "g",
+    "pack": {
+      "size": 160,
+      "label": "paquet de 4 tranches"
+    },
+    "price": 1.79,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": false,
+      "porkFree": false,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "saucisses",
+    "name": "Saucisses de Toulouse",
+    "aisle": "boucherie-volaille",
+    "unit": "g",
+    "pack": {
+      "size": 450,
+      "label": "barquette de 4 (450 g)"
+    },
+    "price": 3.29,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": false,
+      "porkFree": false,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "colin",
+    "name": "Filets de colin surgelés",
+    "aisle": "surgeles",
+    "unit": "g",
+    "pack": {
+      "size": 400,
+      "label": "sachet de 400 g"
+    },
+    "price": 3.49,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": false,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "epinards",
+    "name": "Épinards hachés surgelés",
+    "aisle": "surgeles",
+    "unit": "g",
+    "pack": {
+      "size": 1000,
+      "label": "sachet de 1 kg"
+    },
+    "price": 1.79,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "petits-pois",
+    "name": "Petits pois surgelés",
+    "aisle": "surgeles",
+    "unit": "g",
+    "pack": {
+      "size": 1000,
+      "label": "sachet de 1 kg"
+    },
+    "price": 1.79,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "haricots-verts",
+    "name": "Haricots verts surgelés",
+    "aisle": "surgeles",
+    "unit": "g",
+    "pack": {
+      "size": 1000,
+      "label": "sachet de 1 kg"
+    },
+    "price": 1.89,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "brocoli",
+    "name": "Brocoli surgelé",
+    "aisle": "surgeles",
+    "unit": "g",
+    "pack": {
+      "size": 1000,
+      "label": "sachet de 1 kg"
+    },
+    "price": 1.99,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "poelee-legumes",
+    "name": "Poêlée de légumes surgelés",
+    "aisle": "surgeles",
+    "unit": "g",
+    "pack": {
+      "size": 1000,
+      "label": "sachet de 1 kg"
+    },
+    "price": 2.29,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "pommes-de-terre",
+    "name": "Pommes de terre",
+    "aisle": "fruits-legumes",
+    "unit": "g",
+    "pack": {
+      "size": 2500,
+      "label": "filet de 2,5 kg"
+    },
+    "price": 2.99,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "patate-douce",
+    "name": "Patates douces",
+    "aisle": "fruits-legumes",
+    "unit": "g",
+    "pack": {
+      "size": 1000,
+      "label": "filet de 1 kg"
+    },
+    "price": 2.29,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "carottes",
+    "name": "Carottes",
+    "aisle": "fruits-legumes",
+    "unit": "g",
+    "pack": {
+      "size": 1000,
+      "label": "sachet de 1 kg"
+    },
+    "price": 1.19,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "oignons",
+    "name": "Oignons jaunes",
+    "aisle": "fruits-legumes",
+    "unit": "g",
+    "pack": {
+      "size": 1000,
+      "label": "filet de 1 kg"
+    },
+    "price": 1.39,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "ail",
+    "name": "Ail",
+    "aisle": "fruits-legumes",
+    "unit": "g",
+    "pack": {
+      "size": 250,
+      "label": "filet de 250 g"
+    },
+    "price": 1.39,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "courgettes",
+    "name": "Courgettes",
+    "aisle": "fruits-legumes",
+    "unit": "g",
+    "pack": {
+      "size": 1000,
+      "label": "1 kg"
+    },
+    "price": 2.49,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "poireaux",
+    "name": "Poireaux",
+    "aisle": "fruits-legumes",
+    "unit": "g",
+    "pack": {
+      "size": 1000,
+      "label": "botte de 1 kg"
+    },
+    "price": 1.99,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "chou-fleur",
+    "name": "Chou-fleur",
+    "aisle": "fruits-legumes",
+    "unit": "g",
+    "pack": {
+      "size": 1000,
+      "label": "1 pièce (environ 1 kg)"
+    },
+    "price": 1.99,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "chou",
+    "name": "Chou vert",
+    "aisle": "fruits-legumes",
+    "unit": "g",
+    "pack": {
+      "size": 1000,
+      "label": "1 pièce (environ 1 kg)"
+    },
+    "price": 1.49,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "courge",
+    "name": "Courge butternut",
+    "aisle": "fruits-legumes",
+    "unit": "g",
+    "pack": {
+      "size": 1000,
+      "label": "1 pièce (environ 1 kg)"
+    },
+    "price": 1.79,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "champignons",
+    "name": "Champignons de Paris",
+    "aisle": "fruits-legumes",
+    "unit": "g",
+    "pack": {
+      "size": 250,
+      "label": "barquette de 250 g"
+    },
+    "price": 1.29,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "tomates",
+    "name": "Tomates",
+    "aisle": "fruits-legumes",
+    "unit": "g",
+    "pack": {
+      "size": 1000,
+      "label": "1 kg"
+    },
+    "price": 2.29,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "poivrons",
+    "name": "Poivrons",
+    "aisle": "fruits-legumes",
+    "unit": "g",
+    "pack": {
+      "size": 500,
+      "label": "sachet de 3 (500 g)"
+    },
+    "price": 2.19,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "salade",
+    "name": "Salade verte",
+    "aisle": "fruits-legumes",
+    "unit": "piece",
+    "pack": {
+      "size": 1,
+      "label": "1 pièce"
+    },
+    "price": 0.99,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "concombre",
+    "name": "Concombre",
+    "aisle": "fruits-legumes",
+    "unit": "piece",
+    "pack": {
+      "size": 1,
+      "label": "1 pièce"
+    },
+    "price": 0.79,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "citron",
+    "name": "Citrons",
+    "aisle": "fruits-legumes",
+    "unit": "piece",
+    "pack": {
+      "size": 4,
+      "label": "filet de 4"
+    },
+    "price": 1.49,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "persil",
+    "name": "Persil frais",
+    "aisle": "fruits-legumes",
+    "unit": "piece",
+    "pack": {
+      "size": 1,
+      "label": "1 bouquet"
+    },
+    "price": 0.89,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  }
+]

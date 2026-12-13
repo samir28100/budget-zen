@@ -1,0 +1,29 @@
+import type { Catalog, GeneratorInput, Ingredient, Recipe } from "./types";
+
+export const EXPRESS_MAX_MINUTES = 20;
+
+/** Régimes d'une recette, déduits de ses ingrédients (jamais saisis à la main). */
+export function recipeDiet(recipe: Recipe, byId: Map<string, Ingredient>) {
+  const items = recipe.ingredients.map((l) => byId.get(l.id)!);
+  return {
+    vegetarian: items.every((i) => i.diet.vegetarian),
+    porkFree: items.every((i) => i.diet.porkFree),
+    lactoseFree: items.every((i) => i.diet.lactoseFree),
+  };
+}
+
+export function allowedRecipes(
+  catalog: Catalog,
+  input: Pick<GeneratorInput, "constraints" | "mode">,
+): Recipe[] {
+  const byId = new Map(catalog.ingredients.map((i) => [i.id, i]));
+  return catalog.recipes.filter((r) => {
+    const diet = recipeDiet(r, byId);
+    if (input.constraints.vegetarian && !diet.vegetarian) return false;
+    if (input.constraints.porkFree && !diet.porkFree) return false;
+    if (input.constraints.lactoseFree && !diet.lactoseFree) return false;
+    if (input.mode === "express" && r.minutes > EXPRESS_MAX_MINUTES) return false;
+    if (input.mode === "batch" && !r.batchFriendly) return false;
+    return true;
+  });
+}

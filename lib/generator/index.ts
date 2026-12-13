@@ -1,0 +1,210 @@
+import { z } from "zod";
+import { catalog as defaultCatalog } from "./data";
+import { costPerServing } from "./cost";
+import { composeWeek, groupSlots, weekSlots, type Plan } from "./compose";
+import { allowedRecipes } from "./filter";
+import { buildShoppingList, round2 } from "./shopping-list";
+import type {
+  Catalog,
+  DayMenu,
+  GeneratorFailure,
+  GeneratorInput,
+  GeneratorResult,
+  GeneratorSuccess,
+  Ingredient,
+  Slot,
+} from "./types";
+
+export * from "./types";
+export { encodeInput, decodeInput } from "./code";
+export { randomSeed } from "./random";
+export { EXPRESS_MAX_MINUTES } from "./filter";
+
+export const BUDGET_MIN = 20;
+export const BUDGET_MAX = 120;
+/** Un enfant compte pour 0,6 portion adulte. */
+export const CHILD_PORTION = 0.6;
+const CHEAPEST_SEED = 20261213;
+
+export const DAY_LABELS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+
+export const inputSchema = z.object({
+  budget: z.number().int().min(BUDGET_MIN).max(BUDGET_MAX),
+  adults: z.number().int().min(1).max(6),
+  children: z.number().int().min(0).max(6),
+  meals: z
+    .object({ lunch: z.boolean(), dinner: z.boolean() })
+    .refine((m) => m.lunch || m.dinner, "Choisis au moins un repas"),
+  constraints: z.object({
+    vegetarian: z.boolean(),
+    porkFree: z.boolean(),
+    lactoseFree: z.boolean(),
+  }),
+  mode: z.enum(["express", "batch"]),
+  seed: z.number().int().min(0).max(0xffffff),
+});
+
+export function servingsFor(input: Pick<GeneratorInput, "adults" | "children">): number {
+  return round2(input.adults + CHILD_PORTION * input.children);
+}
+
+/** Point d'entrée unique : compose une semaine sous le budget, ou explique pourquoi c'est impossible. */
+export function generateWeek(
+  input: GeneratorInput,
+  catalog: Catalog = defaultCatalog,
+): GeneratorResult {
+  const parsed = inputSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      input,
+      reason: "invalid-input",
+      explanation: parsed.error.issues[0]?.message ?? "Paramètres invalides",
+    };
+  }
+
+  const byId = new Map(catalog.ingredients.map((i) => [i.id, i]));
+  const recipes = allowedRecipes(catalog, input);
+  const slots = weekSlots(input.meals);
+  const servingsPerMeal = servingsFor(input);
+
+  if (recipes.length < 3) {
+    return {
+      ok: false,
+      input,
+      reason: "not-enough-recipes",
+      explanation:
+        "Avec ces contraintes, on n'a pas encore assez de recettes pour composer une semaine variée. Essaie d'enlever une contrainte ou de passer en mode batch cooking.",
+    };
+  }
+
+  // Combien de repas couvre chaque plat cuisiné : 1 en express (puis 2 avec des restes si
+  // le budget est serré), 2 ou 3 en batch cooking. Jamais plus de plats que de recettes.
+  const minPerDish = Math.ceil(slots.length / recipes.length);
+  const base = input.mode === "batch" ? [slots.length >= 10 ? 3 : 2] : [1, 2];
+  const perDishOptions = [...new Set(base.map((k) => Math.max(k, minPerDish)))];
+
+  const attempts = perDishOptions.map((perDish) => ({
+    perDish,
+    groups: groupSlots(slots, perDish),
+  }));
+
+  for (const { groups } of attempts) {
+    const plan = composeWeek({
+      recipes,
+      byId,
+      groups,
+      servingsPerMeal,
+      budget: input.budget,
+      seed: input.seed,
+      objective: "balanced",
+    });
+    if (plan.totals.total <= input.budget && isValidPlan(plan)) {
+      return buildSuccess(input, plan, groups, servingsPerMeal, byId);
+    }
+  }
+
+  // Aucune semaine sous le budget : on cherche le prix plancher.
+  let cheapest: { plan: Plan; groups: Slot[][] } | null = null;
+  for (const { groups } of attempts) {
+    const plan = composeWeek({
+      recipes,
+      byId,
+      groups,
+      servingsPerMeal,
+      budget: input.budget,
+      seed: CHEAPEST_SEED,
+      objective: "cheapest",
+    });
+    if (isValidPlan(plan) && (!cheapest || plan.totals.total < cheapest.plan.totals.total)) {
+      cheapest = { plan, groups };
+    }
+  }
+  if (!cheapest) {
+    return {
+      ok: false,
+      input,
+      reason: "not-enough-recipes",
+      explanation:
+        "On n'a pas réussi à composer une semaine variée avec ces contraintes. Essaie d'en enlever une.",
+    };
+  }
+  if (cheapest.plan.totals.total <= input.budget) {
+    return buildSuccess(input, cheapest.plan, cheapest.groups, servingsPerMeal, byId);
+  }
+  return impossible(input, cheapest.plan.totals.total, slots.length, servingsPerMeal);
+}
+
+function isValidPlan(plan: Plan): boolean {
+  return new Set(plan.recipes.map((r) => r.id)).size === plan.recipes.length;
+}
+
+function impossible(
+  input: GeneratorInput,
+  cheapestTotal: number,
+  mealCount: number,
+  servings: number,
+): GeneratorFailure {
+  const minimumBudget = Math.ceil(cheapestTotal / 5) * 5;
+  const people =
+    input.children > 0
+      ? `${input.adults} adulte${input.adults > 1 ? "s" : ""} et ${input.children} enfant${input.children > 1 ? "s" : ""}`
+      : `${input.adults} adulte${input.adults > 1 ? "s" : ""}`;
+  const euros = (n: number) => `${Math.round(n)} €`;
+  return {
+    ok: false,
+    input,
+    reason: "budget-too-low",
+    minimumBudget,
+    explanation:
+      `Pour ${people} (${String(servings).replace(".", ",")} portions par repas) et ${mealCount} repas dans la semaine, ` +
+      `le panier le moins cher qu'on sait composer avec nos recettes coûte environ ${euros(cheapestTotal)}, ` +
+      `en achetant des paquets entiers. Avec ${euros(input.budget)}, on ne peut pas tenir sans sauter des repas. ` +
+      `Le budget minimum réaliste est de ${euros(minimumBudget)}.`,
+  };
+}
+
+function buildSuccess(
+  input: GeneratorInput,
+  plan: Plan,
+  groups: Slot[][],
+  servingsPerMeal: number,
+  byId: Map<string, Ingredient>,
+): GeneratorSuccess {
+  const days: DayMenu[] = DAY_LABELS.map((label, day) => ({ day, label, meals: [] }));
+  plan.recipes.forEach((recipe, i) => {
+    const perServing = round2(costPerServing(recipe, byId));
+    groups[i].forEach((slot, j) => {
+      days[slot.day].meals.push({
+        slot,
+        recipeId: recipe.id,
+        recipeName: recipe.name,
+        family: recipe.family,
+        minutes: recipe.minutes,
+        isLeftover: j > 0,
+        costPerServing: perServing,
+      });
+    });
+  });
+  const { groups: shoppingList, pantry } = buildShoppingList(plan.totals.needs, byId);
+  const total = round2(plan.totals.total);
+  return {
+    ok: true,
+    input,
+    servingsPerMeal,
+    days,
+    dishes: plan.recipes.map((r, i) => ({
+      recipeId: r.id,
+      recipeName: r.name,
+      slots: groups[i],
+      servings: round2(servingsPerMeal * groups[i].length),
+    })),
+    shoppingList,
+    pantry,
+    total,
+    groceriesTotal: round2(plan.totals.groceries),
+    pantryTotal: round2(plan.totals.pantry),
+    leftoverValue: round2(plan.totals.leftoverValue),
+    remaining: round2(input.budget - total),
+  };
+}

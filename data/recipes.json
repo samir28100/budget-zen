@@ -1,0 +1,2770 @@
+[
+  {
+    "id": "pates-tomate-thon",
+    "name": "Pâtes à la tomate et au thon",
+    "family": "pates",
+    "minutes": 15,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "pates",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "coulis-tomate",
+        "qtyPerServing": 90
+      },
+      {
+        "id": "thon",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "huile-olive",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "herbes-provence",
+        "qtyPerServing": 0.5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire les pâtes dans l'eau salée.",
+      "Fais revenir l'oignon émincé dans l'huile.",
+      "Ajoute le coulis, le thon émietté et les herbes, laisse mijoter 5 min.",
+      "Mélange avec les pâtes égouttées."
+    ]
+  },
+  {
+    "id": "spaghetti-bolognaise",
+    "name": "Spaghetti bolognaise",
+    "family": "pates",
+    "minutes": 35,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "spaghetti",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "viande-hachee",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "tomates-concassees",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "carottes",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "ail",
+        "qtyPerServing": 3
+      },
+      {
+        "id": "huile-olive",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "herbes-provence",
+        "qtyPerServing": 0.5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais revenir l'oignon, l'ail et la carotte râpée.",
+      "Ajoute la viande et fais-la dorer.",
+      "Verse les tomates et les herbes, laisse mijoter 20 min.",
+      "Sers sur les spaghetti cuits."
+    ]
+  },
+  {
+    "id": "spaghetti-lentilles",
+    "name": "Spaghetti bolognaise aux lentilles",
+    "family": "pates",
+    "minutes": 35,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "spaghetti",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "lentilles-corail",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "tomates-concassees",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "carottes",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "ail",
+        "qtyPerServing": 3
+      },
+      {
+        "id": "huile-olive",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "herbes-provence",
+        "qtyPerServing": 0.5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais revenir l'oignon, l'ail et la carotte râpée.",
+      "Ajoute les lentilles rincées, les tomates et 10 cl d'eau par portion.",
+      "Laisse mijoter 20 min.",
+      "Sers sur les spaghetti cuits."
+    ]
+  },
+  {
+    "id": "pates-pesto-haricots",
+    "name": "Pâtes au pesto et haricots verts",
+    "family": "pates",
+    "minutes": 15,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "pates",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "pesto",
+        "qtyPerServing": 25
+      },
+      {
+        "id": "haricots-verts",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire les pâtes avec les haricots verts dans la même eau salée.",
+      "Égoutte en gardant un peu d'eau de cuisson.",
+      "Mélange avec le pesto."
+    ]
+  },
+  {
+    "id": "pates-carbonara",
+    "name": "Pâtes carbonara",
+    "family": "pates",
+    "minutes": 15,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "pates",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "lardons",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "oeufs",
+        "qtyPerServing": 1
+      },
+      {
+        "id": "emmental",
+        "qtyPerServing": 15
+      },
+      {
+        "id": "poivre",
+        "qtyPerServing": 0.3
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire les pâtes.",
+      "Fais dorer les lardons à sec.",
+      "Bats les œufs avec le fromage et le poivre.",
+      "Hors du feu, mélange pâtes, lardons et œufs avec un peu d'eau de cuisson."
+    ]
+  },
+  {
+    "id": "pates-epinards-creme",
+    "name": "Pâtes crème épinards",
+    "family": "pates",
+    "minutes": 15,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "pates",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "epinards",
+        "qtyPerServing": 120
+      },
+      {
+        "id": "creme",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "ail",
+        "qtyPerServing": 3
+      },
+      {
+        "id": "emmental",
+        "qtyPerServing": 15
+      },
+      {
+        "id": "muscade",
+        "qtyPerServing": 0.2
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire les pâtes.",
+      "Fais chauffer les épinards avec l'ail écrasé.",
+      "Ajoute la crème et la muscade.",
+      "Mélange avec les pâtes et le fromage."
+    ]
+  },
+  {
+    "id": "pates-poulet-champignons",
+    "name": "Pâtes poulet et champignons",
+    "family": "pates",
+    "minutes": 20,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "pates",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "poulet-filet",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "champignons",
+        "qtyPerServing": 70
+      },
+      {
+        "id": "creme",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire les pâtes.",
+      "Fais dorer le poulet en dés dans l'huile, puis l'oignon et les champignons.",
+      "Ajoute la crème, laisse réduire 3 min.",
+      "Mélange avec les pâtes."
+    ]
+  },
+  {
+    "id": "pates-courgettes-feta",
+    "name": "Pâtes courgettes et feta",
+    "family": "pates",
+    "minutes": 20,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "pates",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "courgettes",
+        "qtyPerServing": 150
+      },
+      {
+        "id": "feta",
+        "qtyPerServing": 35
+      },
+      {
+        "id": "ail",
+        "qtyPerServing": 3
+      },
+      {
+        "id": "huile-olive",
+        "qtyPerServing": 8
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire les pâtes.",
+      "Fais sauter la courgette en dés avec l'ail dans l'huile d'olive.",
+      "Mélange avec les pâtes et émiette la feta dessus."
+    ]
+  },
+  {
+    "id": "gratin-pates-jambon",
+    "name": "Gratin de pâtes au jambon",
+    "family": "gratin-four",
+    "minutes": 35,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "pates",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "jambon",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "lait",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "farine",
+        "qtyPerServing": 10
+      },
+      {
+        "id": "beurre",
+        "qtyPerServing": 10
+      },
+      {
+        "id": "emmental",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire les pâtes 2 min de moins qu'indiqué.",
+      "Prépare une béchamel : beurre, farine, puis lait en fouettant.",
+      "Mélange pâtes, jambon en dés et béchamel dans un plat.",
+      "Couvre de fromage et enfourne 15 min à 200 °C."
+    ]
+  },
+  {
+    "id": "one-pot-pates-legumes",
+    "name": "One pot pasta tomate et légumes",
+    "family": "pates",
+    "minutes": 20,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "pates",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "tomates-concassees",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "courgettes",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "ail",
+        "qtyPerServing": 3
+      },
+      {
+        "id": "bouillon",
+        "qtyPerServing": 0.25
+      },
+      {
+        "id": "huile-olive",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Mets tout dans une grande casserole avec 25 cl d'eau par portion.",
+      "Porte à ébullition et laisse cuire 12 min en remuant.",
+      "Arrête quand l'eau est presque absorbée."
+    ]
+  },
+  {
+    "id": "pates-sardines-citron",
+    "name": "Pâtes aux sardines et citron",
+    "family": "pates",
+    "minutes": 15,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "spaghetti",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "sardines",
+        "qtyPerServing": 45
+      },
+      {
+        "id": "citron",
+        "qtyPerServing": 0.25
+      },
+      {
+        "id": "ail",
+        "qtyPerServing": 3
+      },
+      {
+        "id": "persil",
+        "qtyPerServing": 0.15
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire les spaghetti.",
+      "Écrase les sardines avec un peu de leur huile, l'ail et le zeste de citron.",
+      "Mélange avec les pâtes, le jus de citron et le persil."
+    ]
+  },
+  {
+    "id": "riz-cantonais",
+    "name": "Riz cantonais",
+    "family": "riz-cereales",
+    "minutes": 20,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "riz",
+        "qtyPerServing": 75
+      },
+      {
+        "id": "oeufs",
+        "qtyPerServing": 1
+      },
+      {
+        "id": "jambon",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "petits-pois",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 20
+      },
+      {
+        "id": "sauce-soja",
+        "qtyPerServing": 10
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 8
+      }
+    ],
+    "steps": [
+      "Fais cuire le riz (l'idéal : la veille).",
+      "Fais une omelette fine, coupe-la en lanières.",
+      "Fais sauter riz, petits pois, jambon et oignon dans l'huile.",
+      "Ajoute l'omelette et la sauce soja."
+    ]
+  },
+  {
+    "id": "riz-saute-legumes",
+    "name": "Riz sauté aux légumes et à l'œuf",
+    "family": "riz-cereales",
+    "minutes": 20,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "riz",
+        "qtyPerServing": 75
+      },
+      {
+        "id": "oeufs",
+        "qtyPerServing": 1
+      },
+      {
+        "id": "poelee-legumes",
+        "qtyPerServing": 150
+      },
+      {
+        "id": "sauce-soja",
+        "qtyPerServing": 10
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 8
+      }
+    ],
+    "steps": [
+      "Fais cuire le riz.",
+      "Fais sauter les légumes dans l'huile 8 min.",
+      "Pousse-les sur le côté, brouille l'œuf, puis ajoute le riz et la sauce soja."
+    ]
+  },
+  {
+    "id": "risotto-champignons",
+    "name": "Risotto aux champignons",
+    "family": "riz-cereales",
+    "minutes": 30,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "riz",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "champignons",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "bouillon",
+        "qtyPerServing": 0.5
+      },
+      {
+        "id": "emmental",
+        "qtyPerServing": 20
+      },
+      {
+        "id": "beurre",
+        "qtyPerServing": 8
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais revenir l'oignon dans le beurre, ajoute le riz et nacre-le 2 min.",
+      "Verse le bouillon chaud louche par louche pendant 18 min.",
+      "Ajoute les champignons poêlés et le fromage."
+    ]
+  },
+  {
+    "id": "poulet-curry-riz",
+    "name": "Poulet au curry et riz",
+    "family": "volaille",
+    "minutes": 30,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "poulet-filet",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "lait-coco",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "curry",
+        "qtyPerServing": 2
+      },
+      {
+        "id": "riz",
+        "qtyPerServing": 70
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais dorer le poulet en morceaux et l'oignon dans l'huile.",
+      "Ajoute le curry, puis le lait de coco.",
+      "Laisse mijoter 15 min.",
+      "Sers avec le riz."
+    ]
+  },
+  {
+    "id": "chili-sin-carne",
+    "name": "Chili sin carne",
+    "family": "legumineuses",
+    "minutes": 35,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "haricots-rouges",
+        "qtyPerServing": 120
+      },
+      {
+        "id": "tomates-concassees",
+        "qtyPerServing": 120
+      },
+      {
+        "id": "mais",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "poivrons",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "cumin",
+        "qtyPerServing": 1
+      },
+      {
+        "id": "paprika",
+        "qtyPerServing": 1
+      },
+      {
+        "id": "riz",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais revenir oignon et poivron dans l'huile.",
+      "Ajoute les épices, les tomates, les haricots et le maïs.",
+      "Laisse mijoter 20 min.",
+      "Sers avec du riz."
+    ]
+  },
+  {
+    "id": "chili-con-carne",
+    "name": "Chili con carne",
+    "family": "viande",
+    "minutes": 40,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "viande-hachee",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "haricots-rouges",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "tomates-concassees",
+        "qtyPerServing": 120
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "cumin",
+        "qtyPerServing": 1
+      },
+      {
+        "id": "paprika",
+        "qtyPerServing": 1
+      },
+      {
+        "id": "riz",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais dorer la viande et l'oignon.",
+      "Ajoute les épices, les tomates et les haricots.",
+      "Laisse mijoter 25 min.",
+      "Sers avec du riz."
+    ]
+  },
+  {
+    "id": "taboule-pois-chiches",
+    "name": "Taboulé aux pois chiches",
+    "family": "salade-complete",
+    "minutes": 15,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "semoule",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "pois-chiches",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "tomates",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "concombre",
+        "qtyPerServing": 0.25
+      },
+      {
+        "id": "citron",
+        "qtyPerServing": 0.25
+      },
+      {
+        "id": "persil",
+        "qtyPerServing": 0.2
+      },
+      {
+        "id": "huile-olive",
+        "qtyPerServing": 10
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Verse le même volume d'eau bouillante salée sur la semoule, couvre 5 min.",
+      "Égrène, ajoute tomates, concombre, pois chiches et persil.",
+      "Assaisonne avec citron et huile d'olive."
+    ]
+  },
+  {
+    "id": "couscous-legumes",
+    "name": "Couscous de légumes et pois chiches",
+    "family": "riz-cereales",
+    "minutes": 45,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "semoule",
+        "qtyPerServing": 70
+      },
+      {
+        "id": "pois-chiches",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "carottes",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "courgettes",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "concentre-tomate",
+        "qtyPerServing": 10
+      },
+      {
+        "id": "ras-el-hanout",
+        "qtyPerServing": 2
+      },
+      {
+        "id": "huile-olive",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais revenir l'oignon, ajoute le concentré et les épices.",
+      "Ajoute carottes, courgettes, pois chiches et 25 cl d'eau par portion.",
+      "Laisse mijoter 30 min.",
+      "Sers avec la semoule."
+    ]
+  },
+  {
+    "id": "boulgour-legumes-feta",
+    "name": "Boulgour aux légumes rôtis et feta",
+    "family": "riz-cereales",
+    "minutes": 35,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "boulgour",
+        "qtyPerServing": 70
+      },
+      {
+        "id": "courgettes",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "poivrons",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "feta",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "huile-olive",
+        "qtyPerServing": 10
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais rôtir les légumes en morceaux avec l'huile 25 min à 210 °C.",
+      "Fais cuire le boulgour.",
+      "Mélange et émiette la feta dessus."
+    ]
+  },
+  {
+    "id": "nouilles-sautees-poulet",
+    "name": "Nouilles sautées au poulet",
+    "family": "riz-cereales",
+    "minutes": 20,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "nouilles",
+        "qtyPerServing": 70
+      },
+      {
+        "id": "poulet-filet",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "carottes",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "chou",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "sauce-soja",
+        "qtyPerServing": 12
+      },
+      {
+        "id": "ail",
+        "qtyPerServing": 3
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 8
+      }
+    ],
+    "steps": [
+      "Fais cuire les nouilles 3 min, égoutte.",
+      "Fais sauter le poulet en lanières dans l'huile.",
+      "Ajoute carotte et chou émincés, puis les nouilles et la sauce soja."
+    ]
+  },
+  {
+    "id": "nouilles-sautees-legumes",
+    "name": "Nouilles sautées aux légumes et à l'œuf",
+    "family": "riz-cereales",
+    "minutes": 15,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "nouilles",
+        "qtyPerServing": 70
+      },
+      {
+        "id": "oeufs",
+        "qtyPerServing": 1
+      },
+      {
+        "id": "chou",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "carottes",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "sauce-soja",
+        "qtyPerServing": 12
+      },
+      {
+        "id": "ail",
+        "qtyPerServing": 3
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 8
+      }
+    ],
+    "steps": [
+      "Fais cuire les nouilles 3 min, égoutte.",
+      "Fais sauter chou et carotte émincés dans l'huile avec l'ail.",
+      "Ajoute l'œuf battu, puis les nouilles et la sauce soja."
+    ]
+  },
+  {
+    "id": "dahl-lentilles",
+    "name": "Dahl de lentilles corail",
+    "family": "legumineuses",
+    "minutes": 25,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "lentilles-corail",
+        "qtyPerServing": 70
+      },
+      {
+        "id": "lait-coco",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "tomates-concassees",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "ail",
+        "qtyPerServing": 3
+      },
+      {
+        "id": "curry",
+        "qtyPerServing": 2
+      },
+      {
+        "id": "riz",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais revenir oignon et ail avec le curry.",
+      "Ajoute les lentilles rincées, les tomates, le lait de coco et 15 cl d'eau par portion.",
+      "Laisse cuire 15 min en remuant.",
+      "Sers avec du riz."
+    ]
+  },
+  {
+    "id": "lentilles-carottes-saucisse",
+    "name": "Lentilles, carottes et saucisses",
+    "family": "legumineuses",
+    "minutes": 40,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "lentilles-vertes",
+        "qtyPerServing": 70
+      },
+      {
+        "id": "saucisses",
+        "qtyPerServing": 110
+      },
+      {
+        "id": "carottes",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "bouillon",
+        "qtyPerServing": 0.25
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais dorer les saucisses, réserve.",
+      "Dans la même cocotte, mets lentilles, carottes, oignon et bouillon, couvre d'eau.",
+      "Laisse cuire 25 min, puis remets les saucisses 10 min."
+    ]
+  },
+  {
+    "id": "salade-lentilles-oeuf",
+    "name": "Salade de lentilles, œuf et carottes",
+    "family": "salade-complete",
+    "minutes": 30,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "lentilles-vertes",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "oeufs",
+        "qtyPerServing": 1
+      },
+      {
+        "id": "carottes",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 15
+      },
+      {
+        "id": "moutarde",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "vinaigre",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 10
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire les lentilles 20 min à l'eau, égoutte.",
+      "Fais cuire les œufs 9 min.",
+      "Mélange lentilles, carotte râpée, oignon et vinaigrette moutarde.",
+      "Ajoute les œufs en quartiers."
+    ]
+  },
+  {
+    "id": "curry-pois-chiches",
+    "name": "Curry de pois chiches aux épinards",
+    "family": "legumineuses",
+    "minutes": 20,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "pois-chiches",
+        "qtyPerServing": 130
+      },
+      {
+        "id": "epinards",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "lait-coco",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "tomates-concassees",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "curry",
+        "qtyPerServing": 2
+      },
+      {
+        "id": "riz",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais revenir l'oignon avec le curry.",
+      "Ajoute tomates, lait de coco, pois chiches et épinards.",
+      "Laisse mijoter 10 min.",
+      "Sers avec du riz."
+    ]
+  },
+  {
+    "id": "soupe-pois-casses",
+    "name": "Soupe de pois cassés",
+    "family": "soupe",
+    "minutes": 50,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "pois-casses",
+        "qtyPerServing": 70
+      },
+      {
+        "id": "carottes",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "bouillon",
+        "qtyPerServing": 0.5
+      },
+      {
+        "id": "lardons",
+        "qtyPerServing": 20
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Mets pois cassés, carottes, oignon et bouillon dans 40 cl d'eau par portion.",
+      "Laisse cuire 45 min.",
+      "Mixe et ajoute les lardons dorés."
+    ]
+  },
+  {
+    "id": "houmous-crudites-wrap",
+    "name": "Wraps houmous et crudités",
+    "family": "salade-complete",
+    "minutes": 15,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "tortillas",
+        "qtyPerServing": 2
+      },
+      {
+        "id": "pois-chiches",
+        "qtyPerServing": 90
+      },
+      {
+        "id": "citron",
+        "qtyPerServing": 0.25
+      },
+      {
+        "id": "ail",
+        "qtyPerServing": 2
+      },
+      {
+        "id": "carottes",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "salade",
+        "qtyPerServing": 0.2
+      },
+      {
+        "id": "huile-olive",
+        "qtyPerServing": 8
+      },
+      {
+        "id": "cumin",
+        "qtyPerServing": 0.5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Mixe pois chiches, citron, ail, cumin et huile pour faire un houmous.",
+      "Étale-le sur les tortillas.",
+      "Ajoute carotte râpée et salade, roule."
+    ]
+  },
+  {
+    "id": "haricots-blancs-tomate",
+    "name": "Haricots blancs à la tomate et œuf au plat",
+    "family": "legumineuses",
+    "minutes": 15,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "haricots-blancs",
+        "qtyPerServing": 125
+      },
+      {
+        "id": "tomates-concassees",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "oeufs",
+        "qtyPerServing": 1
+      },
+      {
+        "id": "paprika",
+        "qtyPerServing": 1
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "pain-mie",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais revenir l'oignon avec le paprika.",
+      "Ajoute tomates et haricots, laisse mijoter 8 min.",
+      "Casse les œufs dessus, couvre 4 min.",
+      "Sers avec du pain grillé."
+    ]
+  },
+  {
+    "id": "burritos-haricots",
+    "name": "Burritos haricots rouges et riz",
+    "family": "legumineuses",
+    "minutes": 20,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "tortillas",
+        "qtyPerServing": 2
+      },
+      {
+        "id": "haricots-rouges",
+        "qtyPerServing": 90
+      },
+      {
+        "id": "riz",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "mais",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "emmental",
+        "qtyPerServing": 20
+      },
+      {
+        "id": "cumin",
+        "qtyPerServing": 0.5
+      },
+      {
+        "id": "salade",
+        "qtyPerServing": 0.15
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire le riz.",
+      "Écrase grossièrement les haricots avec le cumin et réchauffe-les.",
+      "Garnis les tortillas de riz, haricots, maïs, fromage et salade.",
+      "Roule et dore 2 min à la poêle."
+    ]
+  },
+  {
+    "id": "omelette-pommes-de-terre",
+    "name": "Omelette aux pommes de terre",
+    "family": "oeufs",
+    "minutes": 25,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "oeufs",
+        "qtyPerServing": 2.5
+      },
+      {
+        "id": "pommes-de-terre",
+        "qtyPerServing": 150
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 10
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire les pommes de terre en fines rondelles avec l'oignon dans l'huile 15 min.",
+      "Verse les œufs battus salés.",
+      "Laisse prendre à feu doux, retourne."
+    ]
+  },
+  {
+    "id": "omelette-champignons",
+    "name": "Omelette aux champignons et salade",
+    "family": "oeufs",
+    "minutes": 15,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "oeufs",
+        "qtyPerServing": 2.5
+      },
+      {
+        "id": "champignons",
+        "qtyPerServing": 70
+      },
+      {
+        "id": "emmental",
+        "qtyPerServing": 15
+      },
+      {
+        "id": "beurre",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "salade",
+        "qtyPerServing": 0.25
+      },
+      {
+        "id": "vinaigre",
+        "qtyPerServing": 3
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais revenir les champignons émincés dans le beurre.",
+      "Verse les œufs battus, ajoute le fromage.",
+      "Plie l'omelette et sers avec la salade."
+    ]
+  },
+  {
+    "id": "shakshuka",
+    "name": "Shakshuka (œufs pochés à la tomate)",
+    "family": "oeufs",
+    "minutes": 25,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "oeufs",
+        "qtyPerServing": 2
+      },
+      {
+        "id": "tomates-concassees",
+        "qtyPerServing": 150
+      },
+      {
+        "id": "poivrons",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "cumin",
+        "qtyPerServing": 0.5
+      },
+      {
+        "id": "paprika",
+        "qtyPerServing": 1
+      },
+      {
+        "id": "huile-olive",
+        "qtyPerServing": 8
+      },
+      {
+        "id": "pain-mie",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais revenir oignon et poivron dans l'huile.",
+      "Ajoute les tomates et les épices, laisse réduire 10 min.",
+      "Creuse des puits, casse les œufs, couvre 6 min.",
+      "Sers avec du pain."
+    ]
+  },
+  {
+    "id": "oeufs-cocotte-epinards",
+    "name": "Œufs cocotte aux épinards",
+    "family": "oeufs",
+    "minutes": 20,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "oeufs",
+        "qtyPerServing": 2
+      },
+      {
+        "id": "epinards",
+        "qtyPerServing": 120
+      },
+      {
+        "id": "creme",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "emmental",
+        "qtyPerServing": 10
+      },
+      {
+        "id": "pain-mie",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais décongeler les épinards à la poêle.",
+      "Répartis-les dans des ramequins, casse les œufs dessus, ajoute crème et fromage.",
+      "Enfourne 10 min à 180 °C. Sers avec du pain grillé."
+    ]
+  },
+  {
+    "id": "quiche-poireaux",
+    "name": "Quiche aux poireaux",
+    "family": "galette-tarte",
+    "minutes": 50,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "pate-brisee",
+        "qtyPerServing": 0.25
+      },
+      {
+        "id": "poireaux",
+        "qtyPerServing": 120
+      },
+      {
+        "id": "oeufs",
+        "qtyPerServing": 0.75
+      },
+      {
+        "id": "creme",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "lait",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "emmental",
+        "qtyPerServing": 15
+      },
+      {
+        "id": "beurre",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais fondre les poireaux émincés dans le beurre 10 min.",
+      "Bats œufs, crème et lait.",
+      "Étale les poireaux sur la pâte, verse l'appareil, ajoute le fromage.",
+      "Enfourne 35 min à 190 °C."
+    ]
+  },
+  {
+    "id": "quiche-lorraine",
+    "name": "Quiche lorraine",
+    "family": "galette-tarte",
+    "minutes": 45,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "pate-brisee",
+        "qtyPerServing": 0.25
+      },
+      {
+        "id": "lardons",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "oeufs",
+        "qtyPerServing": 0.75
+      },
+      {
+        "id": "creme",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "lait",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "emmental",
+        "qtyPerServing": 15
+      },
+      {
+        "id": "muscade",
+        "qtyPerServing": 0.2
+      }
+    ],
+    "steps": [
+      "Fais dorer les lardons.",
+      "Bats œufs, crème, lait et muscade.",
+      "Répartis lardons et fromage sur la pâte, verse l'appareil.",
+      "Enfourne 35 min à 190 °C."
+    ]
+  },
+  {
+    "id": "tortilla-courgettes",
+    "name": "Frittata aux courgettes",
+    "family": "oeufs",
+    "minutes": 25,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "oeufs",
+        "qtyPerServing": 2.5
+      },
+      {
+        "id": "courgettes",
+        "qtyPerServing": 120
+      },
+      {
+        "id": "feta",
+        "qtyPerServing": 20
+      },
+      {
+        "id": "huile-olive",
+        "qtyPerServing": 8
+      },
+      {
+        "id": "herbes-provence",
+        "qtyPerServing": 0.3
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais revenir la courgette en rondelles dans l'huile.",
+      "Verse les œufs battus avec la feta et les herbes.",
+      "Laisse prendre à feu doux, puis 5 min sous le gril du four."
+    ]
+  },
+  {
+    "id": "croque-monsieur-salade",
+    "name": "Croque-monsieur et salade",
+    "family": "oeufs",
+    "minutes": 15,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "pain-mie",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "jambon",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "emmental",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "beurre",
+        "qtyPerServing": 8
+      },
+      {
+        "id": "salade",
+        "qtyPerServing": 0.25
+      },
+      {
+        "id": "vinaigre",
+        "qtyPerServing": 3
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 5
+      }
+    ],
+    "steps": [
+      "Garnis le pain de jambon et de fromage, beurre l'extérieur.",
+      "Fais dorer à la poêle 3 min par face.",
+      "Sers avec la salade."
+    ]
+  },
+  {
+    "id": "galettes-flocons",
+    "name": "Galettes de flocons d'avoine aux carottes",
+    "family": "oeufs",
+    "minutes": 25,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "flocons-avoine",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "oeufs",
+        "qtyPerServing": 1
+      },
+      {
+        "id": "carottes",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "emmental",
+        "qtyPerServing": 15
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 20
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 10
+      },
+      {
+        "id": "salade",
+        "qtyPerServing": 0.25
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Mélange flocons, œuf, carotte râpée, oignon et fromage. Laisse gonfler 5 min.",
+      "Forme des galettes et fais-les dorer 4 min par face dans l'huile.",
+      "Sers avec la salade."
+    ]
+  },
+  {
+    "id": "soupe-poireaux-pdt",
+    "name": "Soupe poireaux et pommes de terre",
+    "family": "soupe",
+    "minutes": 35,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "poireaux",
+        "qtyPerServing": 150
+      },
+      {
+        "id": "pommes-de-terre",
+        "qtyPerServing": 120
+      },
+      {
+        "id": "bouillon",
+        "qtyPerServing": 0.5
+      },
+      {
+        "id": "creme",
+        "qtyPerServing": 15
+      },
+      {
+        "id": "pain-mie",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire poireaux et pommes de terre dans 35 cl d'eau par portion avec le bouillon, 25 min.",
+      "Mixe avec la crème.",
+      "Sers avec du pain."
+    ]
+  },
+  {
+    "id": "veloute-courge",
+    "name": "Velouté de butternut",
+    "family": "soupe",
+    "minutes": 35,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "courge",
+        "qtyPerServing": 250
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "bouillon",
+        "qtyPerServing": 0.5
+      },
+      {
+        "id": "lait-coco",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "pain-mie",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire la courge en cubes avec l'oignon dans le bouillon, 25 min.",
+      "Mixe avec le lait de coco.",
+      "Sers avec du pain."
+    ]
+  },
+  {
+    "id": "soupe-carottes-lentilles",
+    "name": "Soupe carottes, lentilles corail et cumin",
+    "family": "soupe",
+    "minutes": 30,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "carottes",
+        "qtyPerServing": 150
+      },
+      {
+        "id": "lentilles-corail",
+        "qtyPerServing": 35
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "cumin",
+        "qtyPerServing": 0.5
+      },
+      {
+        "id": "bouillon",
+        "qtyPerServing": 0.5
+      },
+      {
+        "id": "pain-mie",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais revenir l'oignon et le cumin.",
+      "Ajoute carottes, lentilles, bouillon et 35 cl d'eau par portion.",
+      "Laisse cuire 20 min et mixe."
+    ]
+  },
+  {
+    "id": "minestrone",
+    "name": "Minestrone",
+    "family": "soupe",
+    "minutes": 40,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "pates",
+        "qtyPerServing": 35
+      },
+      {
+        "id": "haricots-blancs",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "carottes",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "courgettes",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "tomates-concassees",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "bouillon",
+        "qtyPerServing": 0.5
+      },
+      {
+        "id": "huile-olive",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais revenir l'oignon, ajoute les légumes en dés.",
+      "Verse tomates, bouillon et 35 cl d'eau par portion, laisse cuire 20 min.",
+      "Ajoute pâtes et haricots, prolonge 10 min."
+    ]
+  },
+  {
+    "id": "soupe-chou-fleur",
+    "name": "Velouté de chou-fleur",
+    "family": "soupe",
+    "minutes": 30,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "chou-fleur",
+        "qtyPerServing": 220
+      },
+      {
+        "id": "pommes-de-terre",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "bouillon",
+        "qtyPerServing": 0.5
+      },
+      {
+        "id": "emmental",
+        "qtyPerServing": 15
+      },
+      {
+        "id": "pain-mie",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire chou-fleur et pomme de terre dans le bouillon 20 min.",
+      "Mixe avec le fromage.",
+      "Sers avec du pain."
+    ]
+  },
+  {
+    "id": "gratin-dauphinois",
+    "name": "Gratin de pommes de terre",
+    "family": "gratin-four",
+    "minutes": 60,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "pommes-de-terre",
+        "qtyPerServing": 250
+      },
+      {
+        "id": "lait",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "creme",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "ail",
+        "qtyPerServing": 2
+      },
+      {
+        "id": "muscade",
+        "qtyPerServing": 0.2
+      },
+      {
+        "id": "salade",
+        "qtyPerServing": 0.25
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Coupe les pommes de terre en fines rondelles.",
+      "Fais-les précuire 10 min dans le lait avec l'ail et la muscade.",
+      "Verse dans un plat, ajoute la crème, enfourne 45 min à 180 °C.",
+      "Sers avec la salade."
+    ]
+  },
+  {
+    "id": "gratin-chou-fleur",
+    "name": "Gratin de chou-fleur",
+    "family": "gratin-four",
+    "minutes": 40,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "chou-fleur",
+        "qtyPerServing": 250
+      },
+      {
+        "id": "lait",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "farine",
+        "qtyPerServing": 10
+      },
+      {
+        "id": "beurre",
+        "qtyPerServing": 10
+      },
+      {
+        "id": "emmental",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "muscade",
+        "qtyPerServing": 0.2
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire le chou-fleur 10 min à l'eau.",
+      "Prépare une béchamel avec beurre, farine et lait.",
+      "Nappe le chou-fleur, couvre de fromage.",
+      "Enfourne 20 min à 200 °C."
+    ]
+  },
+  {
+    "id": "hachis-parmentier",
+    "name": "Hachis parmentier",
+    "family": "gratin-four",
+    "minutes": 50,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "viande-hachee",
+        "qtyPerServing": 90
+      },
+      {
+        "id": "pommes-de-terre",
+        "qtyPerServing": 220
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "lait",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "beurre",
+        "qtyPerServing": 10
+      },
+      {
+        "id": "emmental",
+        "qtyPerServing": 15
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais une purée avec les pommes de terre, le lait et le beurre.",
+      "Fais dorer la viande avec l'oignon.",
+      "Mets la viande au fond du plat, la purée dessus, puis le fromage.",
+      "Enfourne 20 min à 200 °C."
+    ]
+  },
+  {
+    "id": "parmentier-lentilles",
+    "name": "Parmentier de lentilles",
+    "family": "gratin-four",
+    "minutes": 50,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "lentilles-vertes",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "pommes-de-terre",
+        "qtyPerServing": 200
+      },
+      {
+        "id": "carottes",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "tomates-concassees",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "lait",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "beurre",
+        "qtyPerServing": 10
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire les lentilles avec carotte, oignon et tomates 25 min.",
+      "Fais une purée avec pommes de terre, lait et beurre.",
+      "Lentilles au fond, purée dessus.",
+      "Enfourne 15 min à 200 °C."
+    ]
+  },
+  {
+    "id": "gratin-courgettes-riz",
+    "name": "Gratin de courgettes au riz",
+    "family": "gratin-four",
+    "minutes": 40,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "courgettes",
+        "qtyPerServing": 200
+      },
+      {
+        "id": "riz",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "oeufs",
+        "qtyPerServing": 0.5
+      },
+      {
+        "id": "creme",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "emmental",
+        "qtyPerServing": 25
+      },
+      {
+        "id": "ail",
+        "qtyPerServing": 2
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire le riz.",
+      "Fais revenir les courgettes en dés avec l'ail.",
+      "Mélange avec le riz, l'œuf battu et la crème, couvre de fromage.",
+      "Enfourne 20 min à 200 °C."
+    ]
+  },
+  {
+    "id": "pizza-maison",
+    "name": "Pizza maison tomate, champignons, mozzarella",
+    "family": "galette-tarte",
+    "minutes": 30,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "pate-pizza",
+        "qtyPerServing": 0.33
+      },
+      {
+        "id": "coulis-tomate",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "mozzarella",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "champignons",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "herbes-provence",
+        "qtyPerServing": 0.3
+      },
+      {
+        "id": "salade",
+        "qtyPerServing": 0.25
+      }
+    ],
+    "steps": [
+      "Étale la pâte, couvre de coulis.",
+      "Ajoute champignons émincés et mozzarella.",
+      "Enfourne 15 min à 240 °C. Sers avec la salade."
+    ]
+  },
+  {
+    "id": "tarte-thon-tomate",
+    "name": "Tarte thon, tomate et moutarde",
+    "family": "galette-tarte",
+    "minutes": 45,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "pate-brisee",
+        "qtyPerServing": 0.25
+      },
+      {
+        "id": "thon",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "tomates",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "moutarde",
+        "qtyPerServing": 8
+      },
+      {
+        "id": "oeufs",
+        "qtyPerServing": 0.5
+      },
+      {
+        "id": "creme",
+        "qtyPerServing": 25
+      },
+      {
+        "id": "emmental",
+        "qtyPerServing": 15
+      }
+    ],
+    "steps": [
+      "Étale la moutarde sur la pâte.",
+      "Ajoute thon émietté et tomates en rondelles.",
+      "Verse œufs battus avec la crème, puis le fromage.",
+      "Enfourne 30 min à 190 °C."
+    ]
+  },
+  {
+    "id": "patates-douces-farcies",
+    "name": "Patates douces rôties, pois chiches et yaourt",
+    "family": "gratin-four",
+    "minutes": 45,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "patate-douce",
+        "qtyPerServing": 250
+      },
+      {
+        "id": "pois-chiches",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "yaourt",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "paprika",
+        "qtyPerServing": 1
+      },
+      {
+        "id": "citron",
+        "qtyPerServing": 0.15
+      },
+      {
+        "id": "huile-olive",
+        "qtyPerServing": 8
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Coupe les patates douces en deux, fais-les rôtir 35 min à 200 °C.",
+      "Fais rôtir les pois chiches avec paprika et huile les 15 dernières minutes.",
+      "Garnis de pois chiches et de yaourt citronné."
+    ]
+  },
+  {
+    "id": "poulet-roti-pdt",
+    "name": "Cuisses de poulet rôties et pommes de terre",
+    "family": "volaille",
+    "minutes": 55,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "poulet-cuisses",
+        "qtyPerServing": 250
+      },
+      {
+        "id": "pommes-de-terre",
+        "qtyPerServing": 200
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "herbes-provence",
+        "qtyPerServing": 0.5
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 8
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Mets poulet, pommes de terre en quartiers et oignon dans un plat.",
+      "Arrose d'huile, sale, ajoute les herbes.",
+      "Enfourne 50 min à 200 °C en retournant à mi-cuisson."
+    ]
+  },
+  {
+    "id": "poulet-basquaise",
+    "name": "Poulet basquaise et riz",
+    "family": "volaille",
+    "minutes": 45,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "poulet-cuisses",
+        "qtyPerServing": 250
+      },
+      {
+        "id": "poivrons",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "tomates-concassees",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "ail",
+        "qtyPerServing": 3
+      },
+      {
+        "id": "paprika",
+        "qtyPerServing": 1
+      },
+      {
+        "id": "riz",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais dorer les cuisses dans l'huile.",
+      "Ajoute oignon, ail et poivrons, puis tomates et paprika.",
+      "Couvre et laisse mijoter 35 min.",
+      "Sers avec du riz."
+    ]
+  },
+  {
+    "id": "poulet-moutarde",
+    "name": "Émincé de poulet à la moutarde et haricots verts",
+    "family": "volaille",
+    "minutes": 20,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "poulet-filet",
+        "qtyPerServing": 110
+      },
+      {
+        "id": "moutarde",
+        "qtyPerServing": 10
+      },
+      {
+        "id": "creme",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "haricots-verts",
+        "qtyPerServing": 150
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire les haricots verts 10 min.",
+      "Fais dorer le poulet émincé dans l'huile.",
+      "Ajoute moutarde et crème, laisse épaissir 2 min."
+    ]
+  },
+  {
+    "id": "wraps-poulet",
+    "name": "Wraps poulet, crudités et yaourt",
+    "family": "volaille",
+    "minutes": 20,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "tortillas",
+        "qtyPerServing": 2
+      },
+      {
+        "id": "poulet-filet",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "yaourt",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "salade",
+        "qtyPerServing": 0.2
+      },
+      {
+        "id": "tomates",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "paprika",
+        "qtyPerServing": 1
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais dorer le poulet en lanières avec le paprika.",
+      "Garnis les tortillas de salade, tomate, poulet et yaourt.",
+      "Roule et sers."
+    ]
+  },
+  {
+    "id": "poulet-poelee-semoule",
+    "name": "Poulet aux légumes et semoule",
+    "family": "volaille",
+    "minutes": 20,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "poulet-filet",
+        "qtyPerServing": 90
+      },
+      {
+        "id": "poelee-legumes",
+        "qtyPerServing": 150
+      },
+      {
+        "id": "semoule",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "ras-el-hanout",
+        "qtyPerServing": 1
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Prépare la semoule à l'eau bouillante salée.",
+      "Fais dorer le poulet en dés avec les épices.",
+      "Ajoute la poêlée, laisse cuire 10 min.",
+      "Sers sur la semoule."
+    ]
+  },
+  {
+    "id": "boulettes-tomate",
+    "name": "Boulettes de bœuf à la tomate et pâtes",
+    "family": "viande",
+    "minutes": 35,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "viande-hachee",
+        "qtyPerServing": 90
+      },
+      {
+        "id": "flocons-avoine",
+        "qtyPerServing": 10
+      },
+      {
+        "id": "oeufs",
+        "qtyPerServing": 0.25
+      },
+      {
+        "id": "coulis-tomate",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "pates",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 20
+      },
+      {
+        "id": "herbes-provence",
+        "qtyPerServing": 0.5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Mélange viande, flocons, œuf, oignon haché et herbes. Forme des boulettes.",
+      "Fais-les dorer, puis ajoute le coulis et laisse mijoter 15 min.",
+      "Sers avec les pâtes."
+    ]
+  },
+  {
+    "id": "saucisses-puree",
+    "name": "Saucisses, purée et petits pois",
+    "family": "viande",
+    "minutes": 30,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "saucisses",
+        "qtyPerServing": 110
+      },
+      {
+        "id": "pommes-de-terre",
+        "qtyPerServing": 200
+      },
+      {
+        "id": "lait",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "beurre",
+        "qtyPerServing": 8
+      },
+      {
+        "id": "petits-pois",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire les pommes de terre et écrase-les avec lait et beurre.",
+      "Fais dorer les saucisses à la poêle.",
+      "Fais réchauffer les petits pois."
+    ]
+  },
+  {
+    "id": "chou-saucisses",
+    "name": "Chou braisé aux saucisses",
+    "family": "viande",
+    "minutes": 45,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "chou",
+        "qtyPerServing": 200
+      },
+      {
+        "id": "saucisses",
+        "qtyPerServing": 110
+      },
+      {
+        "id": "pommes-de-terre",
+        "qtyPerServing": 120
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "bouillon",
+        "qtyPerServing": 0.25
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais dorer les saucisses, réserve.",
+      "Fais revenir l'oignon et le chou émincé, ajoute pommes de terre et bouillon.",
+      "Remets les saucisses, couvre et laisse cuire 30 min."
+    ]
+  },
+  {
+    "id": "colin-riz-citron",
+    "name": "Colin au citron, riz et brocoli",
+    "family": "poisson",
+    "minutes": 20,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "colin",
+        "qtyPerServing": 130
+      },
+      {
+        "id": "riz",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "brocoli",
+        "qtyPerServing": 120
+      },
+      {
+        "id": "citron",
+        "qtyPerServing": 0.25
+      },
+      {
+        "id": "beurre",
+        "qtyPerServing": 8
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire le riz et le brocoli.",
+      "Fais cuire le colin à la poêle dans le beurre, 4 min par face.",
+      "Arrose de jus de citron."
+    ]
+  },
+  {
+    "id": "colin-curry-coco",
+    "name": "Colin au curry et lait de coco",
+    "family": "poisson",
+    "minutes": 25,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "colin",
+        "qtyPerServing": 130
+      },
+      {
+        "id": "lait-coco",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "curry",
+        "qtyPerServing": 1.5
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "epinards",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "riz",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais revenir l'oignon avec le curry.",
+      "Ajoute le lait de coco et les épinards, puis le colin en morceaux.",
+      "Laisse cuire 8 min. Sers avec du riz."
+    ]
+  },
+  {
+    "id": "salade-pdt-thon",
+    "name": "Salade de pommes de terre au thon",
+    "family": "salade-complete",
+    "minutes": 25,
+    "batchFriendly": false,
+    "ingredients": [
+      {
+        "id": "pommes-de-terre",
+        "qtyPerServing": 200
+      },
+      {
+        "id": "thon",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "oeufs",
+        "qtyPerServing": 1
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 15
+      },
+      {
+        "id": "moutarde",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "vinaigre",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 10
+      },
+      {
+        "id": "persil",
+        "qtyPerServing": 0.1
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire les pommes de terre et les œufs.",
+      "Coupe-les et ajoute thon, oignon et persil.",
+      "Assaisonne avec une vinaigrette à la moutarde."
+    ]
+  },
+  {
+    "id": "riz-thon-mais",
+    "name": "Salade de riz, thon et maïs",
+    "family": "salade-complete",
+    "minutes": 20,
+    "batchFriendly": true,
+    "ingredients": [
+      {
+        "id": "riz",
+        "qtyPerServing": 70
+      },
+      {
+        "id": "thon",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "mais",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "tomates",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "vinaigre",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 10
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire le riz, laisse refroidir.",
+      "Ajoute thon, maïs et tomates en dés.",
+      "Assaisonne."
+    ]
+  }
+]
