@@ -1,4 +1,5 @@
 import { TriangleAlert } from "lucide-react";
+import { BUDGET_MAX } from "@/lib/generator/constants";
 import type { GeneratorFailure } from "@/lib/generator/types";
 import { Button } from "@/components/ui/button";
 import { formatEuros } from "@/lib/utils";
@@ -20,7 +21,7 @@ export function ImpossibleBudget({ failure, onUseBudget }: Props) {
     Object.values(input.constraints).some(Boolean) &&
       "Enlève une contrainte si elle n'est pas indispensable.",
   ].filter((t): t is string => Boolean(t));
-  const canTry = onUseBudget && min !== undefined && min <= 120;
+  const canTry = onUseBudget && min !== undefined && min <= BUDGET_MAX;
   return (
     <div role="status" className="border-zen-yellow bg-zen-cream rounded-2xl border-2 p-5 sm:p-7">
       <div className="flex items-start gap-3">

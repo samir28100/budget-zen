@@ -36,7 +36,7 @@ export function EmailForm({ source, menuCode, submitLabel, consentLabel, classNa
   }
 
   return (
-    <form action={action} className={cn("space-y-3", className)} noValidate>
+    <form key={state.message} action={action} className={cn("space-y-3", className)} noValidate>
       <input type="hidden" name="source" value={source} />
       {menuCode && <input type="hidden" name="menuCode" value={menuCode} />}
       <div className="hidden" aria-hidden>
@@ -53,6 +53,7 @@ export function EmailForm({ source, menuCode, submitLabel, consentLabel, classNa
           autoComplete="email"
           inputMode="email"
           placeholder="prenom@exemple.fr"
+          defaultValue={state.email}
           aria-invalid={state.status === "error" || undefined}
           aria-describedby={state.status === "error" ? `${id}-error` : undefined}
         />
@@ -63,6 +64,7 @@ export function EmailForm({ source, menuCode, submitLabel, consentLabel, classNa
           name="consent"
           type="checkbox"
           required
+          defaultChecked={state.consent}
           className="accent-zen-green mt-0.5 size-5 shrink-0"
         />
         <label htmlFor={`${id}-consent`} className="text-zen-ink text-sm">

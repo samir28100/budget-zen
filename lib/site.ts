@@ -10,8 +10,6 @@ export const site = {
     tiktok: "https://www.tiktok.com/@z.budget",
     instagram: "https://www.instagram.com/z.budget",
   },
-  /** Mois du relevé de prix affiché sous le générateur. À mettre à jour avec les vrais relevés. */
-  pricesMonth: "décembre 2026",
 } as const;
 
 export const nav = [

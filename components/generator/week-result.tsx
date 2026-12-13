@@ -71,9 +71,10 @@ export function WeekResult({ result, actions, footer, headingLevel = "h2" }: Pro
           Le menu
         </Sub>
         <p className="text-zen-gray mt-1 text-sm">
-          Quantités pour {formatServings(result.servingsPerMeal)} par repas
-          {input.children > 0 ? " (un enfant compte pour 0,6 portion)" : ""}. Touche un plat pour
-          voir la recette.
+          {formatServings(result.servingsPerMeal)} par repas
+          {input.children > 0 ? " (un enfant compte pour 0,6 portion)" : ""}. Les ingrédients de
+          chaque plat sont donnés pour tous les repas qu'il couvre. Touche un plat pour voir la
+          recette.
         </p>
         <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {result.days.map((day) => (
@@ -86,7 +87,8 @@ export function WeekResult({ result, actions, footer, headingLevel = "h2" }: Pro
                     <MealCard
                       key={meal.slot.meal}
                       meal={meal}
-                      servings={(dish?.servings ?? 0) / (dish?.slots.length || 1)}
+                      servings={dish?.servings ?? result.servingsPerMeal}
+                      mealsCovered={dish?.slots.length ?? 1}
                     />
                   );
                 })}

@@ -3,14 +3,21 @@ import { Clock, Repeat } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { catalog } from "@/lib/generator/data";
 import type { MealEntry } from "@/lib/generator/types";
-import { formatQuantity } from "@/lib/format";
+import { formatQuantity, formatServings } from "@/lib/format";
 import { formatEuros } from "@/lib/utils";
 
 const recipes = new Map(catalog.recipes.map((r) => [r.id, r]));
 const ingredients = new Map(catalog.ingredients.map((i) => [i.id, i]));
 
 /** Un repas du menu, avec la recette dépliable (balise <details> : accessible au clavier, sans JS). */
-export function MealCard({ meal, servings }: { meal: MealEntry; servings: number }) {
+interface Props {
+  meal: MealEntry;
+  /** Portions à cuisiner pour tout le plat (tous les repas qu'il couvre). */
+  servings: number;
+  mealsCovered: number;
+}
+
+export function MealCard({ meal, servings, mealsCovered }: Props) {
   const recipe = recipes.get(meal.recipeId);
   const label = meal.slot.meal === "lunch" ? "Midi" : "Soir";
   return (
@@ -40,7 +47,11 @@ export function MealCard({ meal, servings }: { meal: MealEntry; servings: number
       </summary>
       {recipe && !meal.isLeftover && (
         <div className="border-border border-t px-3 pt-3 pb-4 text-sm">
-          <p className="text-zen-green-dark font-semibold">Ingrédients pour ce repas</p>
+          <p className="text-zen-green-dark font-semibold">
+            {mealsCovered > 1
+              ? `À cuisiner pour ${mealsCovered} repas (${formatServings(servings)})`
+              : `Ingrédients (${formatServings(servings)})`}
+          </p>
           <ul className="mt-1.5 space-y-0.5">
             {recipe.ingredients.map((l) => {
               const ing = ingredients.get(l.id)!;

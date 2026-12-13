@@ -1,12 +1,17 @@
 "use server";
 
+import { headers } from "next/headers";
 import { z } from "zod";
+import { isRateLimited } from "@/lib/rate-limit";
 import { decodeInput } from "@/lib/generator";
 import { readBrevoConfig, requestDoubleOptIn } from "@/lib/brevo";
 
 export interface SubscribeState {
   status: "idle" | "success" | "error";
   message: string;
+  /** Valeurs renvoyées pour ne pas vider le formulaire en cas d'erreur. */
+  email?: string;
+  consent?: boolean;
 }
 
 const schema = z.object({
@@ -22,18 +27,34 @@ export async function subscribe(
   _prev: SubscribeState,
   formData: FormData,
 ): Promise<SubscribeState> {
+  const rawEmail = String(formData.get("email") ?? "").trim();
+  const keep = { email: rawEmail, consent: formData.get("consent") === "on" };
   const parsed = schema.safeParse({
-    email: String(formData.get("email") ?? "").trim(),
+    email: rawEmail,
     source: formData.get("source"),
     menuCode: formData.get("menuCode") || undefined,
     consent: formData.get("consent") ?? undefined,
     website: formData.get("website") ?? "",
   });
   if (!parsed.success) {
-    return { status: "error", message: parsed.error.issues[0]?.message ?? "Formulaire invalide." };
+    return {
+      status: "error",
+      message: parsed.error.issues[0]?.message ?? "Formulaire invalide.",
+      ...keep,
+    };
   }
   const { email, source, menuCode, website } = parsed.data;
   if (website) return { status: "success", message: "Merci !" };
+
+  // Limite anti-abus : quelques demandes par adresse IP et par email sur une période glissante.
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "inconnue";
+  if (isRateLimited(`ip:${ip}`, 5) || isRateLimited(`email:${email.toLowerCase()}`, 3)) {
+    return {
+      status: "error",
+      message: "Trop de demandes d'un coup. Réessaie dans une heure.",
+      ...keep,
+    };
+  }
 
   const config = readBrevoConfig();
   if (!config) {
@@ -41,6 +62,7 @@ export async function subscribe(
     return {
       status: "error",
       message: "L'envoi d'emails n'est pas encore activé sur le site. Réessaie un peu plus tard.",
+      ...keep,
     };
   }
 

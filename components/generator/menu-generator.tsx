@@ -43,6 +43,7 @@ export function MenuGenerator() {
   const [input, setInput] = useState<GeneratorInput>(DEFAULT_INPUT);
   const [result, setResult] = useState<GeneratorResult | null>(null);
   const [pending, setPending] = useState(false);
+  const [loadError, setLoadError] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
 
   const update = (patch: Partial<GeneratorInput>) => setInput((prev) => ({ ...prev, ...patch }));
@@ -50,10 +51,18 @@ export function MenuGenerator() {
 
   async function run(next: GeneratorInput) {
     setPending(true);
-    const { generateWeek } = await loadGenerator();
-    setInput(next);
-    setResult(generateWeek(next));
-    setPending(false);
+    setLoadError(false);
+    try {
+      const { generateWeek } = await loadGenerator();
+      setInput(next);
+      setResult(generateWeek(next));
+    } catch (error) {
+      console.error("[générateur]", error);
+      setLoadError(true);
+      return;
+    } finally {
+      setPending(false);
+    }
     setTimeout(() => {
       resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       resultRef.current?.focus({ preventScroll: true });
@@ -188,6 +197,11 @@ export function MenuGenerator() {
           </RadioGroup>
         </fieldset>
 
+        {loadError && (
+          <p role="alert" className="text-destructive text-sm font-semibold">
+            Le générateur n'a pas pu se charger. Recharge la page et réessaie.
+          </p>
+        )}
         <Button type="submit" size="lg" className="w-full" disabled={pending || noMeal}>
           <Sparkles aria-hidden /> {pending ? "Calcul en cours…" : "Génère mon menu"}
         </Button>

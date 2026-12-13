@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+import { sampleMenuCodes, sampleMenus } from "@/lib/sample-menus";
 import { describe, expect, it } from "vitest";
 import {
   decodeInput,
@@ -188,5 +191,57 @@ describe("code de menu", () => {
   it("rejette un code invalide", () => {
     expect(decodeInput("pas-un-code")).toBeNull();
     expect(decodeInput("")).toBeNull();
+  });
+});
+
+describe("menus affichés sur le site", () => {
+  it("les 3 menus types de l'accueil tiennent dans leur budget", () => {
+    for (const menu of sampleMenus) {
+      const r = generateWeek(menu.input);
+      expect(r.ok, menu.title).toBe(true);
+    }
+  });
+
+  it("chaque <MenuSemaine> des articles donne un menu valide", () => {
+    const dirs = ["content/conseils", "content/mon-budget-en-vrai"];
+    const codes = dirs.flatMap((d) =>
+      fs
+        .readdirSync(d)
+        .filter((f) => f.endsWith(".mdx"))
+        .flatMap((f) =>
+          [
+            ...fs.readFileSync(path.join(d, f), "utf8").matchAll(/<MenuSemaine code="([^"]+)"/g),
+          ].map((m) => m[1]),
+        ),
+    );
+    expect(codes.length).toBeGreaterThan(0);
+    for (const code of codes) {
+      const input = decodeInput(code);
+      expect(input, code).not.toBeNull();
+      expect(generateWeek(input!).ok, code).toBe(true);
+    }
+  });
+
+  it("un code avec des zéros en tête est refusé (une seule URL par menu)", () => {
+    expect(decodeInput(`0${sampleMenuCodes[0]}`)).toBeNull();
+  });
+});
+
+describe("budget minimum pour un grand foyer très contraint", () => {
+  it("propose un budget minimum plutôt qu'un manque de recettes", () => {
+    const r = generateWeek({
+      budget: 20,
+      adults: 6,
+      children: 6,
+      meals: { lunch: true, dinner: true },
+      constraints: { vegetarian: true, porkFree: false, lactoseFree: true },
+      mode: "express",
+      seed: 3,
+    });
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect(r.reason).toBe("budget-too-low");
+      expect(r.minimumBudget).toBeGreaterThan(20);
+    }
   });
 });

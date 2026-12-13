@@ -117,10 +117,11 @@ export function scorePlan(
   // Variété : pas deux fois la même recette, pas deux plats de suite de la même famille,
   // et pas plus d'un quart de la semaine dans la même famille.
   let variety = 0;
+  let duplicates = 0;
   const seen = new Set<string>();
   const families = new Map<string, number>();
   plan.forEach((r, i) => {
-    if (seen.has(r.id)) variety += 40;
+    if (seen.has(r.id)) duplicates++;
     seen.add(r.id);
     if (i > 0 && plan[i - 1].family === r.family) variety += 4;
     families.set(r.family, (families.get(r.family) ?? 0) + 1);
@@ -132,13 +133,14 @@ export function scorePlan(
 
   if (opts.objective === "cheapest") {
     // On cherche le prix plancher, en gardant l'interdiction de répéter une recette.
-    return { totals, score: totals.total + variety * 0.05 };
+    return { totals, score: totals.total + duplicates * 1000 + variety * 0.05 };
   }
 
   const overBudget = Math.max(0, totals.total - opts.budget);
   const tastePenalty = plan.reduce((s, r) => s + (taste?.get(r.id) ?? 0), 0);
   const score =
     (overBudget > 0 ? 1000 + overBudget * 100 : 0) +
+    duplicates * 1000 +
     variety +
     totals.waste * 1.0 +
     totals.total * 0.15 +

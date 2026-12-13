@@ -1,3 +1,4 @@
+import { BUDGET_MAX, BUDGET_MIN } from "./constants";
 import type { GeneratorInput } from "./types";
 
 /**
@@ -22,7 +23,7 @@ export function encodeInput(input: GeneratorInput): string {
   push((input.meals.lunch ? 1 : 0) | (input.meals.dinner ? 2 : 0), 2n);
   push(input.children, 3n);
   push(input.adults - 1, 3n);
-  push(input.budget - 20, 7n);
+  push(input.budget - BUDGET_MIN, 7n);
   return n.toString(36);
 }
 
@@ -41,9 +42,9 @@ export function decodeInput(code: string): GeneratorInput | null {
   const m = take(2n);
   const children = take(3n);
   const adults = take(3n) + 1;
-  const budget = take(7n) + 20;
-  if (n !== 0n || m === 0 || budget > 120 || adults > 6 || children > 6) return null;
-  return {
+  const budget = take(7n) + BUDGET_MIN;
+  if (n !== 0n || m === 0 || budget > BUDGET_MAX || adults > 6 || children > 6) return null;
+  const input: GeneratorInput = {
     budget,
     adults,
     children,
@@ -52,4 +53,6 @@ export function decodeInput(code: string): GeneratorInput | null {
     mode,
     seed,
   };
+  // Une seule écriture possible par menu (pas de zéros en tête) : une seule URL par menu.
+  return encodeInput(input) === code ? input : null;
 }

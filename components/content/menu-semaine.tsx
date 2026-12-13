@@ -12,7 +12,17 @@ import { PriceDisclaimer } from "@/components/marketing/price-disclaimer";
 export function MenuSemaine({ code, liste = true }: { code: string; liste?: boolean }) {
   const input = decodeInput(code);
   const r = input ? generateWeek(input) : null;
-  if (!r || !r.ok) return null;
+  if (!r || !r.ok) {
+    return (
+      <p className="my-6 rounded-xl bg-zen-cream p-4">
+        Ce menu d'exemple ne tient plus dans son budget avec les prix actuels.{" "}
+        <Link href="/#generateur" className="font-semibold underline">
+          Génère ton propre menu
+        </Link>{" "}
+        pour avoir une version à jour.
+      </p>
+    );
+  }
   return (
     <div className="not-prose my-8 space-y-6">
       <div className="border-border overflow-hidden rounded-2xl border">
