@@ -13,7 +13,7 @@ export function Header() {
         Aller au contenu
       </a>
       <div className="container-zen flex h-16 items-center justify-between">
-        <Logo />
+        <Logo variant="horizontal" compactOnSmallScreens />
         <nav aria-label="Navigation principale" className="hidden md:block">
           <ul className="flex items-center gap-1">
             {nav.map((item) => (

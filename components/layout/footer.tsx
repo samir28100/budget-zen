@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { Logo } from "./logo";
 
 const columns = [
   {
@@ -39,7 +40,7 @@ export async function Footer() {
     <footer className="bg-zen-mint mt-20">
       <div className="container-zen grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="text-zen-green-dark text-xl font-extrabold">Budget Zen</p>
+          <Logo variant="vertical" size="sm" />
           <p className="text-zen-ink mt-3 max-w-xs text-sm">
             Des menus à ton budget réel et des conseils concrets pour finir le mois plus
             sereinement.
