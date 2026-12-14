@@ -16,5 +16,6 @@ export const nav = [
   { href: "/", label: "Générateur" },
   { href: "/conseils", label: "Conseils" },
   { href: "/mon-budget-en-vrai", label: "Mon budget en vrai" },
+  { href: "/philosophie", label: "Philosophie" },
   { href: "/kit", label: "Le kit" },
 ] as const;

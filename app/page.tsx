@@ -4,6 +4,7 @@ import { MenuGenerator } from "@/components/generator/menu-generator";
 import { PriceDisclaimer } from "@/components/marketing/price-disclaimer";
 import { SampleMenus } from "@/components/marketing/sample-menus";
 import { KitBlock } from "@/components/marketing/kit-block";
+import { PhilosophyIntro } from "@/components/marketing/philosophy-intro";
 import { ArticleCard } from "@/components/content/article-card";
 import { Button } from "@/components/ui/button";
 import { getArticles } from "@/lib/content";
@@ -43,7 +44,9 @@ export default function HomePage() {
         aside={<PriceDisclaimer className="mt-4 xl:hidden" />}
       />
 
-      <section aria-labelledby="menus-types" className="container-zen py-16">
+      <PhilosophyIntro />
+
+      <section aria-labelledby="menus-types" className="container-zen pb-16">
         <h2 id="menus-types" className="text-3xl">
           Trois menus types pour te lancer
         </h2>

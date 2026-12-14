@@ -31,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/recettes"), priority: 0.6 },
     ...getRecipes().map((r) => ({ url: url(`/recettes/${r.id}`), priority: 0.5 })),
     ...sampleMenuCodes.map((code) => ({ url: url(`/menu/${code}`), priority: 0.6 })),
+    { url: url("/philosophie"), priority: 0.7 },
     { url: url("/kit"), priority: 0.8 },
     { url: url("/checklist-gratuite"), priority: 0.7 },
     { url: url("/mentions-legales"), priority: 0.1 },

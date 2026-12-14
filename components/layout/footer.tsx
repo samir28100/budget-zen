@@ -9,6 +9,7 @@ const columns = [
       { href: "/conseils", label: "Conseils" },
       { href: "/recettes", label: "Recettes" },
       { href: "/mon-budget-en-vrai", label: "Mon budget en vrai" },
+      { href: "/philosophie", label: "Notre philosophie" },
     ],
   },
   {
