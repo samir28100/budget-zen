@@ -2,7 +2,7 @@ export const site = {
   name: "Budget Zen",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   description:
-    "Des menus à ton budget réel, des listes de courses chiffrées et des conseils concrets pour finir le mois plus sereinement.",
+    "Ton menu de la semaine calculé sur le budget que tu as vraiment, la liste de courses chiffrée au paquet près, et de quoi tenir jusqu'à la paie.",
   locale: "fr_FR",
   kitUrl: "https://payhip.com/b/P5lVT",
   kitPrice: "8,99 €",
@@ -13,10 +13,21 @@ export const site = {
 } as const;
 
 export const nav = [
-  { href: "/", label: "Générateur" },
-  { href: "/fin-de-mois", label: "Fin de mois" },
-  { href: "/conseils", label: "Conseils" },
-  { href: "/mon-budget-en-vrai", label: "Mon budget en vrai" },
-  { href: "/philosophie", label: "Philosophie" },
-  { href: "/kit", label: "Le kit" },
+  { href: "/", label: "Générateur", hint: "Ton menu de la semaine, selon ton budget" },
+  {
+    href: "/fin-de-mois",
+    label: "Fin de mois",
+    hint: "Tenir jusqu'à la paie avec ce qui reste",
+    isNew: true,
+  },
+  { href: "/conseils", label: "Conseils", hint: "Courses, budget, épargne" },
+  { href: "/mon-budget-en-vrai", label: "Mon budget en vrai", hint: "Mes chiffres, tous les mois" },
+  { href: "/philosophie", label: "Philosophie", hint: "Pourquoi ce site existe" },
+  { href: "/kit", label: "Le kit", hint: `Tableur, défi 30 jours, checklist (${site.kitPrice})` },
 ] as const;
+
+/** Vrai si le lien de menu correspond à la page affichée (ou à une de ses sous-pages). */
+export function isActive(href: string, pathname: string) {
+  if (href === "/") return pathname === "/" || pathname.startsWith("/menu/");
+  return pathname === href || pathname.startsWith(`${href}/`);
+}

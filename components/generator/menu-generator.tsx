@@ -3,7 +3,7 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
-import { Link2, RefreshCw, Sparkles } from "lucide-react";
+import { ArrowRight, Link2, RefreshCw } from "lucide-react";
 import { BUDGET_MAX, BUDGET_MIN } from "@/lib/generator/constants";
 import { encodeInput } from "@/lib/generator/code";
 import { randomSeed } from "@/lib/generator/random";
@@ -232,7 +232,7 @@ export function MenuGenerator({ intro, aside }: Props) {
                 </p>
               )}
               <Button type="submit" size="lg" className="w-full" disabled={pending || noMeal}>
-                <Sparkles aria-hidden /> {pending ? "Calcul en cours…" : "Génère mon menu"}
+                {pending ? "Je calcule…" : "Voir mon menu"} <ArrowRight aria-hidden />
               </Button>
             </form>
             {aside}

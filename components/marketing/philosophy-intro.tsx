@@ -1,52 +1,58 @@
 import Link from "next/link";
-import { ArrowRight, Dumbbell, Megaphone, Scale } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const pillars = [
   {
-    icon: Scale,
-    title: "Ce n'est pas une question de salaire",
-    text: "On peut gagner peu et mettre de côté, gagner bien et crouler sous les crédits. Ce qui compte, c'est l'écart entre ce qui rentre et ce qui sort, et qui le décide.",
+    title: "Le salaire ne fait pas tout",
+    text: "Tout le monde connaît quelqu'un qui gagne bien et qui est à découvert le 20. Ce qui compte, c'est l'écart entre ce qui rentre et ce qui sort, et qui décide de cet écart.",
   },
   {
-    icon: Megaphone,
-    title: "Tout est fait pour te faire dépenser",
-    text: "Paiement en 3 fois, abonnement à 1 €, « 2 achetés, 1 offert » : des pros conçoivent ces pièges. Les connaître, c'est déjà s'en protéger.",
+    title: "En face, ce sont des pros",
+    text: "Paiement en 3 fois, premier mois à 1 €, « 2 achetés, 1 offert » : des gens sont payés pour inventer ça. Quand tu connais le truc, il marche déjà moins bien sur toi.",
   },
   {
-    icon: Dumbbell,
-    title: "La discipline, ça se construit",
-    text: "Les premières semaines piquent, il faut se faire un peu violence. Puis la liste, le budget fixe et le virement automatique deviennent des réflexes.",
+    title: "Les premières semaines piquent",
+    text: "Faire une liste et s'y tenir, programmer le virement d'épargne : au début ça coûte. Au bout de deux ou trois mois, tu n'y penses même plus.",
   },
 ];
 
 export function PhilosophyIntro() {
   return (
-    <section aria-labelledby="philosophie-titre" className="container-zen py-16">
-      <p className="text-zen-green-dark text-sm font-bold tracking-wide uppercase">
-        Notre philosophie
-      </p>
-      <h2 id="philosophie-titre" className="mt-2 max-w-3xl text-3xl sm:text-4xl">
-        Économiser, c'est dur. Et ça marche.
-      </h2>
-      <p className="text-zen-ink mt-3 max-w-2xl text-lg">
-        Pas d'astuce miracle ici : une méthode simple, de la discipline, et des résultats qui se
-        voient à la fin du mois.
-      </p>
-      <ul className="mt-8 grid gap-4 md:grid-cols-3">
-        {pillars.map(({ icon: Icon, title, text }) => (
-          <li key={title} className="bg-zen-cream/70 rounded-2xl p-6">
-            <Icon className="text-zen-green-dark size-7" aria-hidden />
-            <h3 className="mt-4 text-lg">{title}</h3>
-            <p className="text-zen-ink mt-2 text-[0.95rem]">{text}</p>
-          </li>
-        ))}
-      </ul>
-      <Button asChild variant="link" className="mt-6 px-0">
-        <Link href="/philosophie">
-          Lire notre philosophie <ArrowRight aria-hidden />
-        </Link>
-      </Button>
+    <section aria-labelledby="philosophie-titre" className="container-zen py-20">
+      <div className="grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+        <div>
+          <p className="kicker">ce que je pense</p>
+          <h2 id="philosophie-titre" className="mt-2 text-4xl sm:text-5xl">
+            Économiser, c'est dur. Je ne vais pas te dire le contraire.
+          </h2>
+          <p className="text-zen-ink mt-4 max-w-md text-lg">
+            Tu ne trouveras pas d'astuce magique ici. Juste une méthode un peu ennuyeuse, qui
+            demande des efforts, et qui fonctionne.
+          </p>
+          <Button asChild variant="link" className="mt-4 px-0">
+            <Link href="/philosophie">
+              La version longue <ArrowRight aria-hidden />
+            </Link>
+          </Button>
+        </div>
+        <ol className="divide-zen-green/15 border-zen-green/15 divide-y border-y">
+          {pillars.map(({ title, text }, i) => (
+            <li key={title} className="flex gap-5 py-6">
+              <span
+                aria-hidden
+                className="font-display text-zen-green/70 w-10 shrink-0 text-5xl leading-none font-semibold"
+              >
+                {i + 1}
+              </span>
+              <div>
+                <h3 className="text-xl">{title}</h3>
+                <p className="text-zen-ink mt-1.5">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }

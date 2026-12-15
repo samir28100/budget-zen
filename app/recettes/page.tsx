@@ -17,9 +17,9 @@ export default function RecipesPage() {
   const recipes = getRecipes();
   return (
     <>
-      <PageHeader kicker="Recettes" title="Des recettes simples, avec le coût par portion">
-        Toutes les recettes du générateur de menus, rangées par famille. Prix moyens estimés, pour
-        une enseigne discount.
+      <PageHeader kicker="les recettes" title="Des recettes pas chères, avec le prix à la portion">
+        Ce sont les recettes qu'utilise le générateur, rangées par famille. Les prix sont des
+        moyennes relevées dans une enseigne discount.
       </PageHeader>
       <div className="container-zen space-y-12 py-12">
         {FAMILIES.map((family) => {

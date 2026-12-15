@@ -12,12 +12,12 @@ export const kitItems = [
   {
     icon: CalendarCheck,
     title: "Le défi 30 jours",
-    text: "Une petite action par jour pour mettre 300 € de côté en un mois.",
+    text: "Un petit geste par jour. À la fin du mois, 300 € de côté.",
   },
   {
     icon: ListChecks,
     title: "La checklist des abonnements",
-    text: "Pour repérer et couper les abonnements qui ne te servent plus.",
+    text: "Pour retrouver les prélèvements que tu avais oubliés, et les couper.",
   },
 ];
 
@@ -29,21 +29,20 @@ export function KitBlock() {
     >
       <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-center">
         <div>
-          <p className="text-zen-mint text-sm font-bold tracking-wide uppercase">
-            Le Kit Budget Zen
-          </p>
-          <h2 id="kit-titre" className="mt-2 text-3xl text-white">
-            Tout pour reprendre la main sur ton budget, en un seul kit.
+          <p className="kicker text-zen-yellow">le kit Budget Zen</p>
+          <h2 id="kit-titre" className="mt-2 text-3xl text-white sm:text-4xl">
+            Trois fichiers pour tenir ton budget sans y passer tes soirées.
           </h2>
           <p className="mt-3 text-white/90">
-            Trois outils simples, prêts à l'emploi, pour {site.kitPrice}.
+            Un tableur, un défi de 30 jours et une checklist. Tu paies {site.kitPrice} une fois, et
+            c'est à toi.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button asChild variant="accent" size="lg">
-              <a href={site.kitUrl}>Obtenir le kit ({site.kitPrice})</a>
+              <a href={site.kitUrl}>Je prends le kit</a>
             </Button>
             <Button asChild variant="link" className="hover:text-zen-mint text-white">
-              <Link href="/kit">Voir le détail</Link>
+              <Link href="/kit">Ce qu'il y a dedans</Link>
             </Button>
           </div>
         </div>

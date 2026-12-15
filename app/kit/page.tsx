@@ -24,9 +24,9 @@ const details = [
   {
     title: "Le défi 30 jours pour économiser 300 €",
     points: [
-      "Une action simple par jour, qui prend quelques minutes.",
+      "Un petit geste par jour, cinq minutes maximum.",
       "Un suivi pour voir ta cagnotte grandir.",
-      "Des défis réalistes, pensés pour un budget serré.",
+      "Pas de « vends ta voiture » : des défis faisables avec un petit budget.",
     ],
   },
   {
@@ -34,7 +34,7 @@ const details = [
     points: [
       "La liste des abonnements à passer en revue, un par un.",
       "Pour chacun : le garder, le changer ou le résilier.",
-      "De quoi récupérer quelques euros chaque mois, sans effort.",
+      "Souvent, on retrouve au moins un prélèvement qu'on avait oublié.",
     ],
   },
 ];
@@ -75,17 +75,17 @@ export default function KitPage() {
         }}
       />
       <PageHeader
-        kicker="Le Kit Budget Zen"
-        title="Reprends la main sur ton budget, en un seul kit"
+        kicker="le kit Budget Zen"
+        title="Un tableur, un défi, une checklist. Et c'est tout."
       >
-        Trois outils simples et prêts à l'emploi pour savoir où part ton argent, économiser 300 € en
-        un mois et couper les abonnements inutiles.
+        Le tableur te montre où part ton argent. Le défi t'aide à mettre 300 € de côté en un mois.
+        La checklist sert à faire le ménage dans tes abonnements.
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <Button asChild variant="accent" size="lg">
             <a href={site.kitUrl}>Obtenir le kit pour {site.kitPrice}</a>
           </Button>
           <span className="text-zen-ink text-sm">
-            Paiement sécurisé sur Payhip · téléchargement immédiat
+            Paiement sur Payhip, fichiers envoyés tout de suite
           </span>
         </div>
       </PageHeader>
@@ -93,7 +93,7 @@ export default function KitPage() {
       <div className="container-zen space-y-16 py-14">
         <section aria-labelledby="contenu-kit">
           <h2 id="contenu-kit" className="text-3xl">
-            Ce qu'il y a dans le kit
+            Ce que tu reçois
           </h2>
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
             {details.map((d, i) => {
@@ -120,7 +120,7 @@ export default function KitPage() {
 
         <section aria-labelledby="faq" className="max-w-3xl">
           <h2 id="faq" className="text-3xl">
-            Questions fréquentes
+            Tu te demandes peut-être
           </h2>
           <div className="mt-6 space-y-3">
             {faq.map((f) => (
@@ -138,7 +138,9 @@ export default function KitPage() {
         </section>
 
         <section className="bg-zen-cream rounded-3xl p-8 text-center">
-          <h2 className="text-2xl">Prêt·e à souffler un peu en fin de mois ?</h2>
+          <h2 className="text-2xl sm:text-3xl">
+            8,99 €, c'est souvent moins qu'un abonnement qu'on a oublié.
+          </h2>
           <Button asChild variant="accent" size="lg" className="mt-5">
             <a href={site.kitUrl}>Obtenir le kit pour {site.kitPrice}</a>
           </Button>
