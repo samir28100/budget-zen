@@ -19,6 +19,25 @@ const homeItems = HOME_ITEMS.map((g) => ({
   items: g.ids.filter((id) => names.has(id)).map((id) => ({ id, name: names.get(id)! })),
 }));
 
+const steps = [
+  {
+    title: "Tu dis ce qu'il te reste",
+    example: "Exemple : 47 € sur le compte, paie dans 10 jours.",
+  },
+  {
+    title: "On vide tes placards d'abord",
+    example: "Pâtes, riz, œufs… Ce que tu as déjà est compté à 0 €.",
+  },
+  {
+    title: "Tu n'achètes que ce qui manque",
+    example: "Ici, 28 € de courses pour 20 repas, pas un paquet de plus.",
+  },
+  {
+    title: "Tu sais ce qu'il te restera le jour de la paie",
+    example: "Ici, 19 € de marge pour les imprévus.",
+  },
+];
+
 export default function EndOfMonthPage() {
   return (
     <>
@@ -30,27 +49,25 @@ export default function EndOfMonthPage() {
               Mode fin de mois
             </p>
             <h1 className="mt-2 text-3xl leading-tight sm:text-5xl">
-              Il te reste peu, et la paie est encore loin ?
+              Tiens jusqu'à la paie avec ce qu'il te reste.
             </h1>
             <p className="text-zen-ink mt-3 text-base sm:mt-4 sm:text-lg">
-              Dis-nous ce qu'il te reste et dans combien de jours tombe ta paie. On part de ce que
-              tu as déjà dans tes placards, et on te donne tes repas jusqu'au jour J, avec la petite
-              liste de ce qui manque.
+              Ce n'est pas un menu de plus. C'est un plan pour finir le mois : on part de ton compte
+              et de tes placards, pas d'un budget idéal.
             </p>
-            <ul className="text-zen-ink mt-5 space-y-1.5 text-sm sm:text-base">
-              <li>
-                <strong className="text-zen-green-dark">Tes placards d'abord :</strong> ce que tu as
-                déjà ne coûte rien.
-              </li>
-              <li>
-                <strong className="text-zen-green-dark">Pas un euro de plus :</strong> on ne vend
-                rien, on n'a aucun supermarché partenaire.
-              </li>
-              <li>
-                <strong className="text-zen-green-dark">Une marge pour les imprévus :</strong> tu
-                vois ce qu'il te reste le jour de la paie.
-              </li>
-            </ul>
+            <ol className="mt-5 space-y-2.5">
+              {steps.map((step, i) => (
+                <li key={step.title} className="flex gap-3 rounded-xl bg-white/70 p-3">
+                  <span className="bg-zen-green-dark inline-flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white">
+                    {i + 1}
+                  </span>
+                  <span className="text-sm sm:text-base">
+                    <strong className="text-zen-green-dark block">{step.title}</strong>
+                    <span className="text-zen-ink">{step.example}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
             <PriceDisclaimer className="mt-6 hidden xl:flex" />
           </>
         }

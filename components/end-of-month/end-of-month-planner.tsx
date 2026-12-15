@@ -25,7 +25,7 @@ export interface HomeItemGroup {
 }
 
 const DEFAULT_INPUT: EndOfMonthInput = {
-  money: 50,
+  money: 47,
   reserve: 0,
   days: 10,
   adults: 1,
