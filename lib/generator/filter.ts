@@ -22,6 +22,7 @@ export function allowedRecipes(
     if (input.constraints.vegetarian && !diet.vegetarian) return false;
     if (input.constraints.porkFree && !diet.porkFree) return false;
     if (input.constraints.lactoseFree && !diet.lactoseFree) return false;
+    if (input.constraints.noOven && r.oven) return false;
     if (input.mode === "express" && r.minutes > EXPRESS_MAX_MINUTES) return false;
     if (input.mode === "batch" && !r.batchFriendly) return false;
     return true;

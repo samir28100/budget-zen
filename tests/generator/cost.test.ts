@@ -26,6 +26,7 @@ const recipe = (id: string, lines: [string, number][]): Recipe => ({
   family: "pates",
   minutes: 10,
   batchFriendly: true,
+  oven: false,
   ingredients: lines.map(([i, q]) => ({ id: i, qtyPerServing: q })),
   steps: ["test"],
 });

@@ -40,6 +40,7 @@ export const endOfMonthSchema = z.object({
     vegetarian: z.boolean(),
     porkFree: z.boolean(),
     lactoseFree: z.boolean(),
+    noOven: z.boolean().optional(),
   }),
   /** Ingrédients déjà à la maison (au moins un paquet). */
   owned: z.array(z.string()).max(80),
@@ -104,6 +105,7 @@ function eomRecipes(catalog: Catalog, input: EndOfMonthInput): Recipe[] {
     if (input.constraints.vegetarian && !diet.vegetarian) return false;
     if (input.constraints.porkFree && !diet.porkFree) return false;
     if (input.constraints.lactoseFree && !diet.lactoseFree) return false;
+    if (input.constraints.noOven && r.oven) return false;
     return true;
   });
 }

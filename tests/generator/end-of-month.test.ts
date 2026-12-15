@@ -111,3 +111,18 @@ describe("mode fin de mois", () => {
     expect(JSON.stringify(a)).toBe(JSON.stringify(b));
   });
 });
+
+describe("fin de mois sans four", () => {
+  it("aucune recette au four", () => {
+    const r = planUntilPayday({
+      ...base,
+      days: 20,
+      money: 300,
+      constraints: { vegetarian: false, porkFree: false, lactoseFree: false, noOven: true },
+    });
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const recipes = new Map(catalog.recipes.map((x) => [x.id, x]));
+    for (const d of r.dishes) expect(recipes.get(d.recipeId)!.oven, d.recipeId).toBe(false);
+  });
+});

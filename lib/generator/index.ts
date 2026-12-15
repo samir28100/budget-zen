@@ -37,6 +37,7 @@ export const inputSchema = z.object({
     vegetarian: z.boolean(),
     porkFree: z.boolean(),
     lactoseFree: z.boolean(),
+    noOven: z.boolean().optional(),
   }),
   mode: z.enum(["express", "batch"]),
   childrenDays: z
