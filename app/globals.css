@@ -29,7 +29,11 @@
   --color-ring: #2e7d5b;
   --color-destructive: #b42318;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #fbf8f1;
+
+  --font-sans: var(--ff-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--ff-display), ui-serif, Georgia, serif;
+  --font-hand: var(--ff-hand), "Comic Sans MS", cursive;
 
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
@@ -50,13 +54,23 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-paper text-foreground font-sans antialiased;
   }
   h1,
   h2,
   h3,
   h4 {
     @apply text-zen-green-dark font-bold tracking-tight text-balance;
+  }
+  /* Les grands titres passent en serif : plus éditorial, moins « template ». */
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    font-variation-settings:
+      "SOFT" 60,
+      "WONK" 1;
   }
   :focus-visible {
     @apply outline-zen-green outline-2 outline-offset-2;
@@ -76,4 +90,43 @@
 
 @utility container-zen {
   @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+
+/* Petite note manuscrite au-dessus d'un titre, à la place des sur-titres en capitales. */
+@utility kicker {
+  @apply text-zen-green inline-block -rotate-2 text-2xl leading-none;
+  font-family: var(--font-hand);
+  font-weight: 600;
+}
+
+/* Coup de surligneur jaune, légèrement irrégulier, derrière quelques mots. */
+@utility marker {
+  background-image: linear-gradient(
+    100deg,
+    transparent 0.4em,
+    rgb(242 183 5 / 0.45) 0.5em,
+    rgb(242 183 5 / 0.35) calc(100% - 0.4em),
+    transparent calc(100% - 0.2em)
+  );
+  background-size: 100% 0.42em;
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.08em;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animate-menu-in {
+  animation: menu-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }

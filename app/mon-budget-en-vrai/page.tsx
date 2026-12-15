@@ -14,13 +14,13 @@ export default function EpisodesPage() {
   const episodes = getEpisodes();
   return (
     <>
-      <PageHeader kicker="La série" title="Mon budget en vrai">
-        Chaque mois, je te montre mon vrai budget : ce qui rentre, ce qui sort, les courses, les
-        ratés et ce que j'ai mis de côté. Sans filtre, pour que tu voies que c'est possible.
+      <PageHeader kicker="tous les mois" title="Mon budget en vrai">
+        Une fois par mois, je pose mes vrais chiffres ici : ce qui rentre, ce qui sort, les courses,
+        et les mois où ça déraille. Pas un budget parfait, juste le mien.
       </PageHeader>
       <div className="container-zen py-10">
         {episodes.length === 0 ? (
-          <p>Le premier épisode arrive très bientôt.</p>
+          <p>Le premier épisode arrive bientôt.</p>
         ) : (
           <>
             <h2 className="sr-only">Les épisodes</h2>

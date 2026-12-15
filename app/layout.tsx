@@ -1,17 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Caveat, Fraunces, Instrument_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+/** Texte courant : une grotesque chaleureuse, moins « app » qu'Inter. */
+const sans = Instrument_Sans({ subsets: ["latin"], variable: "--ff-body", display: "swap" });
+/** Titres : un serif doux, avec un peu de caractère (axes SOFT et WONK). */
+const display = Fraunces({
+  subsets: ["latin"],
+  variable: "--ff-display",
+  display: "swap",
+  axes: ["SOFT", "WONK", "opsz"],
+});
+/** Petites notes manuscrites, à utiliser avec parcimonie. */
+const hand = Caveat({
+  subsets: ["latin"],
+  weight: ["600"],
+  variable: "--ff-hand",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Budget Zen : des menus à ton budget réel",
+    default: "Budget Zen : manger bien avec le budget que tu as",
     template: "%s | Budget Zen",
   },
   description: site.description,
@@ -22,7 +37,7 @@ export const viewport: Viewport = { themeColor: "#2E7D5B" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={inter.variable}>
+    <html lang="fr" className={`${sans.variable} ${display.variable} ${hand.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <Header />
         <main id="contenu" className="flex-1">

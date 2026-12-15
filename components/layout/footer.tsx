@@ -10,7 +10,7 @@ const columns = [
       { href: "/conseils", label: "Conseils" },
       { href: "/recettes", label: "Recettes" },
       { href: "/mon-budget-en-vrai", label: "Mon budget en vrai" },
-      { href: "/philosophie", label: "Notre philosophie" },
+      { href: "/philosophie", label: "Pourquoi ce site" },
     ],
   },
   {
@@ -21,7 +21,7 @@ const columns = [
     ],
   },
   {
-    title: "Infos",
+    title: "Le reste",
     links: [
       { href: "/mentions-legales", label: "Mentions légales" },
       { href: "/confidentialite", label: "Confidentialité" },
@@ -42,8 +42,7 @@ export async function Footer() {
         <div>
           <Logo variant="vertical" size="sm" />
           <p className="text-zen-ink mt-3 max-w-xs text-sm">
-            Des menus à ton budget réel et des conseils concrets pour finir le mois plus
-            sereinement.
+            Des menus qui rentrent dans ton budget, et de quoi tenir jusqu'au 30.
           </p>
           <div className="mt-4 flex gap-4 text-sm font-semibold">
             <a
@@ -80,7 +79,7 @@ export async function Footer() {
       </div>
       <div className="border-zen-green/15 border-t">
         <p className="container-zen text-zen-ink py-5 text-xs">
-          © {year} Budget Zen. Prix indicatifs, à vérifier en magasin.
+          © {year} Budget Zen. Les prix sont des moyennes : vérifie en rayon.
         </p>
       </div>
     </footer>

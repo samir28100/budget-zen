@@ -45,15 +45,13 @@ export default function EndOfMonthPage() {
         homeItems={homeItems}
         intro={
           <>
-            <p className="text-zen-green-dark text-sm font-bold tracking-wide uppercase">
-              Mode fin de mois
-            </p>
-            <h1 className="mt-2 text-3xl leading-tight sm:text-5xl">
-              Tiens jusqu'à la paie avec ce qu'il te reste.
+            <p className="kicker">le mode fin de mois</p>
+            <h1 className="mt-3 text-[2.1rem] leading-[1.05] sm:text-6xl">
+              Tenir jusqu'à la paie avec <span className="marker">ce qu'il reste.</span>
             </h1>
             <p className="text-zen-ink mt-3 text-base sm:mt-4 sm:text-lg">
-              Ce n'est pas un menu de plus. C'est un plan pour finir le mois : on part de ton compte
-              et de tes placards, pas d'un budget idéal.
+              On ne part pas d'un budget idéal. On part de ce qu'il y a sur ton compte et dans tes
+              placards, et on fait durer.
             </p>
             <ol className="mt-5 space-y-2.5">
               {steps.map((step, i) => (

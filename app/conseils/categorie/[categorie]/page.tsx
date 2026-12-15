@@ -7,10 +7,10 @@ import { pageMetadata } from "@/lib/seo";
 
 const intros: Record<Category, string> = {
   budget:
-    "Faire un budget qui tient, comprendre où part l'argent et retrouver de l'air en fin de mois.",
+    "Savoir où part l'argent, faire un budget qui tient plus de deux semaines, et arrêter de stresser le 25.",
   alimentation:
-    "Bien manger sans exploser le budget courses : menus, listes, batch cooking et réflexes malins.",
-  epargne: "Mettre de côté petit à petit, même avec un budget serré, sans te priver de tout.",
+    "Manger correctement sans exploser le ticket de caisse : des menus, des listes, du batch cooking.",
+  epargne: "Mettre de côté un peu chaque mois, même quand c'est serré. 20 €, c'est déjà un début.",
 };
 
 export function generateStaticParams() {
@@ -38,7 +38,7 @@ export default async function CategoryPage({
   if (!isCategory(categorie)) notFound();
   return (
     <>
-      <PageHeader kicker="Conseils" title={CATEGORIES[categorie]}>
+      <PageHeader kicker="les conseils" title={CATEGORIES[categorie]}>
         {intros[categorie]}
       </PageHeader>
       <div className="container-zen py-10">

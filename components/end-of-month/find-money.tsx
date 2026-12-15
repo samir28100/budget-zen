@@ -56,8 +56,8 @@ export function FindMoney({ headingLevel = "h2" }: { headingLevel?: "h2" | "h3" 
         Trouver de l'argent cette semaine
       </H>
       <p className="text-zen-ink mt-2 max-w-2xl">
-        Manger moins cher, c'est la moitié du chemin. L'autre moitié, c'est l'argent qui part sans
-        que tu le voies. Trois gestes, à faire avant la paie.
+        Manger pour pas cher, ça aide. Mais une bonne partie de l'argent part ailleurs, dans des
+        prélèvements qu'on ne regarde plus. Trois choses à faire avant la paie.
       </p>
       <ol className="mt-6 grid gap-4 md:grid-cols-3">
         {actions.map(({ icon: Icon, title, body, link }, i) => (

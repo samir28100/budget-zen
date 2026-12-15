@@ -12,7 +12,7 @@ const { data, content } = matter(raw);
 const description = String(data.description);
 
 export const metadata = pageMetadata({
-  title: "Notre philosophie : économiser, c'est dur, et ça marche",
+  title: "Économiser, c'est dur. Et ça marche.",
   description,
   path: "/philosophie",
 });
@@ -28,15 +28,15 @@ export default function PhilosophyPage() {
           date: "2026-12-14",
         })}
       />
-      <PageHeader kicker="Notre philosophie" title="Économiser, c'est dur. Et ça marche.">
-        Ce n'est pas une question de salaire. C'est une question de méthode, de discipline et de qui
-        tient la barre.
+      <PageHeader kicker="pourquoi ce site" title="Économiser, c'est dur. Et ça marche.">
+        Tout le monde vend l'astuce qui change tout. Je n'en ai pas. J'ai une méthode un peu
+        ennuyeuse, qui demande des efforts, et qui fonctionne.
       </PageHeader>
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
         <Mdx source={content} />
         <div className="mt-12 flex flex-wrap gap-3">
           <Button asChild size="lg" className="h-auto min-h-13 py-3 text-center whitespace-normal">
-            <Link href="/#generateur">Commence par ton menu de la semaine</Link>
+            <Link href="/#generateur">Faire mon menu de la semaine</Link>
           </Button>
           <Button
             asChild

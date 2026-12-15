@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Conseils budget, courses et épargne",
   description:
-    "Des conseils simples et concrets pour payer tes courses moins cher, tenir ton budget et mettre de côté sans te priver.",
+    "Payer ses courses moins cher, tenir un budget, mettre un peu de côté : des articles avec de vrais chiffres, et sans leçon de morale.",
   path: "/conseils",
 });
 
@@ -15,8 +15,9 @@ export default function ConseilsPage() {
   const articles = getArticles();
   return (
     <>
-      <PageHeader kicker="Conseils" title="Des conseils concrets pour finir le mois sereinement">
-        Budget, courses, épargne : des méthodes testées, sans jargon et sans culpabiliser.
+      <PageHeader kicker="les conseils" title="Ce qui fait vraiment baisser le ticket de caisse">
+        Courses, budget, épargne. Des articles avec des chiffres, des exemples, et personne pour te
+        faire la morale sur ton café.
       </PageHeader>
       <div className="container-zen py-10">
         <CategoryNav />

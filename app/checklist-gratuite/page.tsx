@@ -20,14 +20,14 @@ const inside = [
 export default function ChecklistPage() {
   return (
     <>
-      <PageHeader kicker="Gratuit" title="La checklist des abonnements">
-        Streaming, téléphone, box, salle de sport, assurances… En 15 minutes, tu passes tout en
-        revue et tu vois ce que tu peux couper.
+      <PageHeader kicker="c'est gratuit" title="La checklist des abonnements">
+        Streaming, box, téléphone, salle de sport, assurances… Prends ton dernier relevé et 15
+        minutes : il y a de bonnes chances que tu trouves quelque chose à couper.
       </PageHeader>
       <div className="container-zen grid gap-10 py-12 lg:grid-cols-2">
         <section aria-labelledby="dedans">
           <h2 id="dedans" className="text-2xl">
-            Ce que tu vas recevoir
+            Ce qu'il y a dedans
           </h2>
           <ul className="mt-5 space-y-3">
             {inside.map((i) => (
@@ -42,7 +42,8 @@ export default function ChecklistPage() {
             Reçois-la par email
           </h2>
           <p className="text-zen-ink mt-2 mb-5">
-            Tu recevras d'abord un email pour confirmer ton adresse, puis la checklist juste après.
+            Je t'envoie d'abord un email pour confirmer ton adresse, la checklist arrive juste
+            après.
           </p>
           <EmailForm
             source="checklist"
