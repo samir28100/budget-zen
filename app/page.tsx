@@ -8,8 +8,15 @@ import { PhilosophyIntro } from "@/components/marketing/philosophy-intro";
 import { ArticleCard } from "@/components/content/article-card";
 import { Button } from "@/components/ui/button";
 import { getArticles } from "@/lib/content";
-import { JsonLd } from "@/lib/seo";
+import { JsonLd, pageMetadata, webAppJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
+
+export const metadata = pageMetadata({
+  title: "Menu de la semaine pas cher selon ton budget | Budget Zen",
+  description:
+    "Générateur gratuit : tu donnes ton budget (30 €, 40 €, 60 €…), tu obtiens 7 jours de repas pas chers et la liste de courses chiffrée par rayon. Sans inscription.",
+  path: "/",
+});
 
 export default function HomePage() {
   const latest = getArticles().slice(0, 3);
@@ -23,7 +30,22 @@ export default function HomePage() {
           url: site.url,
           inLanguage: "fr-FR",
           description: site.description,
+          publisher: {
+            "@type": "Organization",
+            name: site.name,
+            url: site.url,
+            logo: new URL("/icon.svg", site.url).toString(),
+            sameAs: Object.values(site.social),
+          },
         }}
+      />
+      <JsonLd
+        data={webAppJsonLd({
+          name: "Générateur de menus de la semaine selon ton budget",
+          description:
+            "7 jours de repas calculés sur ton budget, avec la liste de courses chiffrée au paquet près.",
+          path: "/",
+        })}
       />
       <MenuGenerator
         intro={

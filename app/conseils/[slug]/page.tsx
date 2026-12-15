@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { ArticleLayout } from "@/components/content/article-layout";
 import { CATEGORIES, getArticle, getArticles } from "@/lib/content";
-import { articleJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
+import { articleJsonLd, breadcrumbJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getArticles().map((a) => ({ slug: a.slug }));
@@ -29,6 +29,13 @@ export default async function ArticlePage({ params }: PageProps<"/conseils/[slug
   return (
     <>
       <JsonLd data={articleJsonLd({ ...a, path: `/conseils/${a.slug}` })} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Conseils", path: "/conseils" },
+          { name: CATEGORIES[a.category], path: `/conseils/categorie/${a.category}` },
+          { name: a.title, path: `/conseils/${a.slug}` },
+        ])}
+      />
       <ArticleLayout
         kicker={CATEGORIES[a.category]}
         title={a.title}

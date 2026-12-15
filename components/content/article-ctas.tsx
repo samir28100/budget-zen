@@ -26,6 +26,16 @@ export function ArticleCtas() {
           <Link href="/checklist-gratuite">Je la veux</Link>
         </Button>
       </div>
+      <p className="text-zen-ink text-sm sm:col-span-2">
+        Plus que quelques euros avant la paie ?{" "}
+        <Link
+          href="/fin-de-mois"
+          className="text-zen-green-dark font-semibold underline underline-offset-3"
+        >
+          Le mode fin de mois
+        </Link>{" "}
+        te sort les repas jusqu'au jour J, en partant de tes placards.
+      </p>
     </section>
   );
 }

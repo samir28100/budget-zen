@@ -9,6 +9,7 @@ import { ImpossibleBudget } from "@/components/generator/impossible-budget";
 import { AnotherWeekLink } from "@/components/generator/another-week-link";
 import { MenuEmailCard } from "@/components/generator/menu-email-card";
 import { Button } from "@/components/ui/button";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return sampleMenuCodes.map((code) => ({ code }));
@@ -18,12 +19,15 @@ export async function generateMetadata({ params }: PageProps<"/menu/[code]">): P
   const { code } = await params;
   const input = decodeInput(code);
   if (!input) return {};
+  const people = formatPeople(input.adults, input.children);
   return {
-    title: `Menu de la semaine à ${input.budget} € pour ${formatPeople(input.adults, input.children)}`,
-    description: `7 jours de repas, la liste de courses par rayon et le coût par portion, pour ${input.budget} € par semaine.`,
+    ...pageMetadata({
+      title: `Menu de la semaine à ${input.budget} € pour ${people}`,
+      description: `Menu pas cher pour ${people} : 7 jours de repas, la liste de courses par rayon et le coût par portion, pour ${input.budget} € de courses par semaine.`,
+      path: `/menu/${code}`,
+    }),
     // Des milliers de combinaisons possibles : seuls les menus types sont indexés.
     robots: sampleMenuCodes.includes(code) ? undefined : { index: false, follow: true },
-    alternates: { canonical: `/menu/${code}` },
   };
 }
 

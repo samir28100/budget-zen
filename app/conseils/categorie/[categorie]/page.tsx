@@ -3,7 +3,17 @@ import { ArticleGrid } from "@/components/content/article-grid";
 import { CategoryNav } from "@/components/content/category-nav";
 import { PageHeader } from "@/components/layout/page-header";
 import { CATEGORIES, getArticles, type Category } from "@/lib/content";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
+
+/** Titre de page (onglet et Google) et titre affiché, avec les mots que les gens cherchent. */
+const titles: Record<Category, { seo: string; h1: string }> = {
+  budget: { seo: "Gérer son budget quand c'est serré : conseils simples", h1: "Conseils budget" },
+  alimentation: {
+    seo: "Manger pas cher : menus, courses et batch cooking",
+    h1: "Manger pas cher",
+  },
+  epargne: { seo: "Épargner avec un petit salaire : conseils concrets", h1: "Conseils épargne" },
+};
 
 const intros: Record<Category, string> = {
   budget:
@@ -25,7 +35,7 @@ export async function generateMetadata({ params }: PageProps<"/conseils/categori
   const { categorie } = await params;
   if (!isCategory(categorie)) return {};
   return pageMetadata({
-    title: `Conseils ${CATEGORIES[categorie].toLowerCase()}`,
+    title: titles[categorie].seo,
     description: intros[categorie],
     path: `/conseils/categorie/${categorie}`,
   });
@@ -38,7 +48,13 @@ export default async function CategoryPage({
   if (!isCategory(categorie)) notFound();
   return (
     <>
-      <PageHeader kicker="les conseils" title={CATEGORIES[categorie]}>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Conseils", path: "/conseils" },
+          { name: CATEGORIES[categorie], path: `/conseils/categorie/${categorie}` },
+        ])}
+      />
+      <PageHeader kicker="les conseils" title={titles[categorie].h1}>
         {intros[categorie]}
       </PageHeader>
       <div className="container-zen py-10">

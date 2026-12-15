@@ -11,7 +11,7 @@ import {
   recipeDetails,
   RECIPE_SERVINGS,
 } from "@/lib/recipes";
-import { JsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { formatEuros } from "@/lib/utils";
 
@@ -25,8 +25,8 @@ export async function generateMetadata({ params }: PageProps<"/recettes/[slug]">
   if (!r) return {};
   const d = recipeDetails(r);
   return pageMetadata({
-    title: `${r.name} : recette économique (${formatEuros(d.costPerServing)} la portion)`,
-    description: `${r.name} en ${r.minutes} minutes, pour environ ${formatEuros(d.costPerServing)} la portion. Ingrédients, étapes et coût estimé.`,
+    title: `${r.name} : recette pas chère à ${formatEuros(d.costPerServing)} la portion`,
+    description: `Recette pas chère : ${r.name.toLowerCase()} en ${r.minutes} minutes, pour environ ${formatEuros(d.costPerServing)} la portion. Ingrédients pour ${RECIPE_SERVINGS}, étapes et coût estimé.`,
     path: `/recettes/${r.id}`,
     image: `/recettes/${r.id}/opengraph-image`,
   });
@@ -38,6 +38,16 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
   if (!r) notFound();
   const d = recipeDetails(r);
   const url = new URL(`/recettes/${r.id}`, site.url).toString();
+  // Maillage interne : d'autres plats de la même famille, sinon les moins chers du site.
+  const others = getRecipes().filter((x) => x.id !== r.id);
+  const related = [
+    ...others.filter((x) => x.family === r.family),
+    ...others
+      .filter((x) => x.family !== r.family)
+      .sort((a, b) => recipeDetails(a).costPerServing - recipeDetails(b).costPerServing),
+  ]
+    .slice(0, 4)
+    .map((x) => ({ id: x.id, name: x.name, cost: recipeDetails(x).costPerServing }));
   const diets = [
     d.diet.vegetarian && "Végétarien",
     d.diet.porkFree && "Sans porc",
@@ -71,6 +81,12 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
           })),
           inLanguage: "fr-FR",
         }}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Recettes", path: "/recettes" },
+          { name: r.name, path: `/recettes/${r.id}` },
+        ])}
       />
       <header className="bg-zen-mint">
         <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
@@ -149,7 +165,39 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
             <Button asChild className="mt-4">
               <Link href="/#generateur">Génère ton menu</Link>
             </Button>
+            <p className="text-zen-ink mt-4 text-sm">
+              Fin de mois serrée ?{" "}
+              <Link
+                href="/fin-de-mois"
+                className="text-zen-green-dark font-semibold underline underline-offset-3"
+              >
+                Le mode fin de mois
+              </Link>{" "}
+              part de ce qu'il te reste dans les placards.
+            </p>
           </div>
+          {related.length > 0 && (
+            <section aria-labelledby="autres-recettes" className="mt-10">
+              <h2 id="autres-recettes" className="text-2xl">
+                D'autres recettes pas chères
+              </h2>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {related.map((x) => (
+                  <li key={x.id}>
+                    <Link
+                      href={`/recettes/${x.id}`}
+                      className="border-border hover:bg-zen-mint/60 flex h-full justify-between gap-3 rounded-xl border p-4"
+                    >
+                      <span className="font-semibold">{x.name}</span>
+                      <span className="text-zen-green-dark shrink-0 text-sm font-bold">
+                        {formatEuros(x.cost)}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
       </div>
     </article>
