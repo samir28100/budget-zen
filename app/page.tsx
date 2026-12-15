@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CalendarClock } from "lucide-react";
 import { MenuGenerator } from "@/components/generator/menu-generator";
 import { PriceDisclaimer } from "@/components/marketing/price-disclaimer";
 import { SampleMenus } from "@/components/marketing/sample-menus";
@@ -43,6 +43,28 @@ export default function HomePage() {
         }
         aside={<PriceDisclaimer className="mt-4 xl:hidden" />}
       />
+
+      <section aria-labelledby="fin-de-mois-titre" className="container-zen pt-16">
+        <div className="bg-zen-cream flex flex-col gap-5 rounded-3xl p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex gap-4">
+            <CalendarClock className="text-zen-green-dark mt-1 size-8 shrink-0" aria-hidden />
+            <div>
+              <h2 id="fin-de-mois-titre" className="text-2xl sm:text-3xl">
+                Il te reste 40 € et 10 jours avant la paie ?
+              </h2>
+              <p className="text-zen-ink mt-2 max-w-2xl">
+                Le mode Fin de mois part de ce que tu as dans tes placards et te donne tes repas
+                jusqu'au jour J, avec seulement ce qui manque à acheter.
+              </p>
+            </div>
+          </div>
+          <Button asChild size="lg" className="shrink-0">
+            <Link href="/fin-de-mois">
+              Tenir jusqu'à la paie <ArrowRight aria-hidden />
+            </Link>
+          </Button>
+        </div>
+      </section>
 
       <PhilosophyIntro />
 

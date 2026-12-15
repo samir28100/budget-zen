@@ -1,11 +1,11 @@
-import { computeTotals, type Totals } from "./cost";
+import { computeTotals, type Stock, type Totals } from "./cost";
 import { createRandom, type Random } from "./random";
 import type { Ingredient, MealType, Recipe, Slot } from "./types";
 
-/** Les créneaux de la semaine, dans l'ordre chronologique. */
-export function weekSlots(meals: { lunch: boolean; dinner: boolean }): Slot[] {
+/** Les créneaux de la semaine (ou des `days` prochains jours), dans l'ordre chronologique. */
+export function weekSlots(meals: { lunch: boolean; dinner: boolean }, days = 7): Slot[] {
   const slots: Slot[] = [];
-  for (let day = 0; day < 7; day++) {
+  for (let day = 0; day < days; day++) {
     const types: MealType[] = [];
     if (meals.lunch) types.push("lunch");
     if (meals.dinner) types.push("dinner");
@@ -41,6 +41,8 @@ export interface ComposeOptions {
   seed: number;
   /** "balanced" : sous le budget, varié, peu de gaspillage. "cheapest" : le moins cher possible. */
   objective: "balanced" | "cheapest";
+  /** Ce qu'on a déjà à la maison (mode fin de mois). */
+  stock?: Stock;
 }
 
 export interface Plan {
@@ -106,14 +108,14 @@ function mutate(plan: Recipe[], recipes: Recipe[], rng: Random): Recipe[] {
 
 export function scorePlan(
   plan: Recipe[],
-  opts: Pick<ComposeOptions, "groups" | "slotServings" | "budget" | "objective" | "byId">,
+  opts: Pick<ComposeOptions, "groups" | "slotServings" | "budget" | "objective" | "byId" | "stock">,
   taste?: Map<string, number>,
 ): { totals: Totals; score: number } {
   const dishes = plan.map((recipe, i) => ({
     recipe,
     servings: groupServings(opts.groups[i], opts.slotServings),
   }));
-  const totals = computeTotals(dishes, opts.byId);
+  const totals = computeTotals(dishes, opts.byId, opts.stock);
 
   // Variété : pas deux fois la même recette, pas deux plats de suite de la même famille,
   // et pas plus d'un quart de la semaine dans la même famille.

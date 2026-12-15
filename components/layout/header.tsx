@@ -14,13 +14,13 @@ export function Header() {
       </a>
       <div className="container-zen flex h-16 items-center justify-between">
         <Logo variant="horizontal" compactOnSmallScreens />
-        <nav aria-label="Navigation principale" className="hidden md:block">
+        <nav aria-label="Navigation principale" className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-zen-ink hover:bg-zen-mint/60 hover:text-zen-green-dark rounded-full px-4 py-2 text-sm font-semibold"
+                  className="text-zen-ink hover:bg-zen-mint/60 hover:text-zen-green-dark rounded-full px-3 py-2 text-sm font-semibold whitespace-nowrap xl:px-4"
                 >
                   {item.label}
                 </Link>
@@ -29,7 +29,7 @@ export function Header() {
             <li>
               <Link
                 href="/checklist-gratuite"
-                className="bg-zen-yellow text-zen-ink ml-2 rounded-full px-4 py-2 text-sm font-semibold hover:bg-[#e0a800]"
+                className="bg-zen-yellow text-zen-ink ml-2 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap hover:bg-[#e0a800]"
               >
                 Checklist gratuite
               </Link>
