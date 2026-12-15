@@ -305,3 +305,31 @@ describe("garde alternée", () => {
     expect(r.ok).toBe(false);
   });
 });
+
+describe("pas de four", () => {
+  const input: GeneratorInput = {
+    ...base,
+    budget: 60,
+    meals: { lunch: true, dinner: true },
+    constraints: { vegetarian: false, porkFree: false, lactoseFree: false, noOven: true },
+  };
+  const recipes = new Map(catalog.recipes.map((r) => [r.id, r]));
+
+  it("aucune recette au four, en express comme en batch", () => {
+    for (const mode of ["express", "batch"] as const) {
+      const r = generateWeek({ ...input, mode, budget: 120 });
+      expect(r.ok, mode).toBe(true);
+      if (r.ok)
+        for (const d of r.dishes) expect(recipes.get(d.recipeId)!.oven, d.recipeId).toBe(false);
+    }
+  });
+
+  it("le code du menu garde l'option, et les anciens codes restent valides", () => {
+    expect(decodeInput(encodeInput(input))).toEqual(input);
+    const { noOven: _, ...without } = input.constraints;
+    void _;
+    expect(encodeInput({ ...input, constraints: without })).toBe(
+      encodeInput({ ...input, constraints: { ...without, noOven: false } }),
+    );
+  });
+});

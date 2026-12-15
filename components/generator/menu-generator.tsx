@@ -38,6 +38,7 @@ const CONSTRAINTS = [
   { key: "vegetarian", label: "Végétarien" },
   { key: "porkFree", label: "Sans porc" },
   { key: "lactoseFree", label: "Sans lactose" },
+  { key: "noOven", label: "Pas de four" },
 ] as const;
 
 interface Props {
@@ -190,7 +191,7 @@ export function MenuGenerator({ intro, aside }: Props) {
                     <div key={key} className="flex items-center gap-2">
                       <Checkbox
                         id={`c-${key}`}
-                        checked={input.constraints[key]}
+                        checked={input.constraints[key] ?? false}
                         onCheckedChange={(v) =>
                           update({ constraints: { ...input.constraints, [key]: v === true } })
                         }

@@ -1,14 +1,25 @@
+import type { ReactNode } from "react";
 import type { GeneratorSuccess } from "@/lib/generator/types";
 import { formatQuantity } from "@/lib/format";
 import { formatEuros } from "@/lib/utils";
 
+type ListData = Pick<
+  GeneratorSuccess,
+  "shoppingList" | "pantry" | "pantryTotal" | "groceriesTotal" | "total" | "remaining"
+>;
+
 export function ShoppingList({
   result,
   headingLevel = "h4",
+  pantryNote,
+  remainingLabel = "Reste sur ton budget",
 }: {
-  result: GeneratorSuccess;
+  result: ListData;
   /** Niveau des titres de rayon, pour garder une hiérarchie de titres correcte. */
   headingLevel?: "h3" | "h4";
+  /** Remplace le texte d'explication du fond de placard. */
+  pantryNote?: ReactNode;
+  remainingLabel?: string;
 }) {
   const H = headingLevel;
   return (
@@ -45,8 +56,13 @@ export function ShoppingList({
             À vérifier dans tes placards
           </H>
           <p className="text-zen-ink mt-1 text-sm">
-            Huile, épices, bouillon… On compte seulement ce que tu utilises cette semaine (
-            {formatEuros(result.pantryTotal)} au total). Rachète-les uniquement s'il n'y en a plus.
+            {pantryNote ?? (
+              <>
+                Huile, épices, bouillon… On compte seulement ce que tu utilises cette semaine (
+                {formatEuros(result.pantryTotal)} au total). Rachète-les uniquement s'il n'y en a
+                plus.
+              </>
+            )}
           </p>
           <ul className="mt-2 grid gap-x-6 gap-y-1 text-sm @md:grid-cols-2">
             {result.pantry.map((l) => (
@@ -78,7 +94,7 @@ export function ShoppingList({
           <dd>{formatEuros(result.total)}</dd>
         </div>
         <div className="text-zen-green-dark flex justify-between text-sm">
-          <dt>Reste sur ton budget</dt>
+          <dt>{remainingLabel}</dt>
           <dd className="font-semibold">{formatEuros(result.remaining)}</dd>
         </div>
       </dl>

@@ -5,8 +5,8 @@ import type { GeneratorInput } from "./types";
  * Encode les paramètres + la graine dans un code court (base 36), utilisé dans l'URL
  * /menu/[code]. Même code = même menu.
  * Bits : jours sans enfants (7) | budget-20 (7) | adultes-1 (3) | enfants (3) | repas (2) |
- * contraintes (3) | mode (1) | graine (24). Les jours sans enfants sont en tête et valent 0 par
- * défaut : les codes créés avant le mode garde alternée restent valides.
+ * contraintes (3) | mode (1) | graine (24), puis « pas de four » (1) tout en haut. Les champs
+ * ajoutés après coup sont en tête et valent 0 par défaut : les anciens codes restent valides.
  */
 export function encodeInput(input: GeneratorInput): string {
   let n = BigInt(input.seed & 0xffffff);
@@ -27,6 +27,7 @@ export function encodeInput(input: GeneratorInput): string {
   push(input.adults - 1, 3n);
   push(input.budget - BUDGET_MIN, 7n);
   push(input.children > 0 ? 0b1111111 ^ (input.childrenDays ?? 0b1111111) : 0, 7n);
+  push(input.constraints.noOven ? 1 : 0, 1n);
   return n.toString(36);
 }
 
@@ -47,6 +48,7 @@ export function decodeInput(code: string): GeneratorInput | null {
   const adults = take(3n) + 1;
   const budget = take(7n) + BUDGET_MIN;
   const absentDays = take(7n);
+  const noOven = take(1n) === 1;
   if (
     n !== 0n ||
     m === 0 ||
@@ -61,7 +63,12 @@ export function decodeInput(code: string): GeneratorInput | null {
     adults,
     children,
     meals: { lunch: (m & 1) === 1, dinner: (m & 2) === 2 },
-    constraints: { vegetarian: (c & 1) === 1, porkFree: (c & 2) === 2, lactoseFree: (c & 4) === 4 },
+    constraints: {
+      vegetarian: (c & 1) === 1,
+      porkFree: (c & 2) === 2,
+      lactoseFree: (c & 4) === 4,
+      ...(noOven ? { noOven } : {}),
+    },
     mode,
     ...(absentDays !== 0 ? { childrenDays: 0b1111111 ^ absentDays } : {}),
     seed,

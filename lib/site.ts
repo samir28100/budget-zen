@@ -14,6 +14,7 @@ export const site = {
 
 export const nav = [
   { href: "/", label: "Générateur" },
+  { href: "/fin-de-mois", label: "Fin de mois" },
   { href: "/conseils", label: "Conseils" },
   { href: "/mon-budget-en-vrai", label: "Mon budget en vrai" },
   { href: "/philosophie", label: "Philosophie" },

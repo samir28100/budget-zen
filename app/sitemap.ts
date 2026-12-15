@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: url("/"), changeFrequency: "weekly", priority: 1 },
+    { url: url("/fin-de-mois"), changeFrequency: "monthly", priority: 0.9 },
     { url: url("/conseils"), lastModified: lastArticle, changeFrequency: "weekly", priority: 0.8 },
     ...Object.keys(CATEGORIES).map((c) => ({
       url: url(`/conseils/categorie/${c}`),

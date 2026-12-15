@@ -37,3 +37,17 @@ describe("données du générateur", () => {
     expect(recipeDiet(dahl, byId)).toEqual({ vegetarian: true, porkFree: true, lactoseFree: true });
   });
 });
+
+describe("recettes au four", () => {
+  it("une recette qui s'enfourne est marquée « four »", () => {
+    for (const r of catalog.recipes) {
+      // Le gril facultatif (« si tu en as un ») ne compte pas.
+      const steps = r.steps.filter((s) => !/si tu en as un/i.test(s)).join(" ");
+      if (/enfourne|°C|rôtir|gril du four/i.test(steps)) expect(r.oven, r.id).toBe(true);
+    }
+  });
+
+  it("il reste assez de recettes sans four", () => {
+    expect(catalog.recipes.filter((r) => !r.oven).length).toBeGreaterThanOrEqual(40);
+  });
+});

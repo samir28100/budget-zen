@@ -5,6 +5,7 @@
     "family": "pates",
     "minutes": 15,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "pates",
@@ -48,6 +49,7 @@
     "family": "pates",
     "minutes": 35,
     "batchFriendly": true,
+    "oven": false,
     "ingredients": [
       {
         "id": "spaghetti",
@@ -99,6 +101,7 @@
     "family": "pates",
     "minutes": 35,
     "batchFriendly": true,
+    "oven": false,
     "ingredients": [
       {
         "id": "spaghetti",
@@ -150,6 +153,7 @@
     "family": "pates",
     "minutes": 15,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "pates",
@@ -180,6 +184,7 @@
     "family": "pates",
     "minutes": 15,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "pates",
@@ -219,6 +224,7 @@
     "family": "pates",
     "minutes": 15,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "pates",
@@ -262,6 +268,7 @@
     "family": "pates",
     "minutes": 20,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "pates",
@@ -305,6 +312,7 @@
     "family": "pates",
     "minutes": 20,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "pates",
@@ -343,6 +351,7 @@
     "family": "gratin-four",
     "minutes": 35,
     "batchFriendly": true,
+    "oven": true,
     "ingredients": [
       {
         "id": "pates",
@@ -386,6 +395,7 @@
     "family": "pates",
     "minutes": 20,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "pates",
@@ -432,6 +442,7 @@
     "family": "pates",
     "minutes": 15,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "spaghetti",
@@ -470,6 +481,7 @@
     "family": "riz-cereales",
     "minutes": 20,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "riz",
@@ -513,6 +525,7 @@
     "family": "riz-cereales",
     "minutes": 20,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "riz",
@@ -547,6 +560,7 @@
     "family": "riz-cereales",
     "minutes": 30,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "riz",
@@ -589,6 +603,7 @@
     "family": "volaille",
     "minutes": 30,
     "batchFriendly": true,
+    "oven": false,
     "ingredients": [
       {
         "id": "poulet-filet",
@@ -632,6 +647,7 @@
     "family": "legumineuses",
     "minutes": 35,
     "batchFriendly": true,
+    "oven": false,
     "ingredients": [
       {
         "id": "haricots-rouges",
@@ -687,6 +703,7 @@
     "family": "viande",
     "minutes": 40,
     "batchFriendly": true,
+    "oven": false,
     "ingredients": [
       {
         "id": "viande-hachee",
@@ -738,6 +755,7 @@
     "family": "salade-complete",
     "minutes": 15,
     "batchFriendly": true,
+    "oven": false,
     "ingredients": [
       {
         "id": "semoule",
@@ -784,6 +802,7 @@
     "family": "riz-cereales",
     "minutes": 45,
     "batchFriendly": true,
+    "oven": false,
     "ingredients": [
       {
         "id": "semoule",
@@ -835,6 +854,7 @@
     "family": "riz-cereales",
     "minutes": 35,
     "batchFriendly": true,
+    "oven": true,
     "ingredients": [
       {
         "id": "boulgour",
@@ -877,6 +897,7 @@
     "family": "riz-cereales",
     "minutes": 20,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "nouilles",
@@ -919,6 +940,7 @@
     "family": "riz-cereales",
     "minutes": 15,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "nouilles",
@@ -961,6 +983,7 @@
     "family": "legumineuses",
     "minutes": 25,
     "batchFriendly": true,
+    "oven": false,
     "ingredients": [
       {
         "id": "lentilles-corail",
@@ -1012,6 +1035,7 @@
     "family": "legumineuses",
     "minutes": 40,
     "batchFriendly": true,
+    "oven": false,
     "ingredients": [
       {
         "id": "lentilles-vertes",
@@ -1050,6 +1074,7 @@
     "family": "salade-complete",
     "minutes": 30,
     "batchFriendly": true,
+    "oven": false,
     "ingredients": [
       {
         "id": "lentilles-vertes",
@@ -1097,6 +1122,7 @@
     "family": "legumineuses",
     "minutes": 20,
     "batchFriendly": true,
+    "oven": false,
     "ingredients": [
       {
         "id": "pois-chiches",
@@ -1148,6 +1174,7 @@
     "family": "soupe",
     "minutes": 50,
     "batchFriendly": true,
+    "oven": false,
     "ingredients": [
       {
         "id": "pois-casses",
@@ -1186,6 +1213,7 @@
     "family": "salade-complete",
     "minutes": 15,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "tortillas",
@@ -1236,6 +1264,7 @@
     "family": "legumineuses",
     "minutes": 15,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "haricots-blancs",
@@ -1283,6 +1312,7 @@
     "family": "legumineuses",
     "minutes": 20,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "tortillas",
@@ -1330,6 +1360,7 @@
     "family": "oeufs",
     "minutes": 25,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "oeufs",
@@ -1364,6 +1395,7 @@
     "family": "oeufs",
     "minutes": 15,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "oeufs",
@@ -1410,6 +1442,7 @@
     "family": "oeufs",
     "minutes": 25,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "oeufs",
@@ -1461,6 +1494,7 @@
     "family": "oeufs",
     "minutes": 20,
     "batchFriendly": false,
+    "oven": true,
     "ingredients": [
       {
         "id": "oeufs",
@@ -1499,6 +1533,7 @@
     "family": "galette-tarte",
     "minutes": 50,
     "batchFriendly": true,
+    "oven": true,
     "ingredients": [
       {
         "id": "pate-brisee",
@@ -1546,6 +1581,7 @@
     "family": "galette-tarte",
     "minutes": 45,
     "batchFriendly": true,
+    "oven": true,
     "ingredients": [
       {
         "id": "pate-brisee",
@@ -1589,6 +1625,7 @@
     "family": "oeufs",
     "minutes": 25,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "oeufs",
@@ -1618,7 +1655,7 @@
     "steps": [
       "Fais revenir la courgette en rondelles dans l'huile.",
       "Verse les œufs battus avec la feta et les herbes.",
-      "Laisse prendre à feu doux, puis 5 min sous le gril du four."
+      "Couvre et laisse prendre 10 min à feu doux (ou finis 5 min sous le gril du four si tu en as un)."
     ]
   },
   {
@@ -1627,6 +1664,7 @@
     "family": "oeufs",
     "minutes": 15,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "pain-mie",
@@ -1669,6 +1707,7 @@
     "family": "oeufs",
     "minutes": 25,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "flocons-avoine",
@@ -1715,6 +1754,7 @@
     "family": "soupe",
     "minutes": 35,
     "batchFriendly": true,
+    "oven": false,
     "ingredients": [
       {
         "id": "poireaux",
@@ -1753,6 +1793,7 @@
     "family": "soupe",
     "minutes": 35,
     "batchFriendly": true,
+    "oven": false,
     "ingredients": [
       {
         "id": "courge",
@@ -1791,6 +1832,7 @@
     "family": "soupe",
     "minutes": 30,
     "batchFriendly": true,
+    "oven": false,
     "ingredients": [
       {
         "id": "carottes",
@@ -1833,6 +1875,7 @@
     "family": "soupe",
     "minutes": 40,
     "batchFriendly": true,
+    "oven": false,
     "ingredients": [
       {
         "id": "pates",
@@ -1883,6 +1926,7 @@
     "family": "soupe",
     "minutes": 30,
     "batchFriendly": true,
+    "oven": false,
     "ingredients": [
       {
         "id": "chou-fleur",
@@ -1921,6 +1965,7 @@
     "family": "gratin-four",
     "minutes": 60,
     "batchFriendly": true,
+    "oven": true,
     "ingredients": [
       {
         "id": "pommes-de-terre",
@@ -1964,6 +2009,7 @@
     "family": "gratin-four",
     "minutes": 40,
     "batchFriendly": true,
+    "oven": true,
     "ingredients": [
       {
         "id": "chou-fleur",
@@ -2007,6 +2053,7 @@
     "family": "gratin-four",
     "minutes": 50,
     "batchFriendly": true,
+    "oven": true,
     "ingredients": [
       {
         "id": "viande-hachee",
@@ -2050,6 +2097,7 @@
     "family": "gratin-four",
     "minutes": 50,
     "batchFriendly": true,
+    "oven": true,
     "ingredients": [
       {
         "id": "lentilles-vertes",
@@ -2097,6 +2145,7 @@
     "family": "gratin-four",
     "minutes": 40,
     "batchFriendly": true,
+    "oven": true,
     "ingredients": [
       {
         "id": "courgettes",
@@ -2140,6 +2189,7 @@
     "family": "galette-tarte",
     "minutes": 30,
     "batchFriendly": false,
+    "oven": true,
     "ingredients": [
       {
         "id": "pate-pizza",
@@ -2178,6 +2228,7 @@
     "family": "galette-tarte",
     "minutes": 45,
     "batchFriendly": true,
+    "oven": true,
     "ingredients": [
       {
         "id": "pate-brisee",
@@ -2221,6 +2272,7 @@
     "family": "gratin-four",
     "minutes": 45,
     "batchFriendly": false,
+    "oven": true,
     "ingredients": [
       {
         "id": "patate-douce",
@@ -2263,6 +2315,7 @@
     "family": "volaille",
     "minutes": 55,
     "batchFriendly": true,
+    "oven": true,
     "ingredients": [
       {
         "id": "poulet-cuisses",
@@ -2301,6 +2354,7 @@
     "family": "volaille",
     "minutes": 45,
     "batchFriendly": true,
+    "oven": false,
     "ingredients": [
       {
         "id": "poulet-cuisses",
@@ -2352,6 +2406,7 @@
     "family": "volaille",
     "minutes": 20,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "poulet-filet",
@@ -2390,6 +2445,7 @@
     "family": "volaille",
     "minutes": 20,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "tortillas",
@@ -2436,6 +2492,7 @@
     "family": "volaille",
     "minutes": 20,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "poulet-filet",
@@ -2475,6 +2532,7 @@
     "family": "viande",
     "minutes": 35,
     "batchFriendly": true,
+    "oven": false,
     "ingredients": [
       {
         "id": "viande-hachee",
@@ -2521,6 +2579,7 @@
     "family": "viande",
     "minutes": 30,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "saucisses",
@@ -2559,6 +2618,7 @@
     "family": "viande",
     "minutes": 45,
     "batchFriendly": true,
+    "oven": false,
     "ingredients": [
       {
         "id": "chou",
@@ -2597,6 +2657,7 @@
     "family": "poisson",
     "minutes": 20,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "colin",
@@ -2635,6 +2696,7 @@
     "family": "poisson",
     "minutes": 25,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "colin",
@@ -2681,6 +2743,7 @@
     "family": "salade-complete",
     "minutes": 25,
     "batchFriendly": false,
+    "oven": false,
     "ingredients": [
       {
         "id": "pommes-de-terre",
@@ -2731,6 +2794,7 @@
     "family": "salade-complete",
     "minutes": 20,
     "batchFriendly": true,
+    "oven": false,
     "ingredients": [
       {
         "id": "riz",

@@ -61,6 +61,8 @@ export interface Recipe {
   family: Family;
   minutes: number;
   batchFriendly: boolean;
+  /** true si la recette demande un four. */
+  oven: boolean;
   ingredients: { id: string; qtyPerServing: number }[];
   steps: string[];
 }
@@ -79,7 +81,13 @@ export interface GeneratorInput {
   adults: number;
   children: number;
   meals: { lunch: boolean; dinner: boolean };
-  constraints: { vegetarian: boolean; porkFree: boolean; lactoseFree: boolean };
+  constraints: {
+    vegetarian: boolean;
+    porkFree: boolean;
+    lactoseFree: boolean;
+    /** Pas de four : seulement des recettes à la poêle, à la casserole ou sans cuisson. */
+    noOven?: boolean;
+  };
   mode: CookingMode;
   /**
    * Garde alternée : jours où les enfants sont là, en masque de bits (bit 0 = lundi … bit 6 =
