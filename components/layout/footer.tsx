@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { Logo } from "./logo";
@@ -31,6 +32,9 @@ const columns = [
 
 async function currentYear() {
   "use cache";
+  // Une fois par heure suffit. Sans durée explicite, ce cache (15 min par défaut) faisait
+  // régénérer toutes les pages, et donc relire le compteur de menus, tous les quarts d'heure.
+  cacheLife("hours");
   return new Date().getFullYear();
 }
 

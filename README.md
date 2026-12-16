@@ -194,17 +194,31 @@ Règle éditoriale : aucun chiffre attribué à une source sans la source. En at
 
 ## 6. Variables d'environnement
 
-| Variable                  | Où la trouver                                                  | Obligatoire       |
-| ------------------------- | -------------------------------------------------------------- | ----------------- |
-| `NEXT_PUBLIC_SITE_URL`    | L'adresse du site, `https://www.tenirlemois.fr` (sans `/` final) | Oui en production |
-| `BREVO_API_KEY`           | Brevo > SMTP & API > Clés API                                  | Pour les emails   |
-| `BREVO_DOI_TEMPLATE_ID`   | Identifiant du modèle d'email de confirmation                  | Pour les emails   |
-| `BREVO_LIST_CHECKLIST_ID` | Identifiant de la liste « Checklist »                          | Pour les emails   |
-| `BREVO_LIST_MENU_ID`      | Identifiant de la liste « Liste de courses »                   | Pour les emails   |
+| Variable                  | Où la trouver                                                      | Obligatoire       |
+| ------------------------- | ------------------------------------------------------------------ | ----------------- |
+| `NEXT_PUBLIC_SITE_URL`    | L'adresse du site, `https://www.tenirlemois.fr` (sans `/` final)   | Oui en production |
+| `BREVO_API_KEY`           | Brevo > SMTP & API > Clés API                                      | Pour les emails   |
+| `BREVO_DOI_TEMPLATE_ID`   | Identifiant du modèle d'email de confirmation                      | Pour les emails   |
+| `BREVO_LIST_CHECKLIST_ID` | Identifiant de la liste « Checklist »                              | Pour les emails   |
+| `BREVO_LIST_MENU_ID`      | Identifiant de la liste « Liste de courses »                       | Pour les emails   |
+| `KV_REST_API_URL`         | Créée par Vercel en reliant une base Upstash Redis (voir plus bas) | Pour le compteur  |
+| `KV_REST_API_TOKEN`       | Créée par Vercel en reliant une base Upstash Redis                 | Pour le compteur  |
 
 Sans les variables Brevo, le site fonctionne, mais les formulaires affichent « L'envoi d'emails n'est pas
 encore activé ». La configuration complète de Brevo et les textes des emails sont dans
 [`docs/emails-brevo.md`](docs/emails-brevo.md).
+
+### Le compteur de menus (page d'accueil)
+
+Chaque menu ou plan fin de mois réellement composé ajoute 1 à un total stocké dans une base Upstash Redis
+(gratuite). Rien de personnel n'est envoyé : seulement l'outil utilisé et le numéro aléatoire du menu, gardé
+24 h pour ne pas compter deux fois le même. Le chiffre n'apparaît sous le générateur qu'à partir de 300, et
+la page d'accueil est régénérée au plus une fois par heure, donc la base est lue au plus une fois par heure.
+
+Pour l'activer : dans le projet Vercel, onglet **Storage > Create Database**, choisis **Upstash for Redis**
+(offre gratuite), relie-la au projet pour Production, Preview et Development, puis redéploie. Vercel crée
+`KV_REST_API_URL` et `KV_REST_API_TOKEN` tout seul. Sans elles, le site marche normalement et le compteur ne
+s'affiche pas.
 
 ## 7. Déployer sur Vercel
 

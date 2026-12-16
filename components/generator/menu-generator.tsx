@@ -18,6 +18,7 @@ import { ImpossibleBudget } from "./impossible-budget";
 import { ChildrenDays } from "./children-days";
 import { Stepper } from "./stepper";
 import { MenuEmailCard } from "./menu-email-card";
+import { countMenu } from "@/app/actions/count-menu";
 
 // L'algorithme, les données et l'affichage du résultat ne sont chargés qu'au premier usage :
 // la page d'accueil reste légère et rapide à afficher.
@@ -67,8 +68,11 @@ export function MenuGenerator({ intro, aside }: Props) {
     setLoadError(false);
     try {
       const { generateWeek } = await loadGenerator();
+      const week = generateWeek(next);
       setInput(next);
-      setResult(generateWeek(next));
+      setResult(week);
+      // Compteur public : un menu réellement composé = +1 (sans cookie ni donnée perso).
+      if (week.ok) void countMenu("semaine", next.seed.toString(36)).catch(() => {});
     } catch (error) {
       console.error("[générateur]", error);
       setLoadError(true);

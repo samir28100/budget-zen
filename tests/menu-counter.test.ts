@@ -1,0 +1,126 @@
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("server-only", () => ({}));
+const {
+  COUNTER_THRESHOLD,
+  counterToDisplay,
+  formatCounter,
+  isMenuKind,
+  isValidSeedKey,
+  readMenuCount,
+  readRedisConfig,
+  recordMenu,
+} = await import("@/lib/menu-counter");
+
+const config = { url: "https://exemple.upstash.io", token: "jeton" };
+
+/** Faux Redis REST : garde les commandes reçues et renvoie `result`. */
+function fakeRedis(result: unknown, ok = true) {
+  const calls: { url: string; init: RequestInit; command: unknown[] }[] = [];
+  const fetchImpl = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
+    calls.push({ url: String(url), init: init!, command: JSON.parse(String(init!.body)) });
+    return new Response(JSON.stringify({ result }), { status: ok ? 200 : 500 });
+  }) as unknown as typeof fetch;
+  return { calls, fetchImpl };
+}
+
+describe("seuil d'affichage", () => {
+  it("n'affiche rien sous 300, ni sans base", () => {
+    expect(COUNTER_THRESHOLD).toBe(300);
+    expect(counterToDisplay(null)).toBeNull();
+    expect(counterToDisplay(0)).toBeNull();
+    expect(counterToDisplay(299)).toBeNull();
+    expect(counterToDisplay(300)).toBe(300);
+    expect(counterToDisplay(1248)).toBe(1248);
+    expect(counterToDisplay(Number.NaN)).toBeNull();
+  });
+
+  it("formate le nombre à la française", () => {
+    expect(formatCounter(1248)).toBe("1\u00a0248");
+  });
+});
+
+describe("validation des entrées", () => {
+  it("n'accepte que les deux outils", () => {
+    expect(isMenuKind("semaine")).toBe(true);
+    expect(isMenuKind("fin-de-mois")).toBe(true);
+    expect(isMenuKind("autre")).toBe(false);
+    expect(isMenuKind(undefined)).toBe(false);
+  });
+
+  it("n'accepte qu'une graine de menu en base 36", () => {
+    expect(isValidSeedKey((0xffffff).toString(36))).toBe(true);
+    expect(isValidSeedKey("0")).toBe(true);
+    expect(isValidSeedKey("")).toBe(false);
+    expect(isValidSeedKey("zzzzz")).toBe(false); // au-delà de 0xffffff
+    expect(isValidSeedKey("1.2.3.4")).toBe(false);
+    expect(isValidSeedKey("ABC")).toBe(false);
+    expect(isValidSeedKey(42)).toBe(false);
+  });
+});
+
+describe("configuration", () => {
+  it("lit les variables de la Marketplace Vercel ou celles d'Upstash", () => {
+    expect(readRedisConfig({})).toBeNull();
+    expect(
+      readRedisConfig({ KV_REST_API_URL: "https://a.upstash.io/", KV_REST_API_TOKEN: "t" }),
+    ).toEqual({ url: "https://a.upstash.io", token: "t" });
+    expect(
+      readRedisConfig({
+        UPSTASH_REDIS_REST_URL: "https://b.upstash.io",
+        UPSTASH_REDIS_REST_TOKEN: "u",
+      }),
+    ).toEqual({ url: "https://b.upstash.io", token: "u" });
+  });
+});
+
+describe("recordMenu", () => {
+  it("envoie une seule commande, avec seulement l'outil et la graine", async () => {
+    const { calls, fetchImpl } = fakeRedis(301);
+    expect(await recordMenu("semaine", "abc", { config, fetchImpl })).toBe(true);
+    expect(calls).toHaveLength(1);
+    const [cmd, , nKeys, seen, total, perKind, ttl] = calls[0].command;
+    expect(cmd).toBe("EVAL");
+    expect(nKeys).toBe(3);
+    expect(seen).toBe("compteur:vu:semaine:abc");
+    expect(total).toBe("compteur:menus");
+    expect(perKind).toBe("compteur:menus:semaine");
+    expect(ttl).toBe(86400);
+    expect((calls[0].init.headers as Record<string, string>).Authorization).toBe("Bearer jeton");
+  });
+
+  it("ne compte pas deux fois le même menu", async () => {
+    const { fetchImpl } = fakeRedis(0);
+    expect(await recordMenu("fin-de-mois", "abc", { config, fetchImpl })).toBe(false);
+  });
+
+  it("ne fait rien sans base ou avec des entrées invalides", async () => {
+    const { calls, fetchImpl } = fakeRedis(1);
+    expect(await recordMenu("semaine", "abc", { config: null, fetchImpl })).toBe(false);
+    expect(await recordMenu("semaine", "pas une graine", { config, fetchImpl })).toBe(false);
+    expect(await recordMenu("autre" as unknown as "semaine", "abc", { config, fetchImpl })).toBe(
+      false,
+    );
+    expect(calls).toHaveLength(0);
+  });
+});
+
+describe("readMenuCount", () => {
+  it("lit le total", async () => {
+    const { calls, fetchImpl } = fakeRedis("1248");
+    expect(await readMenuCount({ config, fetchImpl })).toBe(1248);
+    expect(calls[0].command).toEqual(["GET", "compteur:menus"]);
+  });
+
+  it("renvoie 0 quand rien n'a encore été compté", async () => {
+    const { fetchImpl } = fakeRedis(null);
+    expect(await readMenuCount({ config, fetchImpl })).toBe(0);
+  });
+
+  it("renvoie null si la base manque ou ne répond pas", async () => {
+    const { fetchImpl } = fakeRedis(null, false);
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(await readMenuCount({ config, fetchImpl })).toBeNull();
+    expect(await readMenuCount({ config: null, fetchImpl })).toBeNull();
+  });
+});
