@@ -8,6 +8,8 @@ const columns = [
     title: "Le site",
     links: [
       { href: "/", label: "Générateur de menus" },
+      { href: "/menu-semaine", label: "Menus tout faits" },
+      { href: "/fin-de-mois", label: "Fin de mois" },
       { href: "/conseils", label: "Conseils" },
       { href: "/recettes", label: "Recettes" },
       { href: "/mon-budget-en-vrai", label: "Mon budget en vrai" },

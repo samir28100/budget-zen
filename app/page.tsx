@@ -113,6 +113,15 @@ export default function HomePage() {
           Clique sur celle qui te ressemble, regarde la liste de courses, garde ce qui te plaît.
         </p>
         <SampleMenus />
+        <p className="mt-6">
+          <Link
+            href="/menu-semaine"
+            className="text-zen-green-dark font-semibold underline underline-offset-3"
+          >
+            Voir tous les menus tout faits
+          </Link>{" "}
+          (étudiant, végétarien, sans four, famille…)
+        </p>
       </section>
 
       {latest.length > 0 && (
