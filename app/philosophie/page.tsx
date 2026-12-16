@@ -6,6 +6,7 @@ import { Mdx } from "@/components/content/mdx";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { articleJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
+import { budgetEnVraiEnConstruction } from "@/lib/site";
 
 const raw = fs.readFileSync(path.join(process.cwd(), "content/pages/philosophie.mdx"), "utf8");
 const { data, content } = matter(raw);
@@ -38,14 +39,16 @@ export default function PhilosophyPage() {
           <Button asChild size="lg" className="h-auto min-h-13 py-3 text-center whitespace-normal">
             <Link href="/#generateur">Faire mon menu de la semaine</Link>
           </Button>
-          <Button
-            asChild
-            size="lg"
-            variant="outline"
-            className="h-auto min-h-13 py-3 text-center whitespace-normal"
-          >
-            <Link href="/mon-budget-en-vrai">Voir mon budget en vrai</Link>
-          </Button>
+          {!budgetEnVraiEnConstruction && (
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="h-auto min-h-13 py-3 text-center whitespace-normal"
+            >
+              <Link href="/mon-budget-en-vrai">Voir mon budget en vrai</Link>
+            </Button>
+          )}
         </div>
       </div>
     </>

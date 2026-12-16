@@ -1,16 +1,22 @@
 import { EpisodeCard } from "@/components/content/article-card";
+import { EnConstruction } from "@/components/content/en-construction";
 import { PageHeader } from "@/components/layout/page-header";
 import { getEpisodes } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
+import { budgetEnVraiEnConstruction } from "@/lib/site";
 
-export const metadata = pageMetadata({
-  title: "Mon budget en vrai : mes vrais chiffres, chaque mois",
-  description:
-    "Chaque mois, je montre mon vrai budget : revenus, dépenses, courses, imprévus et ce que j'ai réussi à mettre de côté.",
-  path: "/mon-budget-en-vrai",
-});
+export const metadata = {
+  ...pageMetadata({
+    title: "Mon budget en vrai : mes vrais chiffres, chaque mois",
+    description:
+      "Chaque mois, je montre mon vrai budget : revenus, dépenses, courses, imprévus et ce que j'ai réussi à mettre de côté.",
+    path: "/mon-budget-en-vrai",
+  }),
+  ...(budgetEnVraiEnConstruction ? { robots: { index: false, follow: true } } : {}),
+};
 
 export default function EpisodesPage() {
+  if (budgetEnVraiEnConstruction) return <EnConstruction rubrique="Mon budget en vrai" />;
   const episodes = getEpisodes();
   return (
     <>

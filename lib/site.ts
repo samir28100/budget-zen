@@ -14,6 +14,13 @@ export const site = {
   },
 } as const;
 
+/**
+ * « Mon budget en vrai » est fermé temporairement : la rubrique affiche une pancarte
+ * « en construction » et les épisodes ne sont plus lisibles ni indexés.
+ * Repasser à false pour rouvrir.
+ */
+export const budgetEnVraiEnConstruction = true;
+
 export const nav = [
   { href: "/", label: "Générateur", hint: "Ton menu de la semaine, selon ton budget" },
   {
@@ -23,7 +30,13 @@ export const nav = [
     isNew: true,
   },
   { href: "/conseils", label: "Conseils", hint: "Courses, budget, épargne" },
-  { href: "/mon-budget-en-vrai", label: "Mon budget en vrai", hint: "Mes chiffres, tous les mois" },
+  {
+    href: "/mon-budget-en-vrai",
+    label: "Mon budget en vrai",
+    hint: budgetEnVraiEnConstruction
+      ? "En construction, bientôt de retour"
+      : "Mes chiffres, tous les mois",
+  },
   { href: "/philosophie", label: "Philosophie", hint: "Pourquoi ce site existe" },
   { href: "/kit", label: "Le kit", hint: `Tableur, défi 30 jours, checklist (${site.kitPrice})` },
 ] as const;
