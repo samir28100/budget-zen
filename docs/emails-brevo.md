@@ -15,14 +15,14 @@
 
 > Hello !
 >
-> Tu viens de demander à recevoir un email de Budget Zen. Pour être sûr·e que c'est bien toi, clique sur le bouton ci-dessous :
+> Tu viens de demander à recevoir un email de Tenir le mois. Pour être sûr·e que c'est bien toi, clique sur le bouton ci-dessous :
 >
 > **[Je confirme mon adresse]** (lien : `{{ doubleoptin }}`)
 >
 > Si tu n'es pas à l'origine de cette demande, ignore simplement cet email : tu ne recevras rien.
 >
 > À tout de suite,
-> Budget Zen
+> Tenir le mois
 
 ## 3. Email 1 : la checklist des abonnements
 
@@ -34,10 +34,10 @@
 >
 > Le plus simple : bloque 15 minutes cette semaine, ouvre tes derniers relevés bancaires et passe les abonnements un par un. Pour chacun, une seule question : est-ce que je l'ai vraiment utilisé le mois dernier ?
 >
-> Tu veux aller plus loin ? Le Kit Budget Zen contient aussi le tableau de budget et le défi 30 jours pour économiser 300 € : https://payhip.com/b/P5lVT
+> Tu veux aller plus loin ? Le kit Tenir le mois contient aussi le tableau de budget et le défi 30 jours pour économiser 300 € : https://payhip.com/b/P5lVT
 >
 > À très vite,
-> Budget Zen
+> Tenir le mois
 >
 > Tu reçois cet email parce que tu as demandé la checklist sur notre site. Désinscription : {{ unsubscribe }}
 
@@ -56,6 +56,6 @@
 > Petit conseil : avant de partir, vérifie tes placards (huile, épices, riz, pâtes). Tu en as peut-être déjà.
 >
 > Bonne semaine,
-> Budget Zen
+> Tenir le mois
 >
 > Désinscription : {{ unsubscribe }}

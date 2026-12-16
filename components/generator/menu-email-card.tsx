@@ -12,7 +12,7 @@ export function MenuEmailCard({ code }: { code: string }) {
         source="menu"
         menuCode={code}
         submitLabel="Recevoir ma liste"
-        consentLabel="J'accepte de recevoir ma liste de courses et les emails de Budget Zen."
+        consentLabel="J'accepte de recevoir ma liste de courses et les emails de Tenir le mois."
       />
     </div>
   );

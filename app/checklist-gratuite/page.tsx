@@ -48,7 +48,7 @@ export default function ChecklistPage() {
           <EmailForm
             source="checklist"
             submitLabel="Recevoir la checklist"
-            consentLabel="J'accepte de recevoir la checklist et les emails de Budget Zen (1 à 2 par mois)."
+            consentLabel="J'accepte de recevoir la checklist et les emails de Tenir le mois (1 à 2 par mois)."
           />
         </section>
       </div>

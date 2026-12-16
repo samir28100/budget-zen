@@ -2,7 +2,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Identité Budget Zen */
+/* Identité Tenir le mois */
 @theme {
   --color-zen-green: #2e7d5b;
   --color-zen-green-dark: #1f5c43;

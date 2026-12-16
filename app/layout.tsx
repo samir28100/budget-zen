@@ -26,10 +26,11 @@ const hand = Caveat({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Budget Zen : manger bien avec le budget que tu as",
-    template: "%s | Budget Zen",
+    default: "Tenir le mois : manger bien avec le budget que tu as, jusqu'à la paie",
+    template: "%s | Tenir le mois",
   },
   description: site.description,
+  applicationName: site.name,
   openGraph: { siteName: site.name, locale: site.locale, type: "website" },
 };
 
