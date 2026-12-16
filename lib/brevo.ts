@@ -36,7 +36,13 @@ export function readBrevoConfig(): BrevoConfig | null {
  */
 export async function requestDoubleOptIn(
   config: BrevoConfig,
-  params: { email: string; source: SubscribeSource; attributes?: Record<string, string> },
+  params: {
+    email: string;
+    source: SubscribeSource;
+    attributes?: Record<string, string>;
+    /** Code du menu, renvoyé sur la page de confirmation pour afficher le bon lien. */
+    menuCode?: string;
+  },
 ): Promise<{ ok: true } | { ok: false; status: number; message: string }> {
   const res = await fetch(`${API}/contacts/doubleOptinConfirmation`, {
     method: "POST",
@@ -49,7 +55,9 @@ export async function requestDoubleOptIn(
       email: params.email,
       includeListIds: [config.listIds[params.source]],
       templateId: config.templateId,
-      redirectionUrl: `${config.siteUrl}/inscription-confirmee?source=${params.source}`,
+      redirectionUrl: `${config.siteUrl}/inscription-confirmee?source=${params.source}${
+        params.menuCode ? `&menu=${encodeURIComponent(params.menuCode)}` : ""
+      }`,
       attributes: { SOURCE: params.source, ...params.attributes },
     }),
     cache: "no-store",

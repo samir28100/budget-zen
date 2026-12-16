@@ -130,3 +130,11 @@
 @utility animate-menu-in {
   animation: menu-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
+
+/* Impression (checklist) : on ne garde que le contenu de la page. */
+@media print {
+  body > header,
+  body > footer {
+    display: none !important;
+  }
+}

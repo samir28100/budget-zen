@@ -42,8 +42,8 @@ export default function ChecklistPage() {
             Reçois-la par email
           </h2>
           <p className="text-zen-ink mt-2 mb-5">
-            Je t'envoie d'abord un email pour confirmer ton adresse, la checklist arrive juste
-            après.
+            Je t'envoie d'abord un email pour confirmer ton adresse. Un clic, et ta checklist
+            s'ouvre tout de suite.
           </p>
           <EmailForm
             source="checklist"
