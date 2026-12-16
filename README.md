@@ -208,17 +208,23 @@ Sans les variables Brevo, le site fonctionne, mais les formulaires affichent « 
 encore activé ». La configuration complète de Brevo et les textes des emails sont dans
 [`docs/emails-brevo.md`](docs/emails-brevo.md).
 
-### Le compteur de menus (page d'accueil)
+### Les compteurs publics (page d'accueil)
 
-Chaque menu ou plan fin de mois réellement composé ajoute 1 à un total stocké dans une base Upstash Redis
-(gratuite). Rien de personnel n'est envoyé : seulement l'outil utilisé et le numéro aléatoire du menu, gardé
-24 h pour ne pas compter deux fois le même. Le chiffre n'apparaît sous le générateur qu'à partir de 300, et
-la page d'accueil est régénérée au plus une fois par heure, donc la base est lue au plus une fois par heure.
+Deux totaux sont stockés dans une base Upstash Redis (gratuite) :
+
+- **menus** : chaque menu ou plan fin de mois réellement composé ajoute 1. Le navigateur envoie seulement
+  l'outil utilisé et le numéro aléatoire du menu, gardé 24 h pour ne pas compter deux fois le même ;
+- **visites** : chaque arrivée sur le site (lien externe, moteur de recherche, adresse tapée) ajoute 1. Les
+  pages vues ensuite pendant la visite ne recomptent pas. Rien n'est envoyé ni stocké dans le navigateur.
+
+Rien de personnel : ni IP, ni cookie. Chaque chiffre n'apparaît qu'à partir de 300 (menus sous le
+générateur, visites en bas de l'accueil). Les pages sont régénérées au plus une fois par heure, donc la base
+est lue au plus une fois par heure.
 
 Pour l'activer : dans le projet Vercel, onglet **Storage > Create Database**, choisis **Upstash for Redis**
 (offre gratuite), relie-la au projet pour Production, Preview et Development, puis redéploie. Vercel crée
-`KV_REST_API_URL` et `KV_REST_API_TOKEN` tout seul. Sans elles, le site marche normalement et le compteur ne
-s'affiche pas.
+`KV_REST_API_URL` et `KV_REST_API_TOKEN` tout seul. Sans elles, le site marche normalement et les compteurs
+ne s'affichent pas.
 
 ## 7. Déployer sur Vercel
 

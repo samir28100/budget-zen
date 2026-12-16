@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { MenuGenerator } from "@/components/generator/menu-generator";
 import { Suspense } from "react";
 import { PriceDisclaimer } from "@/components/marketing/price-disclaimer";
-import { MenuCounter } from "@/components/marketing/menu-counter";
+import { MenuCounter, VisitCounter } from "@/components/marketing/public-counters";
 import { SampleMenus } from "@/components/marketing/sample-menus";
 import { KitBlock } from "@/components/marketing/kit-block";
 import { PhilosophyIntro } from "@/components/marketing/philosophy-intro";
@@ -141,6 +141,9 @@ export default function HomePage() {
 
       <div className="container-zen pt-16">
         <KitBlock />
+        <Suspense fallback={null}>
+          <VisitCounter className="mt-12 justify-center" />
+        </Suspense>
       </div>
     </>
   );

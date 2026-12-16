@@ -7,7 +7,8 @@ const {
   formatCounter,
   isMenuKind,
   isValidSeedKey,
-  readMenuCount,
+  readCounts,
+  recordVisit,
   readRedisConfig,
   recordMenu,
 } = await import("@/lib/menu-counter");
@@ -105,22 +106,37 @@ describe("recordMenu", () => {
   });
 });
 
-describe("readMenuCount", () => {
-  it("lit le total", async () => {
-    const { calls, fetchImpl } = fakeRedis("1248");
-    expect(await readMenuCount({ config, fetchImpl })).toBe(1248);
-    expect(calls[0].command).toEqual(["GET", "compteur:menus"]);
+describe("recordVisit", () => {
+  it("ajoute 1 au total des visites, sans rien envoyer d'autre", async () => {
+    const { calls, fetchImpl } = fakeRedis(42);
+    expect(await recordVisit({ config, fetchImpl })).toBe(true);
+    expect(calls.map((c) => c.command)).toEqual([["INCR", "compteur:visites"]]);
+  });
+
+  it("ne fait rien sans base", async () => {
+    const { calls, fetchImpl } = fakeRedis(1);
+    expect(await recordVisit({ config: null, fetchImpl })).toBe(false);
+    expect(calls).toHaveLength(0);
+  });
+});
+
+describe("readCounts", () => {
+  it("lit les deux totaux en une seule requête", async () => {
+    const { calls, fetchImpl } = fakeRedis(["1248", "9876"]);
+    expect(await readCounts({ config, fetchImpl })).toEqual({ menus: 1248, visits: 9876 });
+    expect(calls).toHaveLength(1);
+    expect(calls[0].command).toEqual(["MGET", "compteur:menus", "compteur:visites"]);
   });
 
   it("renvoie 0 quand rien n'a encore été compté", async () => {
-    const { fetchImpl } = fakeRedis(null);
-    expect(await readMenuCount({ config, fetchImpl })).toBe(0);
+    const { fetchImpl } = fakeRedis([null, null]);
+    expect(await readCounts({ config, fetchImpl })).toEqual({ menus: 0, visits: 0 });
   });
 
   it("renvoie null si la base manque ou ne répond pas", async () => {
     const { fetchImpl } = fakeRedis(null, false);
     vi.spyOn(console, "error").mockImplementation(() => {});
-    expect(await readMenuCount({ config, fetchImpl })).toBeNull();
-    expect(await readMenuCount({ config: null, fetchImpl })).toBeNull();
+    expect(await readCounts({ config, fetchImpl })).toEqual({ menus: null, visits: null });
+    expect(await readCounts({ config: null, fetchImpl })).toEqual({ menus: null, visits: null });
   });
 });

@@ -1,9 +1,10 @@
 import "server-only";
 
 /**
- * Compteur public des menus générés (générateur de la semaine + plan fin de mois).
+ * Compteurs publics : menus générés (générateur de la semaine + plan fin de mois) et visites.
  *
  * Ce qui est stocké dans Redis, et rien d'autre :
+ * - `compteur:visites` : le nombre total de visites ;
  * - `compteur:menus` : un nombre total ;
  * - `compteur:menus:<type>` : le même nombre, par outil (pour ta curiosité, pas affiché) ;
  * - `compteur:vu:<type>:<graine>` pendant 24 h : la graine aléatoire du menu (un nombre tiré au
@@ -23,6 +24,7 @@ export const COUNTER_THRESHOLD = 300;
 export const DEDUPE_SECONDS = 24 * 60 * 60;
 
 export const TOTAL_KEY = "compteur:menus";
+export const VISITS_KEY = "compteur:visites";
 
 export interface RedisConfig {
   url: string;
@@ -125,19 +127,46 @@ export async function recordMenu(
   return Number(result) > 0;
 }
 
-/** Lit le total. null si la base n'est pas configurée ou ne répond pas. */
-export async function readMenuCount({
+/**
+ * Compte une visite : un simple +1 sur un total. Aucune information n'est reçue ni stockée
+ * (pas de clé par personne, pas d'IP, pas de cookie). C'est le navigateur qui décide qu'il s'agit
+ * d'une arrivée sur le site (voir components/layout/visit-beacon.tsx).
+ */
+export async function recordVisit({
   config = readRedisConfig(),
   fetchImpl = fetch,
-}: { config?: RedisConfig | null; fetchImpl?: Fetch } = {}): Promise<number | null> {
-  if (!config) return null;
+}: { config?: RedisConfig | null; fetchImpl?: Fetch } = {}): Promise<boolean> {
+  if (!config) return false;
+  await redis(config, ["INCR", VISITS_KEY], fetchImpl);
+  return true;
+}
+
+export interface PublicCounts {
+  menus: number | null;
+  visits: number | null;
+}
+
+/**
+ * Lit les deux totaux en une seule requête. null pour chacun si la base n'est pas configurée
+ * ou ne répond pas.
+ */
+export async function readCounts({
+  config = readRedisConfig(),
+  fetchImpl = fetch,
+}: { config?: RedisConfig | null; fetchImpl?: Fetch } = {}): Promise<PublicCounts> {
+  const none = { menus: null, visits: null };
+  if (!config) return none;
   try {
-    const result = await redis(config, ["GET", TOTAL_KEY], fetchImpl);
-    if (result === null || result === undefined) return 0;
-    const n = Number(result);
-    return Number.isFinite(n) ? n : null;
+    const result = await redis(config, ["MGET", TOTAL_KEY, VISITS_KEY], fetchImpl);
+    if (!Array.isArray(result)) return none;
+    const toNumber = (v: unknown) => {
+      if (v === null || v === undefined) return 0;
+      const n = Number(v);
+      return Number.isFinite(n) ? n : null;
+    };
+    return { menus: toNumber(result[0]), visits: toNumber(result[1]) };
   } catch (error) {
     console.error("[compteur] Lecture impossible", error);
-    return null;
+    return none;
   }
 }

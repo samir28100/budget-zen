@@ -2,7 +2,8 @@ import { ImageResponse } from "next/og";
 import { OgLogo, loadOgAssets, og, ogContentType, ogFonts, ogSize } from "@/lib/og";
 import { site } from "@/lib/site";
 
-export const alt = "Tenir le mois : des repas qui tiennent jusqu'à la paie, avec le budget que tu as";
+export const alt =
+  "Tenir le mois : des repas qui tiennent jusqu'à la paie, avec le budget que tu as";
 export const size = ogSize;
 export const contentType = ogContentType;
 
