@@ -33,7 +33,7 @@ export default function DesignSystemPage() {
     <div className="container-zen space-y-14 py-12">
       <header>
         <Badge>Page interne, non indexée</Badge>
-        <h1 className="mt-3 text-4xl">Design system Budget Zen</h1>
+        <h1 className="mt-3 text-4xl">Design system Tenir le mois</h1>
         <p className="text-zen-gray mt-2">Couleurs, typographie et composants de base.</p>
       </header>
 
@@ -61,7 +61,7 @@ export default function DesignSystemPage() {
         <h2 id="typo" className="text-2xl">
           Typographie (Inter)
         </h2>
-        <p className="text-zen-green-dark text-4xl font-extrabold">Budget Zen</p>
+        <p className="text-zen-green-dark text-4xl font-extrabold">Tenir le mois</p>
         <p className="text-zen-green-dark text-3xl font-bold">
           Titre H1 : finir le mois sereinement
         </p>

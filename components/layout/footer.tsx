@@ -4,7 +4,7 @@ import { Logo } from "./logo";
 
 const columns = [
   {
-    title: "Budget Zen",
+    title: "Le site",
     links: [
       { href: "/", label: "Générateur de menus" },
       { href: "/conseils", label: "Conseils" },
@@ -16,7 +16,7 @@ const columns = [
   {
     title: "Ressources",
     links: [
-      { href: "/kit", label: "Le Kit Budget Zen" },
+      { href: "/kit", label: "Le kit" },
       { href: "/checklist-gratuite", label: "Checklist gratuite" },
     ],
   },
@@ -79,7 +79,7 @@ export async function Footer() {
       </div>
       <div className="border-zen-green/15 border-t">
         <p className="container-zen text-zen-ink py-5 text-xs">
-          © {year} Budget Zen. Les prix sont des moyennes : vérifie en rayon.
+          © {year} Tenir le mois. Les prix sont des moyennes : vérifie en rayon.
         </p>
       </div>
     </footer>

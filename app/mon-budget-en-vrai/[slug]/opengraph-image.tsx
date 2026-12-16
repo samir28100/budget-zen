@@ -1,7 +1,7 @@
 import { getEpisode, getEpisodes } from "@/lib/content";
 import { ogContentType, ogSize, renderOg } from "@/lib/og";
 
-export const alt = "Mon budget en vrai, par Budget Zen";
+export const alt = "Mon budget en vrai, par Tenir le mois";
 export const size = ogSize;
 export const contentType = ogContentType;
 

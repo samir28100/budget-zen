@@ -29,7 +29,7 @@ export function KitBlock() {
     >
       <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-center">
         <div>
-          <p className="kicker text-zen-yellow">le kit Budget Zen</p>
+          <p className="kicker text-zen-yellow">le kit Tenir le mois</p>
           <h2 id="kit-titre" className="mt-2 text-3xl text-white sm:text-4xl">
             Trois fichiers pour tenir ton budget sans y passer tes soirées.
           </h2>
