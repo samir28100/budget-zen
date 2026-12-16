@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Download } from "lucide-react";
 import { notFound } from "next/navigation";
 import { decodeInput, generateWeek } from "@/lib/generator";
 import { sampleMenuCodes } from "@/lib/sample-menus";
@@ -45,6 +46,11 @@ export default async function MenuPage({ params }: PageProps<"/menu/[code]">) {
           result={result}
           actions={
             <>
+              <Button asChild variant="accent">
+                <a href={`/menu/${code}/pdf`} download>
+                  <Download aria-hidden /> Télécharger en PDF
+                </a>
+              </Button>
               <AnotherWeekLink input={input} />
               <Button
                 asChild
