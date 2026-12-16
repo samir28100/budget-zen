@@ -1,7 +1,7 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
-import { site } from "@/lib/site";
 import { Logo } from "./logo";
+import { SocialLinks } from "./social-links";
 
 const columns = [
   {
@@ -48,20 +48,7 @@ export async function Footer() {
           <p className="text-zen-ink mt-3 max-w-xs text-sm">
             Des menus qui rentrent dans ton budget, et de quoi tenir jusqu'au 30.
           </p>
-          <div className="mt-4 flex gap-4 text-sm font-semibold">
-            <a
-              href={site.social.tiktok}
-              className="text-zen-green-dark underline-offset-4 hover:underline"
-            >
-              TikTok
-            </a>
-            <a
-              href={site.social.instagram}
-              className="text-zen-green-dark underline-offset-4 hover:underline"
-            >
-              Instagram
-            </a>
-          </div>
+          <SocialLinks className="mt-4" />
         </div>
         {columns.map((col) => (
           <div key={col.title}>

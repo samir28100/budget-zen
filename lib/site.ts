@@ -11,6 +11,8 @@ export const site = {
   social: {
     tiktok: "https://www.tiktok.com/@z.budget",
     instagram: "https://www.instagram.com/z.budget",
+    facebook: "https://www.facebook.com/profile.php?id=61597475708416",
+    reddit: "https://www.reddit.com/user/Tenirlemois/",
   },
 } as const;
 
