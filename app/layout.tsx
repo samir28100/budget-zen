@@ -3,6 +3,7 @@ import { Caveat, Fraunces, Instrument_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { VisitBeacon } from "@/components/layout/visit-beacon";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <VisitBeacon />
         {/* Mesure d'audience sans cookie : active seulement une fois déployé sur Vercel. */}
         {process.env.VERCEL && <Analytics />}
       </body>

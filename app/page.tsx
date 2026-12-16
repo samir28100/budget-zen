@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { MenuGenerator } from "@/components/generator/menu-generator";
+import { Suspense } from "react";
 import { PriceDisclaimer } from "@/components/marketing/price-disclaimer";
+import { MenuCounter, VisitCounter } from "@/components/marketing/public-counters";
 import { SampleMenus } from "@/components/marketing/sample-menus";
 import { KitBlock } from "@/components/marketing/kit-block";
 import { PhilosophyIntro } from "@/components/marketing/philosophy-intro";
@@ -63,7 +65,14 @@ export default function HomePage() {
             <PriceDisclaimer className="mt-6 hidden xl:flex" />
           </>
         }
-        aside={<PriceDisclaimer className="mt-4 xl:hidden" />}
+        aside={
+          <>
+            <PriceDisclaimer className="mt-4 xl:hidden" />
+            <Suspense fallback={null}>
+              <MenuCounter className="mt-4 justify-center xl:justify-start" />
+            </Suspense>
+          </>
+        }
       />
 
       <section aria-labelledby="fin-de-mois-titre" className="container-zen pt-16">
@@ -132,6 +141,9 @@ export default function HomePage() {
 
       <div className="container-zen pt-16">
         <KitBlock />
+        <Suspense fallback={null}>
+          <VisitCounter className="mt-12 justify-center" />
+        </Suspense>
       </div>
     </>
   );

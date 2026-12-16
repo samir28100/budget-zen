@@ -14,6 +14,7 @@ import { Slider } from "@/components/ui/slider";
 import { Stepper } from "@/components/generator/stepper";
 import { cn } from "@/lib/utils";
 import { PaydayShortfall } from "./payday-shortfall";
+import { countMenu } from "@/app/actions/count-menu";
 
 // L'algorithme et les données ne sont chargés qu'au premier usage.
 const loadPlanner = () => import("@/lib/generator/end-of-month");
@@ -86,7 +87,10 @@ export function EndOfMonthPlanner({
       setInput(next);
       setMoneyText(String(next.money));
       setReserveText(next.reserve ? String(next.reserve) : "");
-      setResult(planUntilPayday(next));
+      const plan = planUntilPayday(next);
+      setResult(plan);
+      // Compteur public : un plan réellement composé = +1 (sans cookie ni donnée perso).
+      if (plan.ok) void countMenu("fin-de-mois", next.seed.toString(36)).catch(() => {});
     } catch (error) {
       console.error("[fin de mois]", error);
       setLoadError(true);

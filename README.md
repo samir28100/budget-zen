@@ -194,17 +194,39 @@ Règle éditoriale : aucun chiffre attribué à une source sans la source. En at
 
 ## 6. Variables d'environnement
 
-| Variable                  | Où la trouver                                                  | Obligatoire       |
-| ------------------------- | -------------------------------------------------------------- | ----------------- |
-| `NEXT_PUBLIC_SITE_URL`    | L'adresse du site, `https://www.tenirlemois.fr` (sans `/` final) | Oui en production |
-| `BREVO_API_KEY`           | Brevo > SMTP & API > Clés API                                  | Pour les emails   |
-| `BREVO_DOI_TEMPLATE_ID`   | Identifiant du modèle d'email de confirmation                  | Pour les emails   |
-| `BREVO_LIST_CHECKLIST_ID` | Identifiant de la liste « Checklist »                          | Pour les emails   |
-| `BREVO_LIST_MENU_ID`      | Identifiant de la liste « Liste de courses »                   | Pour les emails   |
+| Variable                  | Où la trouver                                                    | Obligatoire        |
+| ------------------------- | ---------------------------------------------------------------- | ------------------ |
+| `NEXT_PUBLIC_SITE_URL`    | L'adresse du site, `https://www.tenirlemois.fr` (sans `/` final) | Oui en production  |
+| `BREVO_API_KEY`           | Brevo > SMTP & API > Clés API                                    | Pour les emails    |
+| `BREVO_DOI_TEMPLATE_ID`   | Identifiant du modèle d'email de confirmation                    | Pour les emails    |
+| `BREVO_LIST_CHECKLIST_ID` | Identifiant de la liste « Checklist »                            | Pour les emails    |
+| `BREVO_LIST_MENU_ID`      | Identifiant de la liste « Liste de courses »                     | Pour les emails    |
+| `REDIS_URL`               | Créée par Vercel en reliant une base Redis (voir plus bas)       | Pour les compteurs |
 
 Sans les variables Brevo, le site fonctionne, mais les formulaires affichent « L'envoi d'emails n'est pas
 encore activé ». La configuration complète de Brevo et les textes des emails sont dans
 [`docs/emails-brevo.md`](docs/emails-brevo.md).
+
+### Les compteurs publics (page d'accueil)
+
+Deux totaux sont stockés dans une base Redis gratuite (Redis Cloud, 30 Mo, via la Marketplace Vercel) :
+
+- **menus** : chaque menu ou plan fin de mois réellement composé ajoute 1. Le navigateur envoie seulement
+  l'outil utilisé et le numéro aléatoire du menu, gardé 24 h pour ne pas compter deux fois le même ;
+- **visites** : chaque arrivée sur le site (lien externe, moteur de recherche, adresse tapée) ajoute 1. Les
+  pages vues ensuite pendant la visite ne recomptent pas. Rien n'est envoyé ni stocké dans le navigateur.
+
+Rien de personnel : ni IP, ni cookie. Chaque chiffre n'apparaît qu'à partir de 300 (menus sous le
+générateur, visites en bas de l'accueil). Les pages sont régénérées au plus une fois par heure, donc la base
+est lue au plus une fois par heure.
+
+Pour l'activer : dans le projet Vercel, onglet **Storage > Create Database**, choisis **Redis** (offre gratuite),
+relie-la au projet pour Production, Preview et Development, puis redéploie. Vercel crée `REDIS_URL` tout seul.
+Une base Upstash marche aussi (variables `KV_REST_API_URL` et `KV_REST_API_TOKEN`). Sans base, le site marche
+normalement et les compteurs ne s'affichent pas.
+
+Pour tester la connexion directe contre un Redis local : `REDIS_TEST_URL=redis://127.0.0.1:6379 npm test`
+(la base de test est vidée : n'y mets jamais l'URL de production).
 
 ## 7. Déployer sur Vercel
 
