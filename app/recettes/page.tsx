@@ -7,7 +7,7 @@ import { formatEuros } from "@/lib/utils";
 import { FAMILIES } from "@/lib/generator/types";
 
 export const metadata = pageMetadata({
-  title: "Recettes économiques et familiales",
+  title: "Recettes pas chères et familiales, avec le prix à la portion",
   description:
     "Des recettes simples et pas chères, avec le coût par portion : pâtes, légumineuses, soupes, gratins, œufs… Toutes utilisées par le générateur de menus.",
   path: "/recettes",

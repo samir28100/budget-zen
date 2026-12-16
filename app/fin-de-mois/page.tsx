@@ -4,12 +4,13 @@ import { KitBlock } from "@/components/marketing/kit-block";
 import { PriceDisclaimer } from "@/components/marketing/price-disclaimer";
 import { catalog } from "@/lib/generator/data";
 import { HOME_ITEMS } from "@/lib/generator/end-of-month-config";
-import { pageMetadata } from "@/lib/seo";
+import { EndOfMonthFaq } from "@/components/end-of-month/end-of-month-faq";
+import { JsonLd, pageMetadata, webAppJsonLd } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Fin de mois : tenir jusqu'à la paie avec ce qu'il te reste",
+  title: "Fin de mois difficile : que manger jusqu'à la paie avec ce qu'il reste",
   description:
-    "Indique ce qu'il te reste et dans combien de jours tombe ta paie : tu obtiens tes repas jusqu'au jour J, en partant de tes placards, et la petite liste de ce qui manque.",
+    "Fin de mois serrée ? Indique ce qu'il te reste et dans combien de jours tombe ta paie : tu obtiens tes repas pas chers jusqu'au jour J, en partant de tes placards. Gratuit.",
   path: "/fin-de-mois",
 });
 
@@ -41,6 +42,14 @@ const steps = [
 export default function EndOfMonthPage() {
   return (
     <>
+      <JsonLd
+        data={webAppJsonLd({
+          name: "Mode fin de mois : tenir jusqu'à la paie",
+          description:
+            "Tes repas jusqu'au jour de la paie, calculés à partir de ce qui reste sur ton compte et dans tes placards.",
+          path: "/fin-de-mois",
+        })}
+      />
       <EndOfMonthPlanner
         homeItems={homeItems}
         intro={
@@ -72,6 +81,7 @@ export default function EndOfMonthPage() {
       />
       <div className="container-zen space-y-16 py-16">
         <FindMoney />
+        <EndOfMonthFaq />
         <KitBlock />
       </div>
     </>

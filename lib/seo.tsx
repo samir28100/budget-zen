@@ -71,3 +71,47 @@ export function articleJsonLd(a: {
     publisher: { "@type": "Organization", name: site.name, url: site.url },
   };
 }
+
+/** Fil d'Ariane schema.org : aide Google à afficher « Tenir le mois › Recettes › … » dans les résultats. */
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "Accueil", path: "/" }, ...items].map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: new URL(item.path, site.url).toString(),
+    })),
+  };
+}
+
+/** Un outil gratuit en ligne (générateur, mode fin de mois). */
+export function webAppJsonLd(a: { name: string; description: string; path: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: a.name,
+    description: a.description,
+    url: new URL(a.path, site.url).toString(),
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "Tous (navigateur web)",
+    inLanguage: "fr-FR",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+    publisher: { "@type": "Organization", name: site.name, url: site.url },
+  };
+}
+
+/** Questions-réponses visibles sur la page, reprises en données structurées. */
+export function faqJsonLd(faq: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}

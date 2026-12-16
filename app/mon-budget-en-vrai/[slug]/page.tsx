@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { ArticleLayout } from "@/components/content/article-layout";
 import { getEpisode, getEpisodes } from "@/lib/content";
-import { articleJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
+import { articleJsonLd, breadcrumbJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getEpisodes().map((e) => ({ slug: e.slug }));
@@ -29,6 +29,12 @@ export default async function EpisodePage({ params }: PageProps<"/mon-budget-en-
   return (
     <>
       <JsonLd data={articleJsonLd({ ...e, path: `/mon-budget-en-vrai/${e.slug}` })} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Mon budget en vrai", path: "/mon-budget-en-vrai" },
+          { name: e.title, path: `/mon-budget-en-vrai/${e.slug}` },
+        ])}
+      />
       <ArticleLayout
         kicker={`Épisode ${e.episode} · ${e.month}`}
         title={e.title}
