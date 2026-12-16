@@ -27,7 +27,9 @@ async function Delivery({ searchParams }: PageProps<"/inscription-confirmee">) {
             </Link>
           </Button>
           <Button asChild variant="outline">
-            <Link href="/conseils">Lire les conseils</Link>
+            <a href={`/menu/${menuCode}/pdf`} download>
+              <Download aria-hidden /> Télécharger en PDF
+            </a>
           </Button>
         </div>
       </>
