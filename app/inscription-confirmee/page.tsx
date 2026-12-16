@@ -38,7 +38,7 @@ async function Delivery({ searchParams }: PageProps<"/inscription-confirmee">) {
     return (
       <>
         <p className="text-zen-ink mt-3 max-w-xl text-lg">
-          Ta checklist des abonnements est prête. Tu peux l'imprimer ou l'enregistrer en PDF.
+          Ta checklist des abonnements est prête, à télécharger en PDF.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Button asChild>
