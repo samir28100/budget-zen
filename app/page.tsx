@@ -12,7 +12,7 @@ import { JsonLd, pageMetadata, webAppJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Menu de la semaine pas cher selon ton budget | Budget Zen",
+  title: "Menu de la semaine pas cher selon ton budget | Tenir le mois",
   description:
     "Générateur gratuit : tu donnes ton budget (30 €, 40 €, 60 €…), tu obtiens 7 jours de repas pas chers et la liste de courses chiffrée par rayon. Sans inscription.",
   path: "/",

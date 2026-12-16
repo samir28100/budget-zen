@@ -72,7 +72,7 @@ export function articleJsonLd(a: {
   };
 }
 
-/** Fil d'Ariane schema.org : aide Google à afficher « Budget Zen › Recettes › … » dans les résultats. */
+/** Fil d'Ariane schema.org : aide Google à afficher « Tenir le mois › Recettes › … » dans les résultats. */
 export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",

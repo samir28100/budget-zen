@@ -58,7 +58,7 @@ const faq: { q: string; a: string; body: React.ReactNode }[] = [
   },
   {
     q: "Combien coûte un repas fait maison quand on a un petit budget ?",
-    a: `Avec les recettes de Budget Zen, une portion coûte entre ${formatEuros(minCost)} et ${formatEuros(maxCost)}, d'après des prix moyens relevés en enseigne discount. Si tu as déjà une partie des ingrédients chez toi, le mode fin de mois les compte à 0 € et le coût baisse encore.`,
+    a: `Avec les recettes de Tenir le mois, une portion coûte entre ${formatEuros(minCost)} et ${formatEuros(maxCost)}, d'après des prix moyens relevés en enseigne discount. Si tu as déjà une partie des ingrédients chez toi, le mode fin de mois les compte à 0 € et le coût baisse encore.`,
     body: (
       <>
         Avec{" "}
