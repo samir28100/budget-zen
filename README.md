@@ -1,7 +1,7 @@
-# Budget Zen
+# Tenir le mois
 
-Le site de la marque Budget Zen : un générateur de menus « à ton budget réel », des conseils budget et
-courses, la série « Mon budget en vrai » et la présentation du Kit Budget Zen.
+Le site Tenir le mois (https://www.tenirlemois.fr) : un générateur de menus « à ton budget réel », des conseils budget et
+courses, la série « Mon budget en vrai » et la présentation du kit.
 
 - **Next.js 16** (App Router, Cache Components) · **React 19** · **TypeScript** strict
 - **Tailwind CSS 4** et composants style **shadcn/ui** (Radix)
@@ -196,7 +196,7 @@ Règle éditoriale : aucun chiffre attribué à une source sans la source. En at
 
 | Variable                  | Où la trouver                                                  | Obligatoire       |
 | ------------------------- | -------------------------------------------------------------- | ----------------- |
-| `NEXT_PUBLIC_SITE_URL`    | L'adresse du site, ex. `https://budgetzen.fr` (sans `/` final) | Oui en production |
+| `NEXT_PUBLIC_SITE_URL`    | L'adresse du site, `https://www.tenirlemois.fr` (sans `/` final) | Oui en production |
 | `BREVO_API_KEY`           | Brevo > SMTP & API > Clés API                                  | Pour les emails   |
 | `BREVO_DOI_TEMPLATE_ID`   | Identifiant du modèle d'email de confirmation                  | Pour les emails   |
 | `BREVO_LIST_CHECKLIST_ID` | Identifiant de la liste « Checklist »                          | Pour les emails   |

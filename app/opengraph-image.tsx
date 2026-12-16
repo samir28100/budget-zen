@@ -1,27 +1,14 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { ogContentType, ogSize } from "@/lib/og";
+import { OgLogo, loadOgAssets, og, ogContentType, ogFonts, ogSize } from "@/lib/og";
+import { site } from "@/lib/site";
 
-export const alt = "Budget Zen : des menus et un budget qui tiennent dans ta vraie vie";
+export const alt = "Tenir le mois : des repas qui tiennent jusqu'à la paie, avec le budget que tu as";
 export const size = ogSize;
 export const contentType = ogContentType;
 
-/** Image de partage par défaut : logo horizontal centré sur fond menthe. */
-async function loadAssets() {
-  "use cache";
-  const [font, inter, symbol] = await Promise.all([
-    readFile(join(process.cwd(), "assets/fonts/Fredoka-Bold.ttf"), "base64"),
-    readFile(join(process.cwd(), "assets/fonts/Inter-SemiBold.ttf"), "base64"),
-    readFile(join(process.cwd(), "assets/brand/symbole-og.png"), "base64"),
-  ]);
-  return { font, inter, symbol };
-}
-
+/** Image de partage par défaut : le logo sur papier, une note à la main, l'adresse. */
 export default async function Image() {
-  const { font, inter, symbol } = await loadAssets();
-  const fredoka = Buffer.from(font, "base64");
-  const symbolHeight = 220;
+  const assets = await loadOgAssets();
 
   return new ImageResponse(
     <div
@@ -32,55 +19,37 @@ export default async function Image() {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        gap: 44,
-        background: "#E3F4EC",
+        background: og.paper,
+        fontFamily: "Sans",
+        position: "relative",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 36 }}>
-        <img
-          src={`data:image/png;base64,${symbol}`}
-          width={Math.round((symbolHeight * 328) / 408)}
-          height={symbolHeight}
-          alt=""
-        />
-        <div
-          style={{
-            display: "flex",
-            fontFamily: "Fredoka",
-            fontSize: 110,
-            lineHeight: 1,
-            paddingBottom: 18,
-          }}
-        >
-          <span
-            style={{
-              color: "#1F5C43",
-              textShadow: "0 5px 0 #143F2D, 0 14px 18px rgba(31,92,67,.28)",
-            }}
-          >
-            Budget
-          </span>
-          <span
-            style={{
-              color: "#2E7D5B",
-              marginLeft: 28,
-              textShadow: "0 5px 0 #1A5A3F, 0 14px 18px rgba(31,92,67,.28)",
-            }}
-          >
-            Zen
-          </span>
-        </div>
+      <OgLogo symbol={assets.symbol} size={92} />
+      <div
+        style={{
+          display: "flex",
+          marginTop: 54,
+          fontFamily: "Caveat",
+          fontSize: 54,
+          color: og.green,
+          transform: "rotate(-2deg)",
+        }}
+      >
+        des repas jusqu'à la paie, avec ce que tu as vraiment
       </div>
-      <div style={{ display: "flex", fontFamily: "Inter", fontSize: 40, color: "#1F2937" }}>
-        Des menus et un budget qui tiennent dans ta vraie vie
+      <div
+        style={{
+          display: "flex",
+          position: "absolute",
+          bottom: 40,
+          fontSize: 26,
+          color: og.ink,
+          letterSpacing: 1,
+        }}
+      >
+        {site.domain}
       </div>
     </div>,
-    {
-      ...ogSize,
-      fonts: [
-        { name: "Fredoka", data: fredoka, weight: 700, style: "normal" },
-        { name: "Inter", data: Buffer.from(inter, "base64"), weight: 600, style: "normal" },
-      ],
-    },
+    { ...ogSize, fonts: ogFonts(assets) },
   );
 }

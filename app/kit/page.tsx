@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 import { JsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: `Le Kit Budget Zen : tableau de budget, défi 30 jours et checklist (${site.kitPrice})`,
+  title: `Le kit Tenir le mois : tableau de budget, défi 30 jours et checklist (${site.kitPrice})`,
   description:
     "Un tableau de budget pour Google Sheets ou Excel, un défi de 30 jours pour économiser 300 € et la checklist des abonnements.",
   path: "/kit",
@@ -61,7 +61,7 @@ export default function KitPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "Product",
-          name: "Kit Budget Zen",
+          name: "Kit Tenir le mois",
           description:
             "Tableau de budget, défi 30 jours pour économiser 300 € et checklist des abonnements.",
           brand: { "@type": "Brand", name: site.name },
@@ -75,7 +75,7 @@ export default function KitPage() {
         }}
       />
       <PageHeader
-        kicker="le kit Budget Zen"
+        kicker="le kit Tenir le mois"
         title="Un tableur, un défi, une checklist. Et c'est tout."
       >
         Le tableur te montre où part ton argent. Le défi t'aide à mettre 300 € de côté en un mois.

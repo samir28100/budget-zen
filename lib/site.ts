@@ -1,6 +1,8 @@
 export const site = {
-  name: "Budget Zen",
+  name: "Tenir le mois",
+  /** Adresse publique. En production, NEXT_PUBLIC_SITE_URL doit valoir https://www.tenirlemois.fr. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  domain: "tenirlemois.fr",
   description:
     "Ton menu de la semaine calculé sur le budget que tu as vraiment, la liste de courses chiffrée au paquet près, et de quoi tenir jusqu'à la paie.",
   locale: "fr_FR",
