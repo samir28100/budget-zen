@@ -1,11 +1,10 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 
 /**
  * Route TEMPORAIRE (preview uniquement) : crée le modèle d'email de double opt-in dans Brevo
  * avec la clé déjà stockée dans Vercel, puis renvoie son ID. Ne renvoie jamais la clé.
  * À supprimer une fois BREVO_DOI_TEMPLATE_ID renseigné.
  */
-export const dynamic = "force-dynamic";
 
 const API = "https://api.brevo.com/v3";
 const NAME = "Double opt-in Tenir le mois";
@@ -29,6 +28,7 @@ const html = `<!DOCTYPE html>
 </body></html>`;
 
 export async function GET() {
+  await connection();
   if (process.env.VERCEL_ENV === "production") {
     return NextResponse.json({ error: "désactivé en production" }, { status: 404 });
   }
