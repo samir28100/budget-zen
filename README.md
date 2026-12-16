@@ -247,7 +247,7 @@ et soumets l'adresse du sitemap : `https://ton-domaine/sitemap.xml`.
 
 ## 8. Avant la mise en ligne : la check-list
 
-- [ ] Remplir les champs `[À COMPLÉTER]` des mentions légales et de la politique de confidentialité
+- [x] Remplir les champs `[À COMPLÉTER]` des mentions légales et de la politique de confidentialité
       (`content/pages/`).
 - [ ] Remplir ou retirer l'épisode 1 de « Mon budget en vrai » (en attendant, ajoute `draft: true`).
 - [ ] Relire la description du kit sur `/kit` (`app/kit/page.tsx`).
