@@ -10,7 +10,8 @@ export type SubscribeSource = "checklist" | "menu";
 
 export interface BrevoConfig {
   apiKey: string;
-  templateId: number;
+  /** Modèle de confirmation par formulaire : un objet distinct évite de cliquer sur le mauvais mail. */
+  templateIds: Record<SubscribeSource, number>;
   listIds: Record<SubscribeSource, number>;
   siteUrl: string;
 }
@@ -23,7 +24,10 @@ export function readBrevoConfig(): BrevoConfig | null {
   if (!apiKey || !templateId || !checklist || !menu) return null;
   return {
     apiKey,
-    templateId,
+    templateIds: {
+      checklist: templateId,
+      menu: Number(process.env.BREVO_DOI_TEMPLATE_MENU_ID) || templateId,
+    },
     listIds: { checklist, menu },
     siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   };
@@ -54,7 +58,7 @@ export async function requestDoubleOptIn(
     body: JSON.stringify({
       email: params.email,
       includeListIds: [config.listIds[params.source]],
-      templateId: config.templateId,
+      templateId: config.templateIds[params.source],
       redirectionUrl: `${config.siteUrl}/inscription-confirmee?source=${params.source}${
         params.menuCode ? `&menu=${encodeURIComponent(params.menuCode)}` : ""
       }`,

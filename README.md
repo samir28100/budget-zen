@@ -194,14 +194,15 @@ Règle éditoriale : aucun chiffre attribué à une source sans la source. En at
 
 ## 6. Variables d'environnement
 
-| Variable                  | Où la trouver                                                    | Obligatoire        |
-| ------------------------- | ---------------------------------------------------------------- | ------------------ |
-| `NEXT_PUBLIC_SITE_URL`    | L'adresse du site, `https://www.tenirlemois.fr` (sans `/` final) | Oui en production  |
-| `BREVO_API_KEY`           | Brevo > SMTP & API > Clés API                                    | Pour les emails    |
-| `BREVO_DOI_TEMPLATE_ID`   | Identifiant du modèle d'email de confirmation                    | Pour les emails    |
-| `BREVO_LIST_CHECKLIST_ID` | Identifiant de la liste « Checklist »                            | Pour les emails    |
-| `BREVO_LIST_MENU_ID`      | Identifiant de la liste « Liste de courses »                     | Pour les emails    |
-| `REDIS_URL`               | Créée par Vercel en reliant une base Redis (voir plus bas)       | Pour les compteurs |
+| Variable                     | Où la trouver                                                    | Obligatoire        |
+| ---------------------------- | ---------------------------------------------------------------- | ------------------ |
+| `NEXT_PUBLIC_SITE_URL`       | L'adresse du site, `https://www.tenirlemois.fr` (sans `/` final) | Oui en production  |
+| `BREVO_API_KEY`              | Brevo > SMTP & API > Clés API                                    | Pour les emails    |
+| `BREVO_DOI_TEMPLATE_ID`      | Identifiant du modèle d'email de confirmation                    | Pour les emails    |
+| `BREVO_DOI_TEMPLATE_MENU_ID` | Modèle de confirmation pour la liste de courses (optionnel)      | Pour les emails    |
+| `BREVO_LIST_CHECKLIST_ID`    | Identifiant de la liste « Checklist »                            | Pour les emails    |
+| `BREVO_LIST_MENU_ID`         | Identifiant de la liste « Liste de courses »                     | Pour les emails    |
+| `REDIS_URL`                  | Créée par Vercel en reliant une base Redis (voir plus bas)       | Pour les compteurs |
 
 Sans les variables Brevo, le site fonctionne, mais les formulaires affichent « L'envoi d'emails n'est pas
 encore activé ». La configuration complète de Brevo et les textes des emails sont dans
