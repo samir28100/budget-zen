@@ -6,7 +6,8 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { isActive, nav, site } from "@/lib/site";
+import { isActive, nav } from "@/lib/site";
+import { SocialLinks } from "./social-links";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -102,14 +103,7 @@ export function MobileNav() {
                 </span>
               </Link>
 
-              <div className="text-zen-green-dark mt-auto flex items-center gap-5 pt-10 text-sm font-semibold">
-                <a href={site.social.tiktok} className="underline underline-offset-4">
-                  TikTok
-                </a>
-                <a href={site.social.instagram} className="underline underline-offset-4">
-                  Instagram
-                </a>
-              </div>
+              <SocialLinks className="mt-auto pt-10" />
             </div>
           </nav>,
           document.body,

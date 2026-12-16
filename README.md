@@ -253,4 +253,4 @@ et soumets l'adresse du sitemap : `https://ton-domaine/sitemap.xml`.
 - [ ] Relire la description du kit sur `/kit` (`app/kit/page.tsx`).
 - [ ] Remplacer les prix estimés par tes relevés (`data/ingredients.json`).
 - [ ] Configurer Brevo et renseigner les variables d'environnement.
-- [ ] Vérifier les liens TikTok et Instagram dans `lib/site.ts`.
+- [ ] Vérifier les liens TikTok, Instagram, Facebook et Reddit dans `lib/site.ts`.
