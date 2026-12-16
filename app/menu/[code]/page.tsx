@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Download } from "lucide-react";
 import { notFound } from "next/navigation";
 import { decodeInput, generateWeek } from "@/lib/generator";
-import { sampleMenuCodes } from "@/lib/sample-menus";
+import { sampleMenuCodes, sampleMenuForCode } from "@/lib/sample-menus";
 import { formatPeople } from "@/lib/format";
 import { WeekResult } from "@/components/generator/week-result";
 import { ImpossibleBudget } from "@/components/generator/impossible-budget";
@@ -21,6 +21,15 @@ export async function generateMetadata({ params }: PageProps<"/menu/[code]">): P
   const input = decodeInput(code);
   if (!input) return {};
   const people = formatPeople(input.adults, input.children);
+  // Un menu type a sa propre page à adresse lisible : c'est elle que Google doit indexer.
+  const sample = sampleMenuForCode(code);
+  if (sample) {
+    return pageMetadata({
+      title: `Menu de la semaine à ${input.budget} € pour ${people}`,
+      description: sample.intro,
+      path: `/menu-semaine/${sample.slug}`,
+    });
+  }
   return {
     ...pageMetadata({
       title: `Menu de la semaine à ${input.budget} € pour ${people}`,
@@ -28,7 +37,7 @@ export async function generateMetadata({ params }: PageProps<"/menu/[code]">): P
       path: `/menu/${code}`,
     }),
     // Des milliers de combinaisons possibles : seuls les menus types sont indexés.
-    robots: sampleMenuCodes.includes(code) ? undefined : { index: false, follow: true },
+    robots: { index: false, follow: true },
   };
 }
 

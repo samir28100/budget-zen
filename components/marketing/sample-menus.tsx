@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { encodeInput, generateWeek } from "@/lib/generator";
-import { sampleMenus } from "@/lib/sample-menus";
+import { generateWeek } from "@/lib/generator";
+import { featuredMenus } from "@/lib/sample-menus";
 import { formatEuros } from "@/lib/utils";
 
 export function SampleMenus() {
   return (
     <ul className="grid gap-4 md:grid-cols-3">
-      {sampleMenus.map((menu) => {
+      {featuredMenus.map((menu) => {
         const r = generateWeek(menu.input);
         if (!r.ok) return null;
         const dishes = r.dishes.slice(0, 3).map((d) => d.recipeName);
@@ -15,10 +15,7 @@ export function SampleMenus() {
           <li key={menu.title}>
             <article className="group border-border shadow-soft hover:shadow-lift relative flex h-full flex-col rounded-2xl border bg-white p-5 transition-shadow">
               <h3 className="text-xl">
-                <Link
-                  href={`/menu/${encodeInput(menu.input)}`}
-                  className="after:absolute after:inset-0"
-                >
+                <Link href={`/menu-semaine/${menu.slug}`} className="after:absolute after:inset-0">
                   {menu.title}
                 </Link>
               </h3>
