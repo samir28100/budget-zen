@@ -67,12 +67,17 @@ export async function subscribe(
   }
 
   const attributes: Record<string, string> = {};
-  if (source === "menu" && menuCode && decodeInput(menuCode)) {
-    attributes.MENU_URL = `${config.siteUrl}/menu/${menuCode}`;
-  }
+  const validMenuCode =
+    source === "menu" && menuCode && decodeInput(menuCode) ? menuCode : undefined;
+  if (validMenuCode) attributes.MENU_URL = `${config.siteUrl}/menu/${validMenuCode}`;
 
   try {
-    const result = await requestDoubleOptIn(config, { email, source, attributes });
+    const result = await requestDoubleOptIn(config, {
+      email,
+      source,
+      attributes,
+      menuCode: validMenuCode,
+    });
     if (!result.ok) {
       console.error("[subscribe] Brevo a refusé la demande", result.status, result.message);
       return {
