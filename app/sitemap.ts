@@ -2,12 +2,12 @@ import type { MetadataRoute } from "next";
 import { CATEGORIES, getArticles, getEpisodes } from "@/lib/content";
 import { getRecipes } from "@/lib/recipes";
 import { sampleMenuCodes } from "@/lib/sample-menus";
-import { site } from "@/lib/site";
+import { budgetEnVraiEnConstruction, site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => new URL(path, site.url).toString();
   const articles = getArticles();
-  const episodes = getEpisodes();
+  const episodes = budgetEnVraiEnConstruction ? [] : getEpisodes();
   const lastArticle = articles[0]?.date;
 
   return [
@@ -23,7 +23,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: a.updated ?? a.date,
       priority: 0.7,
     })),
-    { url: url("/mon-budget-en-vrai"), lastModified: episodes[0]?.date, priority: 0.7 },
+    ...(budgetEnVraiEnConstruction
+      ? []
+      : [{ url: url("/mon-budget-en-vrai"), lastModified: episodes[0]?.date, priority: 0.7 }]),
     ...episodes.map((e) => ({
       url: url(`/mon-budget-en-vrai/${e.slug}`),
       lastModified: e.updated ?? e.date,
