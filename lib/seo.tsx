@@ -86,19 +86,20 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   };
 }
 
-/** Un outil gratuit en ligne (générateur, mode fin de mois). */
+/**
+ * Un outil gratuit en ligne (générateur, mode fin de mois).
+ * Type WebPage et non WebApplication : pour une « application », Google exige
+ * une note ou des avis (aggregateRating / review), qu'on n'a pas.
+ */
 export function webAppJsonLd(a: { name: string; description: string; path: string }) {
   return {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "WebPage",
     name: a.name,
     description: a.description,
     url: new URL(a.path, site.url).toString(),
-    applicationCategory: "FinanceApplication",
-    operatingSystem: "Tous (navigateur web)",
     inLanguage: "fr-FR",
     isAccessibleForFree: true,
-    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
     publisher: { "@type": "Organization", name: site.name, url: site.url },
   };
 }

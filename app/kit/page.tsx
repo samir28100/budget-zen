@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/layout/page-header";
 import { kitItems } from "@/components/marketing/kit-block";
 import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
-import { JsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: `Le kit Tenir le mois : tableau de budget, défi 30 jours et checklist (${site.kitPrice})`,
@@ -57,23 +57,9 @@ const faq = [
 export default function KitPage() {
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Product",
-          name: "Kit Tenir le mois",
-          description:
-            "Tableau de budget, défi 30 jours pour économiser 300 € et checklist des abonnements.",
-          brand: { "@type": "Brand", name: site.name },
-          offers: {
-            "@type": "Offer",
-            price: "8.99",
-            priceCurrency: "EUR",
-            url: site.kitUrl,
-            availability: "https://schema.org/InStock",
-          },
-        }}
-      />
+      {/* Pas de balisage « Product » : Google exige alors des avis et une note,
+          et on n'a pas d'avis clients vérifiés à afficher. */}
+      <JsonLd data={breadcrumbJsonLd([{ name: "Le kit", path: "/kit" }])} />
       <PageHeader
         kicker="le kit Tenir le mois"
         title="Un tableur, un défi, une checklist. Et c'est tout."
