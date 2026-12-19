@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ImageDown, Minus, Plus, Recycle, Shuffle, ShoppingCart } from "lucide-react";
 import type { Family, GeneratorSuccess } from "@/lib/generator/types";
+import { withBigAppetite } from "@/lib/nutrition";
 import { catalog } from "@/lib/generator/data";
 import { encodeInput } from "@/lib/generator/code";
 import {
@@ -119,7 +120,8 @@ export function WeekResult({
         : "le soir";
 
   const dishes = result.dishes.map((d, i) => {
-    const r = recipes.get(d.recipeId)!;
+    const catalogRecipe = recipes.get(d.recipeId)!;
+    const r = input.bigAppetite ? withBigAppetite(catalogRecipe) : catalogRecipe;
     const first = d.slots[0];
     const meal = result.days[first.day].meals.find((m) => m.slot.meal === first.meal)!;
     return {

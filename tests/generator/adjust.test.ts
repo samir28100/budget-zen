@@ -34,6 +34,14 @@ describe("retouches d'une semaine", () => {
     expect(again.days).toEqual(base.days);
   });
 
+  it("garde le réglage « gros appétit » quand on recompose la semaine", () => {
+    const big = generateWeek({ ...input, budget: 60, bigAppetite: true });
+    if (!big.ok) throw new Error("semaine attendue");
+    const again = rebuildWeek(big, editsOf(big));
+    expect(again.total).toBe(big.total);
+    expect(again.shoppingList).toEqual(big.shoppingList);
+  });
+
   it("« Changer ce plat » ne change qu'un plat, reste sous le budget et met tout à jour", () => {
     const base = week();
     const edits = swapDish(base, editsOf(base), 1);

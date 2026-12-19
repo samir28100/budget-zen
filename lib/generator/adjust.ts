@@ -3,6 +3,7 @@ import { computeTotals } from "./cost";
 import { groupServings } from "./compose";
 import { allowedRecipes } from "./filter";
 import { buildSuccess, servingsOnDay } from "./index";
+import { withBigAppetite } from "@/lib/nutrition";
 import type { Catalog, GeneratorSuccess, Recipe, Slot } from "./types";
 
 /**
@@ -48,7 +49,10 @@ export function rebuildWeek(
   const recipesById = new Map(catalog.recipes.map((r) => [r.id, r]));
   const groups = base.dishes.map((d) => d.slots);
   const slotServings = (slot: Slot) => servingsOnDay(base.input, slot.day);
-  const recipes = edits.recipeIds.map((id) => recipesById.get(id)!);
+  // Même réglage « gros appétit » que generateWeek, sinon une semaine retouchée le perdrait.
+  const recipes = edits.recipeIds
+    .map((id) => recipesById.get(id)!)
+    .map((r) => (base.input.bigAppetite ? withBigAppetite(r) : r));
   const servings = groups.map((g, i) => edits.servings[i] ?? groupServings(g, slotServings));
   const totals = computeTotals(
     recipes.map((recipe, i) => ({ recipe, servings: servings[i] })),
