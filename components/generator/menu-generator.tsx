@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode, type RefObject } from "react";
 import { ArrowRight, Check, Link2, RefreshCw } from "lucide-react";
 import { BUDGET_MAX, BUDGET_MIN } from "@/lib/generator/constants";
 import { encodeInput } from "@/lib/generator/code";
@@ -22,6 +22,7 @@ import { PortionsNote } from "./portions-note";
 import { MenuEmailCard } from "./menu-email-card";
 import { countMenu } from "@/app/actions/count-menu";
 import { MoreOptions } from "./more-options";
+import { ModeTabs } from "./mode-tabs";
 
 // L'algorithme, les données et l'affichage du résultat ne sont chargés qu'au premier usage :
 // la page d'accueil reste légère et rapide à afficher.
@@ -32,9 +33,10 @@ const DEFAULT_INPUT: GeneratorInput = {
   budget: 40,
   adults: 2,
   children: 0,
-  meals: { lunch: false, dinner: true },
+  // Midi et soir en batch cooking : « 14 repas, 5 fois aux fourneaux », le cas le plus parlant.
+  meals: { lunch: true, dinner: true },
   constraints: { vegetarian: false, porkFree: false, lactoseFree: false },
-  mode: "express",
+  mode: "batch",
   seed: 0,
 };
 
@@ -79,6 +81,9 @@ export function MenuGenerator({ intro, aside }: Props) {
   const [perAdult, setPerAdult] = useState(false);
   const [hygieneOpen, setHygieneOpen] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const submitRef = useRef<HTMLButtonElement>(null);
+  const stickyCta = useStickyCta(formRef, submitRef, resultRef);
 
   const update = (patch: Partial<GeneratorInput>) => setInput((prev) => ({ ...prev, ...patch }));
 
@@ -146,7 +151,10 @@ export function MenuGenerator({ intro, aside }: Props) {
             {intro}
           </div>
           <div>
+            <ModeTabs active="semaine" className="mb-4" />
             <form
+              id="generateur-formulaire"
+              ref={formRef}
               onSubmit={onSubmit}
               className="border-border shadow-lift space-y-6 rounded-2xl border bg-white p-5 sm:p-7"
               aria-label="Générateur de menus"
@@ -351,7 +359,13 @@ export function MenuGenerator({ intro, aside }: Props) {
                   Le générateur n'a pas pu se charger. Recharge la page et réessaie.
                 </p>
               )}
-              <Button type="submit" size="lg" className="w-full" disabled={pending || noMeal}>
+              <Button
+                ref={submitRef}
+                type="submit"
+                size="lg"
+                className="w-full"
+                disabled={pending || noMeal}
+              >
                 {pending ? "Je calcule…" : "Voir mon menu"} <ArrowRight aria-hidden />
               </Button>
               <PortionsNote className="text-center" />
@@ -360,6 +374,21 @@ export function MenuGenerator({ intro, aside }: Props) {
           </div>
         </div>
       </section>
+
+      {/* Mobile : le formulaire est long, le bouton reste à portée de pouce tant qu'on le remplit. */}
+      {stickyCta && (
+        <div className="border-border fixed inset-x-0 bottom-0 z-30 border-t bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-12px_rgb(31_41_55/0.3)] backdrop-blur md:hidden">
+          <Button
+            type="submit"
+            form="generateur-formulaire"
+            size="lg"
+            className="w-full"
+            disabled={pending || noMeal}
+          >
+            {pending ? "Je calcule…" : "Voir mon menu"} <ArrowRight aria-hidden />
+          </Button>
+        </div>
+      )}
 
       <div
         ref={resultRef}
@@ -408,4 +437,38 @@ export function MenuGenerator({ intro, aside }: Props) {
       </div>
     </>
   );
+}
+
+/**
+ * Le bouton fixe en bas de l'écran (mobile) : affiché tant que le formulaire est à l'écran, sauf
+ * quand son propre bouton « Voir mon menu » est déjà visible, ou que le résultat est à l'écran.
+ */
+function useStickyCta(
+  form: RefObject<HTMLFormElement | null>,
+  submit: RefObject<HTMLButtonElement | null>,
+  result: RefObject<HTMLDivElement | null>,
+) {
+  const [state, setState] = useState({ form: false, submit: false, result: false });
+  useEffect(() => {
+    const targets = [
+      ["form", form.current],
+      ["submit", submit.current],
+      ["result", result.current],
+    ] as const;
+    if (typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver((entries) => {
+      setState((prev) => {
+        const next = { ...prev };
+        for (const entry of entries) {
+          const key = targets.find(([, el]) => el === entry.target)?.[0];
+          // Le résultat compte dès qu'il occupe un peu l'écran (pas sa marge vide).
+          if (key) next[key] = entry.isIntersecting && entry.boundingClientRect.height > 1;
+        }
+        return next;
+      });
+    });
+    for (const [, el] of targets) if (el) observer.observe(el);
+    return () => observer.disconnect();
+  }, [form, submit, result]);
+  return state.form && !state.submit && !state.result;
 }

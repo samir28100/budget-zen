@@ -1,5 +1,5 @@
 import { cacheLife } from "next/cache";
-import { counterToDisplay, formatCounter, readCounts } from "@/lib/menu-counter";
+import { counterToDisplay, formatCounter, readCounts, WEEK_THRESHOLD } from "@/lib/menu-counter";
 import { cn } from "@/lib/utils";
 
 /**
@@ -40,9 +40,18 @@ export async function MenuCounter({ className }: { className?: string }) {
   return <Counter value={count} label="menus déjà préparés ici" className={className} />;
 }
 
-/** En bas de l'accueil. Mêmes règles : rien sous 300 visites. */
-export async function VisitCounter({ className }: { className?: string }) {
-  const count = counterToDisplay((await getCounts()).visits);
+/**
+ * En bas de l'accueil : les menus générés ces 7 derniers jours (plus parlant que les visites).
+ * Rien sous 20 menus, ni si la base n'est pas configurée.
+ */
+export async function WeekMenuCounter({ className }: { className?: string }) {
+  const count = counterToDisplay((await getCounts()).menusWeek, WEEK_THRESHOLD);
   if (count === null) return null;
-  return <Counter value={count} label="visites depuis l'ouverture du site" className={className} />;
+  return (
+    <Counter
+      value={count}
+      label={count > 1 ? "menus générés ces 7 derniers jours" : "menu généré ces 7 derniers jours"}
+      className={className}
+    />
+  );
 }

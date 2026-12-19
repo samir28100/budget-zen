@@ -7,12 +7,12 @@ export const kitItems = [
   {
     icon: Table2,
     title: "Le tableau de budget",
-    text: "Pour Google Sheets ou Excel : tu notes tes revenus et tes dépenses, il calcule le reste.",
+    text: "Le tableau qui te dit chaque matin combien tu peux dépenser, et te prévient avant le découvert. Pour Google Sheets ou Excel.",
   },
   {
     icon: CalendarCheck,
     title: "Le défi 30 jours",
-    text: "Un petit geste par jour. À la fin du mois, 300 € de côté.",
+    text: "Un petit geste par jour pendant 30 jours pour reprendre la main sur ton budget.",
   },
   {
     icon: ListChecks,

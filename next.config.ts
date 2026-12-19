@@ -14,6 +14,17 @@ const nextConfig: NextConfig = {
         destination: "/menu-semaine/35-euros-1-personne-vegetarien",
         permanent: true,
       },
+      {
+        // Titre aligné sur le vrai prix du menu (il coûtait bien moins que 50 €).
+        source: "/menu-semaine/50-euros-2-personnes-vegetarien",
+        destination: "/menu-semaine/40-euros-2-personnes-vegetarien",
+        permanent: true,
+      },
+      {
+        source: "/menu-semaine/50-euros-famille-4-personnes",
+        destination: "/menu-semaine/30-euros-famille-4-personnes",
+        permanent: true,
+      },
     ];
   },
   // En-têtes de sécurité de base, appliqués à toutes les pages.

@@ -5,7 +5,7 @@ import { allowedRecipes } from "./filter";
 import { buildSuccess, servingsOnDay } from "./index";
 import { householdRecipe } from "./profiles";
 import { pricedCatalog } from "./stores";
-import type { Catalog, GeneratorSuccess, Recipe, Slot } from "./types";
+import type { Catalog, GeneratorSuccess, MealType, Recipe, Slot } from "./types";
 
 /**
  * Retouches d'une semaine déjà composée, sans tout régénérer : changer un seul plat, ajuster
@@ -13,25 +13,30 @@ import type { Catalog, GeneratorSuccess, Recipe, Slot } from "./types";
  * exactement les mêmes règles que le générateur (paquets entiers, fond de placard au prorata).
  */
 
-/** Recettes « de fête petit budget », proposées les jours fériés et les jours de fête. */
-export const FESTIVE_RECIPES = [
-  "poulet-roti-pdt",
-  "poulet-basquaise",
-  "poulet-moutarde",
-  "hachis-parmentier",
-  "risotto-champignons",
-  "colin-curry-coco",
-  "gratin-dauphinois",
-  "quiche-lorraine",
-  "pizza-maison",
-];
+/**
+ * Repas de fête petit budget (recettes marquées `festive` dans data/recipes.json) : jamais dans
+ * une semaine normale, proposés seulement les jours de fête, pour un seul repas.
+ */
+export const FESTIVE_RECIPES = defaultCatalog.recipes.filter((r) => r.festive).map((r) => r.id);
 
 export interface WeekEdits {
   /** Recette de chaque plat, dans l'ordre de `result.dishes`. */
   recipeIds: string[];
   /** Portions choisies à la main (undefined : celles du générateur). */
   servings: (number | undefined)[];
+  /**
+   * Repas couverts par chaque plat, quand un repas de fête a été sorti d'un plat cuisiné en
+   * avance (undefined : ceux du générateur).
+   */
+  groups?: Slot[][];
 }
+
+function groupsOf(base: GeneratorSuccess, edits: WeekEdits): Slot[][] {
+  return edits.groups ?? base.dishes.map((d) => d.slots);
+}
+
+const sameSlot = (a: Slot, b: Slot) => a.day === b.day && a.meal === b.meal;
+const slotOrder = (s: Slot) => s.day * 2 + (s.meal === "dinner" ? 1 : 0);
 
 export function editsOf(result: GeneratorSuccess): WeekEdits {
   return {
@@ -49,7 +54,7 @@ export function rebuildWeek(
   const catalog = pricedCatalog(baseCatalog, base.input.store);
   const byId = new Map(catalog.ingredients.map((i) => [i.id, i]));
   const recipesById = new Map(catalog.recipes.map((r) => [r.id, r]));
-  const groups = base.dishes.map((d) => d.slots);
+  const groups = groupsOf(base, edits);
   const slotServings = (slot: Slot) => servingsOnDay(base.input, slot.day);
   // Mêmes profils (gros appétit, sportif) que generateWeek, sinon une semaine retouchée les perdrait.
   const recipes = edits.recipeIds
@@ -134,12 +139,109 @@ export function dishIndexForDay(result: GeneratorSuccess, day: number): number {
   return dinner >= 0 ? dinner : find("lunch");
 }
 
-/** Meilleure idée de repas de fête petit budget pour ce plat, ou null si rien ne tient. */
-export function festiveCandidate(
+/** Le repas de fête de ce jour-là : celui demandé s'il est au menu, sinon l'autre. */
+export function festiveSlot(result: GeneratorSuccess, day: number, prefer: MealType): Slot | null {
+  const has = (meal: MealType) => result.days[day]?.meals.some((m) => m.slot.meal === meal);
+  if (has(prefer)) return { day, meal: prefer };
+  const other: MealType = prefer === "lunch" ? "dinner" : "lunch";
+  return has(other) ? { day, meal: other } : null;
+}
+
+/** Ce qu'il faut pour annuler un repas de fête. */
+export interface FestiveChange {
+  slot: Slot;
+  /** Le plat prévu à l'origine sur ce repas. */
+  previousRecipeId: string;
+  /** Un autre repas du plat d'origine, quand le repas de fête en a été sorti. */
+  anchor?: Slot;
+}
+
+/**
+ * Met une recette de fête sur ce seul repas. Si le plat prévu ne couvrait que ce repas, il est
+ * remplacé ; s'il était cuisiné pour plusieurs repas (batch, restes), il garde les autres et
+ * le repas de fête devient un plat à part, cuisiné le jour même.
+ */
+export function withFestive(
   base: GeneratorSuccess,
   edits: WeekEdits,
-  index: number,
+  slot: Slot,
+  recipeId: string,
+): { edits: WeekEdits; change: FestiveChange } {
+  const groups = groupsOf(base, edits).map((g) => [...g]);
+  const index = groups.findIndex((g) => g.some((s) => sameSlot(s, slot)));
+  const previousRecipeId = edits.recipeIds[index];
+  if (groups[index].length === 1) {
+    const recipeIds = [...edits.recipeIds];
+    recipeIds[index] = recipeId;
+    return { edits: { ...edits, recipeIds }, change: { slot, previousRecipeId } };
+  }
+  groups[index] = groups[index].filter((s) => !sameSlot(s, slot));
+  const servings = [...edits.servings];
+  servings[index] = undefined; // moins de repas : les portions sont recalculées
+  return {
+    edits: {
+      recipeIds: [...edits.recipeIds, recipeId],
+      servings: [...servings, undefined],
+      groups: [...groups, [slot]],
+    },
+    change: { slot, previousRecipeId, anchor: groups[index][0] },
+  };
+}
+
+/** Annule un repas de fête : le plat prévu retrouve ce repas. */
+export function withoutFestive(
+  base: GeneratorSuccess,
+  edits: WeekEdits,
+  change: FestiveChange,
+): WeekEdits {
+  const groups = groupsOf(base, edits).map((g) => [...g]);
+  const recipeIds = [...edits.recipeIds];
+  const servings = [...edits.servings];
+  const index = groups.findIndex((g) => g.some((s) => sameSlot(s, change.slot)));
+  if (index < 0) return edits;
+  const target = change.anchor
+    ? groups.findIndex((g) => g.some((s) => sameSlot(s, change.anchor!)))
+    : -1;
+  if (target < 0 || target === index) {
+    recipeIds[index] = change.previousRecipeId;
+    return { ...edits, recipeIds };
+  }
+  groups[target] = [...groups[target], change.slot].sort((a, b) => slotOrder(a) - slotOrder(b));
+  servings[target] = undefined;
+  groups.splice(index, 1);
+  recipeIds.splice(index, 1);
+  servings.splice(index, 1);
+  const original = base.dishes.map((d) => d.slots);
+  const same = JSON.stringify(groups) === JSON.stringify(original);
+  return { recipeIds, servings, ...(same ? {} : { groups }) };
+}
+
+export interface FestiveIdea {
+  recipeId: string;
+  /** Total de la semaine avec ce repas de fête. */
+  total: number;
+  /** Prix estimé d'une part. */
+  costPerServing: number;
+}
+
+/**
+ * Repas de fête possibles pour ce repas : mêmes contraintes que la semaine (végétarien, sans
+ * four…), pas déjà au menu, et la semaine doit tenir dans le budget. Du moins cher au plus cher.
+ */
+export function festiveIdeas(
+  base: GeneratorSuccess,
+  edits: WeekEdits,
+  slot: Slot,
   catalog: Catalog = defaultCatalog,
-): string | null {
-  return swapCandidates(base, edits, index, { only: FESTIVE_RECIPES }, catalog)[0] ?? null;
+): FestiveIdea[] {
+  const used = new Set(edits.recipeIds);
+  return allowedRecipes(catalog, base.input, { festive: true })
+    .filter((r) => !used.has(r.id))
+    .map((r) => {
+      const week = rebuildWeek(base, withFestive(base, edits, slot, r.id).edits, catalog);
+      const meal = week.days[slot.day].meals.find((m) => sameSlot(m.slot, slot))!;
+      return { recipeId: r.id, total: week.total, costPerServing: meal.costPerServing };
+    })
+    .filter((c) => c.total <= base.input.budget)
+    .sort((a, b) => a.total - b.total || a.recipeId.localeCompare(b.recipeId));
 }

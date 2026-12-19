@@ -8,7 +8,7 @@ import { formatEuros } from "@/lib/utils";
 export const metadata = pageMetadata({
   title: "Menus de la semaine pas chers : de 20 € à 60 €, avec la liste de courses",
   description:
-    "Des menus de la semaine pas chers déjà calculés : étudiant à 20 €, solo à 30 €, couple à 40 €, famille à 50 ou 60 €, végétarien, sans four. Repas, liste de courses et prix.",
+    "Des menus de la semaine pas chers déjà calculés : étudiant à 20 €, solo à 30 €, couple à 40 €, famille à 30 ou 60 €, végétarien, sans four. Repas, liste de courses et prix.",
   path: "/menu-semaine",
 });
 

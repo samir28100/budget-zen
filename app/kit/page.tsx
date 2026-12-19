@@ -8,7 +8,7 @@ import { breadcrumbJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: `Le kit Tenir le mois : tableau de budget, défi 30 jours et checklist (${site.kitPrice})`,
   description:
-    "Un tableau de budget pour Google Sheets ou Excel, un défi de 30 jours pour économiser 300 € et la checklist des abonnements.",
+    "Un tableau de budget pour Google Sheets ou Excel, un défi de 30 jours pour reprendre la main sur ton budget et la checklist des abonnements.",
   path: "/kit",
 });
 
@@ -16,15 +16,17 @@ const details = [
   {
     title: "Le tableau de budget (Google Sheets ou Excel)",
     points: [
+      "Chaque matin, il te dit combien tu peux dépenser.",
+      "Il te prévient avant le découvert.",
       "Tu notes tes revenus et tes dépenses fixes une seule fois.",
-      "Tu ajoutes tes dépenses au fil du mois, il calcule ce qu'il te reste.",
       "Les catégories sont déjà prêtes, tu peux les adapter.",
     ],
   },
   {
-    title: "Le défi 30 jours pour économiser 300 €",
+    title: "Le défi 30 jours",
     points: [
-      "Un petit geste par jour, cinq minutes maximum.",
+      "Un petit geste par jour pendant 30 jours pour reprendre la main sur ton budget.",
+      "Cinq minutes maximum par jour.",
       "Un suivi pour voir ta cagnotte grandir.",
       "Pas de « vends ta voiture » : des défis faisables avec un petit budget.",
     ],
@@ -64,8 +66,9 @@ export default function KitPage() {
         kicker="le kit Tenir le mois"
         title="Un tableur, un défi, une checklist. Et c'est tout."
       >
-        Le tableur te montre où part ton argent. Le défi t'aide à mettre 300 € de côté en un mois.
-        La checklist sert à faire le ménage dans tes abonnements.
+        Le tableau te dit chaque matin combien tu peux dépenser et te prévient avant le découvert.
+        Le défi t'aide à reprendre la main sur ton budget en 30 jours. La checklist sert à faire le
+        ménage dans tes abonnements.
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <Button asChild variant="accent" size="lg">
             <a href={site.kitUrl}>Obtenir le kit pour {site.kitPrice}</a>

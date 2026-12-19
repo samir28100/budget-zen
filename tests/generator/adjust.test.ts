@@ -1,13 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { generateWeek, type GeneratorInput, type GeneratorSuccess } from "@/lib/generator";
 import {
-  dishIndexForDay,
   editsOf,
-  festiveCandidate,
+  festiveIdeas,
+  festiveSlot,
   FESTIVE_RECIPES,
   rebuildWeek,
   swapDish,
+  withFestive,
+  withoutFestive,
 } from "@/lib/generator/adjust";
+import { allowedRecipes } from "@/lib/generator/filter";
+import { catalog } from "@/lib/generator/data";
 
 const input: GeneratorInput = {
   budget: 40,
@@ -78,17 +82,72 @@ describe("retouches d'une semaine", () => {
     expect(next.total).toBeGreaterThan(base.total - 0.001);
   });
 
-  it("propose un repas de fête qui tient dans le budget", () => {
-    const base = week();
-    const index = dishIndexForDay(base, 4);
-    const id = festiveCandidate(base, editsOf(base), index);
-    if (id) {
-      expect(FESTIVE_RECIPES).toContain(id);
-      const ids = editsOf(base).recipeIds;
-      ids[index] = id;
-      expect(rebuildWeek(base, { ...editsOf(base), recipeIds: ids }).total).toBeLessThanOrEqual(
-        input.budget,
-      );
+  it("les repas de fête ne sortent jamais dans une semaine normale", () => {
+    expect(FESTIVE_RECIPES.length).toBeGreaterThanOrEqual(4);
+    const everyday = allowedRecipes(catalog, input).map((r) => r.id);
+    for (const id of FESTIVE_RECIPES) expect(everyday).not.toContain(id);
+    for (let seed = 1; seed < 30; seed++) {
+      const r = generateWeek({ ...input, seed });
+      if (r.ok) for (const d of r.dishes) expect(FESTIVE_RECIPES).not.toContain(d.recipeId);
     }
+  });
+
+  it("Noël : propose une vraie recette de fête, différente du plat prévu, sous le budget", () => {
+    const base = week();
+    const slot = festiveSlot(base, 3, "lunch")!; // jeudi 25 décembre, midi
+    const ideas = festiveIdeas(base, editsOf(base), slot);
+    expect(ideas.length).toBeGreaterThan(0);
+    const planned = base.days[3].meals.find((m) => m.slot.meal === "lunch")!.recipeId;
+    for (const idea of ideas) {
+      expect(FESTIVE_RECIPES).toContain(idea.recipeId);
+      expect(idea.recipeId).not.toBe(planned);
+      expect(idea.total).toBeLessThanOrEqual(input.budget);
+      expect(idea.costPerServing).toBeGreaterThan(0);
+    }
+  });
+
+  it("le repas de fête ne remplace que ce repas, puis « Revenir au plat prévu » rétablit tout", () => {
+    const base = week();
+    const slot = festiveSlot(base, 3, "lunch")!;
+    const idea = festiveIdeas(base, editsOf(base), slot)[0];
+    const { edits, change } = withFestive(base, editsOf(base), slot, idea.recipeId);
+    const next = rebuildWeek(base, edits);
+    const meal = next.days[3].meals.find((m) => m.slot.meal === "lunch")!;
+    expect(meal.recipeId).toBe(idea.recipeId);
+    expect(meal.isLeftover).toBe(false);
+    expect(next.total).toBeCloseTo(idea.total, 2);
+    // Tous les autres repas de la semaine gardent leur plat.
+    for (const day of base.days) {
+      for (const m of day.meals) {
+        if (day.day === 3 && m.slot.meal === "lunch") continue;
+        const after = next.days[day.day].meals.find((x) => x.slot.meal === m.slot.meal)!;
+        expect(after.recipeId).toBe(m.recipeId);
+      }
+    }
+    const back = rebuildWeek(base, withoutFestive(base, edits, change));
+    expect(back.total).toBe(base.total);
+    expect(back.days).toEqual(base.days);
+  });
+
+  it("le 24 au soir et le 25 midi peuvent avoir chacun leur repas de fête", () => {
+    const base = week();
+    let edits = editsOf(base);
+    const eve = festiveSlot(base, 3, "dinner")!;
+    const day = festiveSlot(base, 4, "lunch")!;
+    const a = withFestive(base, edits, eve, festiveIdeas(base, edits, eve)[0].recipeId);
+    edits = a.edits;
+    const ideas = festiveIdeas(base, edits, day);
+    if (ideas.length === 0) return; // budget trop juste pour deux repas de fête
+    const b = withFestive(base, edits, day, ideas[0].recipeId);
+    const next = rebuildWeek(base, b.edits);
+    expect(next.total).toBeLessThanOrEqual(input.budget);
+    // On annule le premier : le second reste.
+    const undone = rebuildWeek(base, withoutFestive(base, b.edits, a.change));
+    expect(undone.days[3].meals.find((m) => m.slot.meal === "dinner")!.recipeId).toBe(
+      base.days[3].meals.find((m) => m.slot.meal === "dinner")!.recipeId,
+    );
+    expect(undone.days[4].meals.find((m) => m.slot.meal === "lunch")!.recipeId).toBe(
+      ideas[0].recipeId,
+    );
   });
 });

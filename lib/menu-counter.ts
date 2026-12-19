@@ -7,6 +7,8 @@ import "server-only";
  * - `compteur:visites` : le nombre total de visites ;
  * - `compteur:menus` : un nombre total ;
  * - `compteur:menus:<type>` : le même nombre, par outil (pour ta curiosité, pas affiché) ;
+ * - `compteur:menus:jour:<AAAA-MM-JJ>` pendant 8 jours : le nombre de menus du jour (heure de
+ *   Paris), pour afficher « X menus générés ces 7 derniers jours » ;
  * - `compteur:vu:<type>:<graine>` pendant 24 h : la graine aléatoire du menu (un nombre tiré au
  *   hasard dans le navigateur), pour ne compter qu'une fois le même menu (double clic, envoi
  *   répété). Ni IP, ni cookie, ni identifiant, ni réglages du menu.
@@ -21,6 +23,11 @@ export type MenuKind = (typeof MENU_KINDS)[number];
 
 /** En dessous de ce nombre, on n'affiche rien. */
 export const COUNTER_THRESHOLD = 300;
+/** Menus des 7 derniers jours : en dessous de ce nombre, on n'affiche rien. */
+export const WEEK_THRESHOLD = 20;
+/** Durée de vie d'un compteur du jour : 7 jours affichés + 1 de marge. */
+export const DAY_TTL_SECONDS = 8 * 24 * 60 * 60;
+export const DAY_KEY_PREFIX = "compteur:menus:jour:";
 /** Durée pendant laquelle une même graine n'est comptée qu'une fois. */
 export const DEDUPE_SECONDS = 24 * 60 * 60;
 
@@ -121,10 +128,30 @@ export function isMenuKind(kind: unknown): kind is MenuKind {
   return typeof kind === "string" && (MENU_KINDS as readonly string[]).includes(kind);
 }
 
-/** Le nombre à afficher, ou null s'il ne faut rien afficher (base absente, erreur, moins de 300). */
-export function counterToDisplay(count: number | null): number | null {
-  if (count === null || !Number.isFinite(count) || count < COUNTER_THRESHOLD) return null;
+/** Le nombre à afficher, ou null s'il ne faut rien afficher (base absente, erreur, sous le seuil). */
+export function counterToDisplay(
+  count: number | null,
+  threshold: number = COUNTER_THRESHOLD,
+): number | null {
+  if (count === null || !Number.isFinite(count) || count < threshold) return null;
   return Math.floor(count);
+}
+
+const parisDay = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Europe/Paris",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+/** Clé du compteur du jour, à l'heure de Paris : compteur:menus:jour:2026-12-19. */
+export function dayKey(date: Date): string {
+  return `${DAY_KEY_PREFIX}${parisDay.format(date)}`;
+}
+
+/** Les clés des 7 derniers jours, aujourd'hui compris. */
+export function lastSevenDayKeys(now: Date): string[] {
+  return Array.from({ length: 7 }, (_, i) => dayKey(new Date(now.getTime() - i * 86400000)));
 }
 
 /**
@@ -144,6 +171,7 @@ export function formatCounter(n: number): string {
 const RECORD_SCRIPT = `
 if redis.call('SET', KEYS[1], '1', 'NX', 'EX', ARGV[1]) then
   redis.call('INCR', KEYS[3])
+  if redis.call('INCR', KEYS[4]) == 1 then redis.call('EXPIRE', KEYS[4], ARGV[2]) end
   return redis.call('INCR', KEYS[2])
 end
 return 0`;
@@ -152,17 +180,19 @@ return 0`;
 export async function recordMenu(
   kind: MenuKind,
   seedKey: string,
-  { runner = defaultRunner() }: { runner?: RedisRunner | null } = {},
+  { runner = defaultRunner(), now = new Date() }: { runner?: RedisRunner | null; now?: Date } = {},
 ): Promise<boolean> {
   if (!runner || !isMenuKind(kind) || !isValidSeedKey(seedKey)) return false;
   const result = await runner([
     "EVAL",
     RECORD_SCRIPT,
-    3,
+    4,
     `compteur:vu:${kind}:${seedKey}`,
     TOTAL_KEY,
     `${TOTAL_KEY}:${kind}`,
+    dayKey(now),
     DEDUPE_SECONDS,
+    DAY_TTL_SECONDS,
   ]);
   return Number(result) > 0;
 }
@@ -183,6 +213,8 @@ export async function recordVisit({
 export interface PublicCounts {
   menus: number | null;
   visits: number | null;
+  /** Menus générés ces 7 derniers jours (aujourd'hui compris). */
+  menusWeek: number | null;
 }
 
 /**
@@ -191,18 +223,23 @@ export interface PublicCounts {
  */
 export async function readCounts({
   runner = defaultRunner(),
-}: { runner?: RedisRunner | null } = {}): Promise<PublicCounts> {
-  const none = { menus: null, visits: null };
+  now = new Date(),
+}: { runner?: RedisRunner | null; now?: Date } = {}): Promise<PublicCounts> {
+  const none = { menus: null, visits: null, menusWeek: null };
   if (!runner) return none;
   try {
-    const result = await runner(["MGET", TOTAL_KEY, VISITS_KEY]);
+    const result = await runner(["MGET", TOTAL_KEY, VISITS_KEY, ...lastSevenDayKeys(now)]);
     if (!Array.isArray(result)) return none;
     const toNumber = (v: unknown) => {
       if (v === null || v === undefined) return 0;
       const n = Number(v);
       return Number.isFinite(n) ? n : null;
     };
-    return { menus: toNumber(result[0]), visits: toNumber(result[1]) };
+    const days = result.slice(2).map(toNumber);
+    const menusWeek = days.some((n) => n === null)
+      ? null
+      : days.reduce<number>((s, n) => s + (n ?? 0), 0);
+    return { menus: toNumber(result[0]), visits: toNumber(result[1]), menusWeek };
   } catch (error) {
     console.error("[compteur] Lecture impossible", error);
     return none;
