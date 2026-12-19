@@ -1,3 +1,4 @@
+import { isCompleteMeal } from "@/lib/nutrition";
 import { z } from "zod";
 import { catalog as defaultCatalog } from "./data";
 import { CHILD_PORTION } from "./constants";
@@ -101,6 +102,7 @@ const CHEAPEST_SEED = 20261215;
 function eomRecipes(catalog: Catalog, input: EndOfMonthInput): Recipe[] {
   const byId = new Map(catalog.ingredients.map((i) => [i.id, i]));
   return catalog.recipes.filter((r) => {
+    if (!isCompleteMeal(r, byId)) return false;
     const diet = recipeDiet(r, byId);
     if (input.constraints.vegetarian && !diet.vegetarian) return false;
     if (input.constraints.porkFree && !diet.porkFree) return false;

@@ -36,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/menu-semaine"), changeFrequency: "monthly", priority: 0.8 },
     ...sampleMenus.map((m) => ({ url: url(`/menu-semaine/${m.slug}`), priority: 0.7 })),
     { url: url("/philosophie"), priority: 0.7 },
+    { url: url("/portions"), priority: 0.4 },
     { url: url("/kit"), priority: 0.8 },
     { url: url("/checklist-gratuite"), priority: 0.7 },
     { url: url("/mentions-legales"), priority: 0.1 },

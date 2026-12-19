@@ -5,7 +5,8 @@ import type { GeneratorInput } from "./types";
  * Encode les paramètres + la graine dans un code court (base 36), utilisé dans l'URL
  * /menu/[code]. Même code = même menu.
  * Bits : jours sans enfants (7) | budget-20 (7) | adultes-1 (3) | enfants (3) | repas (2) |
- * contraintes (3) | mode (1) | graine (24), puis « pas de four » (1) tout en haut. Les champs
+ * contraintes (3) | mode (1) | graine (24), puis « pas de four » (1) et « gros appétit » (1)
+ * tout en haut. Les champs
  * ajoutés après coup sont en tête et valent 0 par défaut : les anciens codes restent valides.
  */
 export function encodeInput(input: GeneratorInput): string {
@@ -28,6 +29,7 @@ export function encodeInput(input: GeneratorInput): string {
   push(input.budget - BUDGET_MIN, 7n);
   push(input.children > 0 ? 0b1111111 ^ (input.childrenDays ?? 0b1111111) : 0, 7n);
   push(input.constraints.noOven ? 1 : 0, 1n);
+  push(input.bigAppetite ? 1 : 0, 1n);
   return n.toString(36);
 }
 
@@ -49,6 +51,7 @@ export function decodeInput(code: string): GeneratorInput | null {
   const budget = take(7n) + BUDGET_MIN;
   const absentDays = take(7n);
   const noOven = take(1n) === 1;
+  const bigAppetite = take(1n) === 1;
   if (
     n !== 0n ||
     m === 0 ||
@@ -70,6 +73,7 @@ export function decodeInput(code: string): GeneratorInput | null {
       ...(noOven ? { noOven } : {}),
     },
     mode,
+    ...(bigAppetite ? { bigAppetite } : {}),
     ...(absentDays !== 0 ? { childrenDays: 0b1111111 ^ absentDays } : {}),
     seed,
   };

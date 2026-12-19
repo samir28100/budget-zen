@@ -186,6 +186,10 @@ describe("code de menu", () => {
     };
     expect(decodeInput(encodeInput(input))).toEqual(input);
     expect(decodeInput(encodeInput(base))).toEqual(base);
+    const big = { ...input, bigAppetite: true };
+    expect(decodeInput(encodeInput(big))).toEqual(big);
+    // Les anciens codes (sans « gros appétit ») restent valides et inchangés.
+    expect(encodeInput({ ...input, bigAppetite: false })).toBe(encodeInput(input));
   });
 
   it("rejette un code invalide", () => {

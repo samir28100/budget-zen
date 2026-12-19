@@ -1,0 +1,1158 @@
+{
+  "source": "Anses. 2025. Table de composition nutritionnelle des aliments Ciqual (version du 3 novembre 2025). https://ciqual.anses.fr/ — DOI 10.57745/RDMHWY",
+  "cookedPasta": {
+    "code": "9811",
+    "name": "Pâtes sèches, standard, cuites, sans sel ajouté",
+    "kcal": 167.0
+  },
+  "referenceFish": {
+    "code": "26006",
+    "name": "Lieu ou colin d'Alaska, cru",
+    "protein": 16.3
+  },
+  "ingredients": {
+    "pates": {
+      "group": "feculent",
+      "ciqual": {
+        "code": "9810",
+        "name": "Pâtes sèches, standard, crues",
+        "group": "pâtes, riz et céréales"
+      },
+      "per100g": {
+        "kcal": 364.0,
+        "protein": 12.0,
+        "fiber": 2.91
+      },
+      "cookedYield": 2.18,
+      "cookedYieldFrom": [
+        {
+          "code": "9810",
+          "name": "Pâtes sèches, standard, crues",
+          "kcal": 364.0
+        },
+        {
+          "code": "9811",
+          "name": "Pâtes sèches, standard, cuites, sans sel ajouté",
+          "kcal": 167.0
+        }
+      ]
+    },
+    "spaghetti": {
+      "group": "feculent",
+      "ciqual": {
+        "code": "9810",
+        "name": "Pâtes sèches, standard, crues",
+        "group": "pâtes, riz et céréales"
+      },
+      "per100g": {
+        "kcal": 364.0,
+        "protein": 12.0,
+        "fiber": 2.91
+      },
+      "cookedYield": 2.18,
+      "cookedYieldFrom": [
+        {
+          "code": "9810",
+          "name": "Pâtes sèches, standard, crues",
+          "kcal": 364.0
+        },
+        {
+          "code": "9811",
+          "name": "Pâtes sèches, standard, cuites, sans sel ajouté",
+          "kcal": 167.0
+        }
+      ]
+    },
+    "riz": {
+      "group": "feculent",
+      "ciqual": {
+        "code": "9100",
+        "name": "Riz blanc, cru",
+        "group": "pâtes, riz et céréales"
+      },
+      "per100g": {
+        "kcal": 350.0,
+        "protein": 7.02,
+        "fiber": 1.53
+      },
+      "cookedYield": 2.258,
+      "cookedYieldFrom": [
+        {
+          "code": "9100",
+          "name": "Riz blanc, cru",
+          "kcal": 350.0
+        },
+        {
+          "code": "9104",
+          "name": "Riz blanc, cuit, sans sel ajouté",
+          "kcal": 155.0
+        }
+      ]
+    },
+    "semoule": {
+      "group": "feculent",
+      "ciqual": {
+        "code": "9681",
+        "name": "Graine de couscous (semoule de blé dur précuite), à cuire",
+        "group": "pâtes, riz et céréales"
+      },
+      "per100g": {
+        "kcal": 366.0,
+        "protein": 12.3,
+        "fiber": 4.5
+      },
+      "cookedYield": 2.232,
+      "cookedYieldFrom": [
+        {
+          "code": "9681",
+          "name": "Graine de couscous (semoule de blé dur précuite), à cuire",
+          "kcal": 366.0
+        },
+        {
+          "code": "9683",
+          "name": "Semoule ou graine de couscous, cuite, sans sel ajouté",
+          "kcal": 164.0
+        }
+      ]
+    },
+    "boulgour": {
+      "group": "feculent",
+      "ciqual": {
+        "code": "9690",
+        "name": "Boulgour de blé, cru",
+        "group": "pâtes, riz et céréales"
+      },
+      "per100g": {
+        "kcal": 347.0,
+        "protein": 11.7,
+        "fiber": 10.5
+      },
+      "cookedYield": 2.649,
+      "cookedYieldFrom": [
+        {
+          "code": "9690",
+          "name": "Boulgour de blé, cru",
+          "kcal": 347.0
+        },
+        {
+          "code": "9691",
+          "name": "Boulgour de blé, cuit, sans sel ajouté",
+          "kcal": 131.0
+        }
+      ]
+    },
+    "nouilles": {
+      "group": "feculent",
+      "ciqual": {
+        "code": "9863",
+        "name": "Pâtes ou nouilles asiatiques sèches, au blé et aux oeufs, nature, crues",
+        "group": "pâtes, riz et céréales"
+      },
+      "per100g": {
+        "kcal": 371.0,
+        "protein": 11.9,
+        "fiber": 4.0
+      },
+      "cookedYield": 2.843,
+      "cookedYieldFrom": [
+        {
+          "code": "9821",
+          "name": "Pâtes sèches, aux oeufs, crues",
+          "kcal": 381.0
+        },
+        {
+          "code": "9822",
+          "name": "Pâtes sèches, aux oeufs, cuites, sans sel ajouté",
+          "kcal": 134.0
+        }
+      ]
+    },
+    "lentilles-vertes": {
+      "group": "legumineuse",
+      "ciqual": {
+        "code": "20585",
+        "name": "Lentille verte, sèche",
+        "group": "légumineuses"
+      },
+      "per100g": {
+        "kcal": 327.0,
+        "protein": 25.1,
+        "fiber": 16.4
+      },
+      "cookedYield": 2.616,
+      "cookedYieldFrom": [
+        {
+          "code": "20585",
+          "name": "Lentille verte, sèche",
+          "kcal": 327.0
+        },
+        {
+          "code": "20587",
+          "name": "Lentille verte, bouillie/cuite à l'eau",
+          "kcal": 125.0
+        }
+      ]
+    },
+    "lentilles-corail": {
+      "group": "legumineuse",
+      "ciqual": {
+        "code": "20535",
+        "name": "Lentille corail, sèche",
+        "group": "légumineuses"
+      },
+      "per100g": {
+        "kcal": 328.0,
+        "protein": 27.7,
+        "fiber": 15.4
+      },
+      "cookedYield": 2.667,
+      "cookedYieldFrom": [
+        {
+          "code": "20535",
+          "name": "Lentille corail, sèche",
+          "kcal": 328.0
+        },
+        {
+          "code": "20589",
+          "name": "Lentille corail, bouillie/cuite à l'eau",
+          "kcal": 123.0
+        }
+      ]
+    },
+    "pois-casses": {
+      "group": "legumineuse",
+      "ciqual": {
+        "code": "20515",
+        "name": "Pois cassé, sec",
+        "group": "légumineuses"
+      },
+      "per100g": {
+        "kcal": 347.0,
+        "protein": 23.8,
+        "fiber": 25.5
+      },
+      "cookedYield": 2.69,
+      "cookedYieldFrom": [
+        {
+          "code": "20515",
+          "name": "Pois cassé, sec",
+          "kcal": 347.0
+        },
+        {
+          "code": "20506",
+          "name": "Pois cassé, bouilli/cuit à l'eau",
+          "kcal": 129.0
+        }
+      ]
+    },
+    "pois-chiches": {
+      "group": "legumineuse",
+      "ciqual": {
+        "code": "20532",
+        "name": "Pois chiche, appertisé, égoutté",
+        "group": "légumineuses"
+      },
+      "per100g": {
+        "kcal": 122.0,
+        "protein": 6.74,
+        "fiber": 5.45
+      }
+    },
+    "haricots-rouges": {
+      "group": "legumineuse",
+      "ciqual": {
+        "code": "20524",
+        "name": "Haricot rouge, appertisé, égoutté",
+        "group": "légumineuses"
+      },
+      "per100g": {
+        "kcal": 108.0,
+        "protein": 8.31,
+        "fiber": 7.0
+      }
+    },
+    "haricots-blancs": {
+      "group": "legumineuse",
+      "ciqual": {
+        "code": "20511",
+        "name": "Haricot blanc, appertisé, égoutté",
+        "group": "légumineuses"
+      },
+      "per100g": {
+        "kcal": 85.5,
+        "protein": 5.88,
+        "fiber": 7.0
+      }
+    },
+    "mais": {
+      "group": "legume",
+      "ciqual": {
+        "code": "20066",
+        "name": "Maïs doux, appertisé, égoutté",
+        "group": "légumes"
+      },
+      "per100g": {
+        "kcal": 105.0,
+        "protein": 2.66,
+        "fiber": 3.1
+      }
+    },
+    "tomates-concassees": {
+      "group": "legume",
+      "ciqual": {
+        "code": "20137",
+        "name": "Tomate, pelée, appertisée, au jus, non égouttée",
+        "group": "légumes"
+      },
+      "per100g": {
+        "kcal": 21.8,
+        "protein": 0.79,
+        "fiber": 1.9
+      }
+    },
+    "coulis-tomate": {
+      "group": "legume",
+      "ciqual": {
+        "code": "20260",
+        "name": "Tomate, coulis, appertisé (purée de tomates mi-réduite à 11%)",
+        "group": "légumes"
+      },
+      "per100g": {
+        "kcal": 45.5,
+        "protein": 2.05,
+        "fiber": 2.6
+      }
+    },
+    "concentre-tomate": {
+      "group": "legume",
+      "ciqual": {
+        "code": "20068",
+        "name": "Tomate, concentré, appertisé",
+        "group": "légumes"
+      },
+      "per100g": {
+        "kcal": 99.2,
+        "protein": 4.4,
+        "fiber": 4.2
+      }
+    },
+    "lait-coco": {
+      "group": "autre",
+      "ciqual": {
+        "code": "18041",
+        "name": "Lait de coco",
+        "group": "aides culinaires"
+      },
+      "per100g": {
+        "kcal": 199.0,
+        "protein": 1.94,
+        "fiber": 0.75
+      }
+    },
+    "thon": {
+      "group": "vpo",
+      "ciqual": {
+        "code": "26039",
+        "name": "Thon, au naturel, appertisé, égoutté",
+        "group": "produits à base de poissons et produits de la mer"
+      },
+      "per100g": {
+        "kcal": 143.0,
+        "protein": 26.8,
+        "fiber": 0.0
+      }
+    },
+    "sardines": {
+      "group": "vpo",
+      "ciqual": {
+        "code": "26034",
+        "name": "Sardine, à l'huile, appertisée, égouttée",
+        "group": "produits à base de poissons et produits de la mer"
+      },
+      "per100g": {
+        "kcal": 217.0,
+        "protein": 23.3,
+        "fiber": 0.0
+      }
+    },
+    "flocons-avoine": {
+      "group": "feculent-pain",
+      "ciqual": {
+        "code": "32140",
+        "name": "Flocons d'avoine",
+        "group": "céréales de petit-déjeuner"
+      },
+      "per100g": {
+        "kcal": 369.0,
+        "protein": 10.6,
+        "fiber": 11.2
+      }
+    },
+    "pesto": {
+      "group": "autre",
+      "ciqual": {
+        "code": "11179",
+        "name": "Sauce pesto, préemballée",
+        "group": "sauces"
+      },
+      "per100g": {
+        "kcal": 370.0,
+        "protein": 3.94,
+        "fiber": 2.5
+      }
+    },
+    "bouillon": {
+      "group": "autre",
+      "ciqual": {
+        "code": "11041",
+        "name": "Bouillon de légumes, déshydraté",
+        "group": "aides culinaires"
+      },
+      "per100g": {
+        "kcal": 287.0,
+        "protein": 9.66,
+        "fiber": 0.0
+      }
+    },
+    "farine": {
+      "group": "autre",
+      "ciqual": {
+        "code": "9435",
+        "name": "Farine de blé tendre ou froment T65",
+        "group": "farines"
+      },
+      "per100g": {
+        "kcal": 346.0,
+        "protein": 10.0,
+        "fiber": 3.5
+      }
+    },
+    "huile": {
+      "group": "autre",
+      "ciqual": {
+        "code": "17440",
+        "name": "Huile de tournesol",
+        "group": "huiles et graisses végétales"
+      },
+      "per100g": {
+        "kcal": 900.0,
+        "protein": 0.25,
+        "fiber": 0.0
+      }
+    },
+    "huile-olive": {
+      "group": "autre",
+      "ciqual": {
+        "code": "17270",
+        "name": "Huile d'olive vierge extra",
+        "group": "huiles et graisses végétales"
+      },
+      "per100g": {
+        "kcal": 899.0,
+        "protein": 0.25,
+        "fiber": 0.0
+      }
+    },
+    "vinaigre": {
+      "group": "autre",
+      "ciqual": {
+        "code": "11220",
+        "name": "Vinaigre de vin rouge",
+        "group": "condiments"
+      },
+      "per100g": {
+        "kcal": 20.6,
+        "protein": 0.25,
+        "fiber": 0.0
+      }
+    },
+    "sauce-soja": {
+      "group": "autre",
+      "ciqual": {
+        "code": "11104",
+        "name": "Sauce soja, préemballée",
+        "group": "sauces"
+      },
+      "per100g": {
+        "kcal": 39.9,
+        "protein": 7.25,
+        "fiber": 0.9
+      }
+    },
+    "moutarde": {
+      "group": "autre",
+      "ciqual": {
+        "code": "11013",
+        "name": "Moutarde",
+        "group": "condiments"
+      },
+      "per100g": {
+        "kcal": 151.0,
+        "protein": 6.92,
+        "fiber": 0.0
+      }
+    },
+    "sel": {
+      "group": "autre",
+      "ciqual": {
+        "code": "11058",
+        "name": "Sel blanc alimentaire, iodé, non fluoré (marin, ignigène ou gemme)",
+        "group": "sels"
+      },
+      "per100g": {
+        "kcal": 0.0,
+        "protein": 0.0,
+        "fiber": 0.0
+      }
+    },
+    "poivre": {
+      "group": "autre",
+      "ciqual": {
+        "code": "11015",
+        "name": "Poivre noir, poudre",
+        "group": "épices"
+      },
+      "per100g": {
+        "kcal": 331.0,
+        "protein": 13.3,
+        "fiber": 25.3
+      }
+    },
+    "curry": {
+      "group": "autre",
+      "ciqual": {
+        "code": "11005",
+        "name": "Curry, poudre",
+        "group": "épices"
+      },
+      "per100g": {
+        "kcal": 301.0,
+        "protein": 14.5,
+        "fiber": 53.2
+      }
+    },
+    "paprika": {
+      "group": "autre",
+      "ciqual": {
+        "code": "11049",
+        "name": "Paprika, poudre",
+        "group": "épices"
+      },
+      "per100g": {
+        "kcal": 318.0,
+        "protein": 14.1,
+        "fiber": 34.9
+      }
+    },
+    "cumin": {
+      "group": "autre",
+      "ciqual": {
+        "code": "11042",
+        "name": "Cumin, graine",
+        "group": "épices"
+      },
+      "per100g": {
+        "kcal": 427.0,
+        "protein": 17.8,
+        "fiber": 10.5
+      }
+    },
+    "herbes-provence": {
+      "group": "autre",
+      "ciqual": {
+        "code": "11060",
+        "name": "Herbes de Provence, séchées",
+        "group": "herbes"
+      },
+      "per100g": {
+        "kcal": 283.0,
+        "protein": 11.5,
+        "fiber": 40.1
+      }
+    },
+    "muscade": {
+      "group": "autre",
+      "ciqual": {
+        "code": "11048",
+        "name": "Noix de muscade",
+        "group": "épices"
+      },
+      "per100g": {
+        "kcal": 506.0,
+        "protein": 5.84,
+        "fiber": 20.8
+      }
+    },
+    "ras-el-hanout": {
+      "group": "autre",
+      "missing": "aucun aliment équivalent dans la table Ciqual 2025"
+    },
+    "oeufs": {
+      "group": "oeuf",
+      "ciqual": {
+        "code": "22000",
+        "name": "Oeuf cru",
+        "group": "oeufs"
+      },
+      "per100g": {
+        "kcal": 140.0,
+        "protein": 12.8,
+        "fiber": 0.0
+      },
+      "gramsPerPiece": 50,
+      "gramsPerPieceSource": "hypothèse à vérifier : œuf moyen écalé, ~50 g (le poids n'est pas dans Ciqual)"
+    },
+    "lait": {
+      "group": "laitage",
+      "ciqual": {
+        "code": "19041",
+        "name": "Lait demi-écrémé, UHT",
+        "group": "laits"
+      },
+      "per100g": {
+        "kcal": 47.7,
+        "protein": 3.48,
+        "fiber": 0.0
+      }
+    },
+    "beurre": {
+      "group": "autre",
+      "ciqual": {
+        "code": "16400",
+        "name": "Beurre à 80% MG minimum, doux",
+        "group": "beurres"
+      },
+      "per100g": {
+        "kcal": 753.0,
+        "protein": 0.64,
+        "fiber": 0.0
+      }
+    },
+    "creme": {
+      "group": "autre",
+      "ciqual": {
+        "code": "19410",
+        "name": "Crème 30% MG, épaisse, rayon frais",
+        "group": "crèmes et spécialités à base de crème"
+      },
+      "per100g": {
+        "kcal": 285.0,
+        "protein": 2.32,
+        "fiber": 0.0
+      }
+    },
+    "emmental": {
+      "group": "laitage",
+      "ciqual": {
+        "code": "12118",
+        "name": "Emmental ou emmenthal, râpé",
+        "group": "fromages et alternatives végétales"
+      },
+      "per100g": {
+        "kcal": 368.0,
+        "protein": 27.6,
+        "fiber": 0.042
+      }
+    },
+    "mozzarella": {
+      "group": "laitage",
+      "ciqual": {
+        "code": "19590",
+        "name": "Mozzarella au lait de vache",
+        "group": "fromages et alternatives végétales"
+      },
+      "per100g": {
+        "kcal": 227.0,
+        "protein": 16.5,
+        "fiber": 0.0
+      }
+    },
+    "feta": {
+      "group": "laitage",
+      "ciqual": {
+        "code": "12060",
+        "name": "Fromage type feta, au lait de vache 100%",
+        "group": "fromages et alternatives végétales"
+      },
+      "per100g": {
+        "kcal": 273.0,
+        "protein": 15.4,
+        "fiber": 0.0
+      }
+    },
+    "yaourt": {
+      "group": "laitage",
+      "ciqual": {
+        "code": "19593",
+        "name": "Yaourt ou lait fermenté, nature",
+        "group": "produits laitiers frais et alternatives végétales"
+      },
+      "per100g": {
+        "kcal": 50.1,
+        "protein": 3.83,
+        "fiber": 0.0
+      }
+    },
+    "pate-brisee": {
+      "group": "feculent-pain",
+      "ciqual": {
+        "code": "23410",
+        "name": "Pâte brisée, matière grasse végétale, préemballée, crue",
+        "group": "pâtes à tarte"
+      },
+      "per100g": {
+        "kcal": 392.0,
+        "protein": 5.17,
+        "fiber": 1.67
+      },
+      "gramsPerPiece": 230,
+      "gramsPerPieceSource": "étiquette du paquet : rouleau de 230 g"
+    },
+    "pate-pizza": {
+      "group": "feculent-pain",
+      "ciqual": {
+        "code": "37001",
+        "name": "Pâte à pizza, préemballée, crue",
+        "group": "pâtes à tarte"
+      },
+      "per100g": {
+        "kcal": 240.0,
+        "protein": 7.05,
+        "fiber": 2.2
+      },
+      "gramsPerPiece": 260,
+      "gramsPerPieceSource": "étiquette du paquet : rouleau de 260 g"
+    },
+    "tortillas": {
+      "group": "feculent-pain",
+      "ciqual": {
+        "code": "7815",
+        "name": "Tortilla souple (à garnir), à base de blé",
+        "group": "pains et assimilés"
+      },
+      "per100g": {
+        "kcal": 320.0,
+        "protein": 8.01,
+        "fiber": 2.89
+      },
+      "gramsPerPiece": 40,
+      "gramsPerPieceSource": "hypothèse à vérifier : 40 g par tortilla (poids absent de nos données)"
+    },
+    "pain-mie": {
+      "group": "feculent-pain",
+      "ciqual": {
+        "code": "7111",
+        "name": "Pain de mie complet, préemballé",
+        "group": "pains et assimilés"
+      },
+      "per100g": {
+        "kcal": 257.0,
+        "protein": 7.3,
+        "fiber": 7.3
+      }
+    },
+    "poulet-filet": {
+      "group": "vpo",
+      "ciqual": {
+        "code": "36017",
+        "name": "Poulet, filet sans peau cru",
+        "group": "viandes crues"
+      },
+      "per100g": {
+        "kcal": 110.0,
+        "protein": 23.4,
+        "fiber": 0.0
+      }
+    },
+    "poulet-cuisses": {
+      "group": "vpo-os",
+      "ciqual": {
+        "code": "36002",
+        "name": "Poulet, cuisse, viande et peau crue",
+        "group": "viandes crues"
+      },
+      "per100g": {
+        "kcal": 192.0,
+        "protein": 17.3,
+        "fiber": 0.0
+      }
+    },
+    "viande-hachee": {
+      "group": "vpo",
+      "ciqual": {
+        "code": "6250",
+        "name": "Boeuf, steak haché 5% MG cru",
+        "group": "viandes crues"
+      },
+      "per100g": {
+        "kcal": 130.0,
+        "protein": 21.9,
+        "fiber": 0.0
+      }
+    },
+    "lardons": {
+      "group": "vpo",
+      "ciqual": {
+        "code": "28720",
+        "name": "Lardon fumé, cru",
+        "group": "charcuteries et alternatives végétales"
+      },
+      "per100g": {
+        "kcal": 272.0,
+        "protein": 16.7,
+        "fiber": 0.34
+      }
+    },
+    "jambon": {
+      "group": "vpo",
+      "ciqual": {
+        "code": "28900",
+        "name": "Jambon cuit, supérieur",
+        "group": "charcuteries et alternatives végétales"
+      },
+      "per100g": {
+        "kcal": 113.0,
+        "protein": 21.0,
+        "fiber": 0.0
+      }
+    },
+    "saucisses": {
+      "group": "vpo",
+      "ciqual": {
+        "code": "30110",
+        "name": "Saucisse de Toulouse crue",
+        "group": "charcuteries et alternatives végétales"
+      },
+      "per100g": {
+        "kcal": 321.0,
+        "protein": 13.3,
+        "fiber": 0.0
+      }
+    },
+    "colin": {
+      "group": "vpo",
+      "ciqual": {
+        "code": "26006",
+        "name": "Lieu ou colin d'Alaska, cru",
+        "group": "poissons crus"
+      },
+      "per100g": {
+        "kcal": 72.6,
+        "protein": 16.3,
+        "fiber": 0.0
+      }
+    },
+    "epinards": {
+      "group": "legume",
+      "ciqual": {
+        "code": "20083",
+        "name": "Epinard, haché ou purée ou en branches, surgelé, cru",
+        "group": "légumes"
+      },
+      "per100g": {
+        "kcal": 28.0,
+        "protein": 3.32,
+        "fiber": 2.95
+      }
+    },
+    "petits-pois": {
+      "group": "legume",
+      "ciqual": {
+        "code": "20084",
+        "name": "Petits pois, surgelés, crus",
+        "group": "légumes"
+      },
+      "per100g": {
+        "kcal": 77.9,
+        "protein": 5.86,
+        "fiber": 6.45
+      }
+    },
+    "haricots-verts": {
+      "group": "legume",
+      "ciqual": {
+        "code": "20070",
+        "name": "Haricot vert, surgelé, cru",
+        "group": "légumes"
+      },
+      "per100g": {
+        "kcal": 33.1,
+        "protein": 1.79,
+        "fiber": 2.6
+      }
+    },
+    "brocoli": {
+      "group": "legume",
+      "ciqual": {
+        "code": "20204",
+        "name": "Brocoli, surgelé, cru",
+        "group": "légumes"
+      },
+      "per100g": {
+        "kcal": 26.4,
+        "protein": 2.78,
+        "fiber": 2.75
+      }
+    },
+    "poelee-legumes": {
+      "group": "legume",
+      "ciqual": {
+        "code": "20262",
+        "name": "Poêlée de légumes assaisonnés sans champignon, surgelée, crue",
+        "group": "plats composés"
+      },
+      "per100g": {
+        "kcal": 50.4,
+        "protein": 2.6,
+        "fiber": 3.6
+      }
+    },
+    "pommes-de-terre": {
+      "group": "feculent",
+      "ciqual": {
+        "code": "4008",
+        "name": "Pomme de terre, sans peau, crue",
+        "group": "pommes de terre et autres tubercules"
+      },
+      "per100g": {
+        "kcal": 80.0,
+        "protein": 2.02,
+        "fiber": 2.2
+      },
+      "cookedYield": 0.988,
+      "cookedYieldFrom": [
+        {
+          "code": "4008",
+          "name": "Pomme de terre, sans peau, crue",
+          "kcal": 80.0
+        },
+        {
+          "code": "4003",
+          "name": "Pomme de terre, bouillie/cuite à l'eau",
+          "kcal": 81.0
+        }
+      ]
+    },
+    "patate-douce": {
+      "group": "feculent",
+      "ciqual": {
+        "code": "4101",
+        "name": "Patate douce, crue",
+        "group": "pommes de terre et autres tubercules"
+      },
+      "per100g": {
+        "kcal": 81.2,
+        "protein": 1.57,
+        "fiber": 3.0
+      },
+      "cookedYield": 1.027,
+      "cookedYieldFrom": [
+        {
+          "code": "4101",
+          "name": "Patate douce, crue",
+          "kcal": 81.2
+        },
+        {
+          "code": "4102",
+          "name": "Patate douce, cuite",
+          "kcal": 79.1
+        }
+      ]
+    },
+    "carottes": {
+      "group": "legume",
+      "ciqual": {
+        "code": "20009",
+        "name": "Carotte, crue",
+        "group": "légumes"
+      },
+      "per100g": {
+        "kcal": 30.2,
+        "protein": 0.78,
+        "fiber": 2.9
+      }
+    },
+    "oignons": {
+      "group": "legume",
+      "ciqual": {
+        "code": "20034",
+        "name": "Oignon, cru",
+        "group": "légumes"
+      },
+      "per100g": {
+        "kcal": 39.0,
+        "protein": 1.1,
+        "fiber": 1.7
+      }
+    },
+    "ail": {
+      "group": "autre",
+      "ciqual": {
+        "code": "11000",
+        "name": "Ail, cru",
+        "group": "herbes"
+      },
+      "per100g": {
+        "kcal": 109.0,
+        "protein": 5.31,
+        "fiber": 5.8
+      }
+    },
+    "courgettes": {
+      "group": "legume",
+      "ciqual": {
+        "code": "20020",
+        "name": "Courgette, chair et peau, crue",
+        "group": "légumes"
+      },
+      "per100g": {
+        "kcal": 16.7,
+        "protein": 1.21,
+        "fiber": 1.0
+      }
+    },
+    "poireaux": {
+      "group": "legume",
+      "ciqual": {
+        "code": "20039",
+        "name": "Poireau, cru",
+        "group": "légumes"
+      },
+      "per100g": {
+        "kcal": 30.4,
+        "protein": 1.5,
+        "fiber": 1.8
+      }
+    },
+    "chou-fleur": {
+      "group": "legume",
+      "ciqual": {
+        "code": "20016",
+        "name": "Chou-fleur, cru",
+        "group": "légumes"
+      },
+      "per100g": {
+        "kcal": 24.9,
+        "protein": 1.81,
+        "fiber": 2.2
+      }
+    },
+    "chou": {
+      "group": "legume",
+      "ciqual": {
+        "code": "20069",
+        "name": "Chou vert, cru",
+        "group": "légumes"
+      },
+      "per100g": {
+        "kcal": 24.4,
+        "protein": 1.43,
+        "fiber": 2.55
+      }
+    },
+    "courge": {
+      "group": "legume",
+      "ciqual": {
+        "code": "20138",
+        "name": "Courge butternut (doubeurre), chair sans peau, crue",
+        "group": "légumes"
+      },
+      "per100g": {
+        "kcal": 30.5,
+        "protein": 1.0,
+        "fiber": 2.0
+      }
+    },
+    "champignons": {
+      "group": "legume",
+      "ciqual": {
+        "code": "20056",
+        "name": "Champignon de Paris ou champignon de couche, cru",
+        "group": "légumes"
+      },
+      "per100g": {
+        "kcal": 21.0,
+        "protein": 2.11,
+        "fiber": 1.0
+      }
+    },
+    "tomates": {
+      "group": "legume",
+      "ciqual": {
+        "code": "20276",
+        "name": "Tomate ronde, crue",
+        "group": "légumes"
+      },
+      "per100g": {
+        "kcal": 17.5,
+        "protein": 0.5,
+        "fiber": 1.0
+      }
+    },
+    "poivrons": {
+      "group": "legume",
+      "ciqual": {
+        "code": "20041",
+        "name": "Poivron, vert, jaune ou rouge, cru",
+        "group": "légumes"
+      },
+      "per100g": {
+        "kcal": 22.6,
+        "protein": 0.8,
+        "fiber": 1.5
+      }
+    },
+    "salade": {
+      "group": "legume",
+      "ciqual": {
+        "code": "25604",
+        "name": "Salade verte, crue, sans assaisonnement",
+        "group": "légumes"
+      },
+      "per100g": {
+        "kcal": 13.5,
+        "protein": 1.01,
+        "fiber": 1.3
+      }
+    },
+    "concombre": {
+      "group": "legume",
+      "ciqual": {
+        "code": "20019",
+        "name": "Concombre, chair et peau, cru",
+        "group": "légumes"
+      },
+      "per100g": {
+        "kcal": 16.8,
+        "protein": 0.65,
+        "fiber": 0.5
+      }
+    },
+    "citron": {
+      "group": "autre",
+      "ciqual": {
+        "code": "2028",
+        "name": "Jus de citron, pur jus",
+        "group": "boissons sans alcool"
+      },
+      "per100g": {
+        "kcal": 29.4,
+        "protein": 0.4,
+        "fiber": 0.4
+      }
+    },
+    "persil": {
+      "group": "autre",
+      "ciqual": {
+        "code": "11014",
+        "name": "Persil, frais",
+        "group": "herbes"
+      },
+      "per100g": {
+        "kcal": 42.5,
+        "protein": 2.97,
+        "fiber": 4.3
+      }
+    }
+  }
+}

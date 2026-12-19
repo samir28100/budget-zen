@@ -89,6 +89,8 @@ export interface GeneratorInput {
     noOven?: boolean;
   };
   mode: CookingMode;
+  /** Gros appétit : féculents et légumes secs ×1,25 (haut de la fourchette des repères). */
+  bigAppetite?: boolean;
   /**
    * Garde alternée : jours où les enfants sont là, en masque de bits (bit 0 = lundi … bit 6 =
    * dimanche). 127 ou absent = toute la semaine.
