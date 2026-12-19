@@ -4,6 +4,7 @@ import { BUDGET_MAX, BUDGET_MIN, CHILD_PORTION } from "./constants";
 import { costPerServing } from "./cost";
 import { composeWeek, groupServings, groupSlots, weekSlots, type Plan } from "./compose";
 import { allowedRecipes } from "./filter";
+import { withBigAppetite } from "@/lib/nutrition";
 import { buildShoppingList, round2 } from "./shopping-list";
 import type {
   Catalog,
@@ -40,6 +41,7 @@ export const inputSchema = z.object({
     noOven: z.boolean().optional(),
   }),
   mode: z.enum(["express", "batch"]),
+  bigAppetite: z.boolean().optional(),
   childrenDays: z
     .number()
     .int()
@@ -87,7 +89,8 @@ export function generateWeek(
   }
 
   const byId = new Map(catalog.ingredients.map((i) => [i.id, i]));
-  const recipes = allowedRecipes(catalog, input);
+  const allowed = allowedRecipes(catalog, input);
+  const recipes = input.bigAppetite ? allowed.map(withBigAppetite) : allowed;
   const slots = weekSlots(input.meals);
   const servingsPerMeal = servingsFor(input);
   const slotServings = (slot: Slot) => servingsOnDay(input, slot.day);

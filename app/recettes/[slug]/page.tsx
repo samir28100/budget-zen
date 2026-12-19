@@ -4,6 +4,7 @@ import { ChevronLeft, Clock, Users, Wallet } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PriceDisclaimer } from "@/components/marketing/price-disclaimer";
+import { PortionsNote } from "@/components/generator/portions-note";
 import {
   FAMILY_LABELS,
   getRecipe,
@@ -139,6 +140,7 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
               </li>
             ))}
           </ul>
+          <PortionsNote className="mt-3" />
         </section>
         <section aria-labelledby="etapes">
           <h2 id="etapes" className="text-2xl">

@@ -91,14 +91,14 @@ export const sampleMenus: SampleMenu[] = [
     },
   },
   {
-    slug: "30-euros-1-personne-vegetarien",
-    title: "Végétarien solo à 30 €",
+    slug: "35-euros-1-personne-vegetarien",
+    title: "Végétarien solo à 35 €",
     description: "1 adulte, midi et soir, sans viande ni poisson.",
     who: "1 personne, végétarien",
     intro:
-      "Une semaine sans viande ni poisson pour un budget de 30 € : lentilles, pois chiches, œufs et légumes font le gros du travail, et coûtent peu.",
+      "Une semaine sans viande ni poisson pour un budget de 35 € : lentilles, pois chiches, œufs et légumes font le gros du travail, et coûtent peu.",
     input: {
-      budget: 30,
+      budget: 35,
       adults: 1,
       children: 0,
       meals: both,
