@@ -29,6 +29,7 @@ import { Button } from "@/components/ui/button";
 import { PriceDisclaimer } from "@/components/marketing/price-disclaimer";
 import { DISH_COLORS, Plate } from "./plate";
 import { ShoppingChecklist } from "./shopping-checklist";
+import { ShoppingListActions } from "./shopping-list-actions";
 import { WeekExtrasPanel } from "./week-extras-panel";
 import { RestOfMonthCard } from "./rest-of-month-card";
 
@@ -930,6 +931,9 @@ export function WeekResult({
         <Sub id="liste-courses-titre" className="text-[1.65rem] sm:text-4xl">
           Ta liste de courses pour la semaine
         </Sub>
+        <div className="mt-3">
+          <ShoppingListActions list={view} code={code} />
+        </div>
         <p className="text-zen-ink mt-1 mb-4 text-[15px]">
           Une seule liste pour tous les plats, rangée par rayon. Les quantités sont additionnées, on
           compte des paquets entiers comme en magasin, et tes cases restent cochées si tu recharges
