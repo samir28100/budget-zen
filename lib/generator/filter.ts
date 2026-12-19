@@ -1,3 +1,4 @@
+import { isCompleteMeal } from "@/lib/nutrition";
 import type { Catalog, GeneratorInput, Ingredient, Recipe } from "./types";
 
 export const EXPRESS_MAX_MINUTES = 20;
@@ -18,6 +19,9 @@ export function allowedRecipes(
 ): Recipe[] {
   const byId = new Map(catalog.ingredients.map((i) => [i.id, i]));
   return catalog.recipes.filter((r) => {
+    // Règle des repas : protéines, féculent ou légumes secs, et légumes, en portions adulte
+    // conformes aux repères (voir lib/nutrition). Le test des données le vérifie aussi.
+    if (!isCompleteMeal(r, byId)) return false;
     const diet = recipeDiet(r, byId);
     if (input.constraints.vegetarian && !diet.vegetarian) return false;
     if (input.constraints.porkFree && !diet.porkFree) return false;

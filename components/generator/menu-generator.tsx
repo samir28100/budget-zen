@@ -17,6 +17,7 @@ import { formatEuros } from "@/lib/utils";
 import { ImpossibleBudget } from "./impossible-budget";
 import { ChildrenDays } from "./children-days";
 import { Stepper } from "./stepper";
+import { PortionsNote } from "./portions-note";
 import { MenuEmailCard } from "./menu-email-card";
 import { countMenu } from "@/app/actions/count-menu";
 
@@ -157,6 +158,22 @@ export function MenuGenerator({ intro, aside }: Props) {
                     onChange={(childrenDays) => update({ childrenDays })}
                   />
                 )}
+                <div className="flex items-start gap-2 pt-1">
+                  <Checkbox
+                    id="gros-appetit"
+                    checked={input.bigAppetite ?? false}
+                    onCheckedChange={(v) => update({ bigAppetite: v === true })}
+                    aria-describedby="gros-appetit-aide"
+                  />
+                  <div>
+                    <Label htmlFor="gros-appetit" className="font-medium">
+                      Gros appétit
+                    </Label>
+                    <p id="gros-appetit-aide" className="text-zen-ink text-xs">
+                      Plus de pâtes, riz, pommes de terre et légumes secs dans chaque assiette.
+                    </p>
+                  </div>
+                </div>
               </fieldset>
 
               {/* Repas */}
@@ -238,6 +255,7 @@ export function MenuGenerator({ intro, aside }: Props) {
               <Button type="submit" size="lg" className="w-full" disabled={pending || noMeal}>
                 {pending ? "Je calcule…" : "Voir mon menu"} <ArrowRight aria-hidden />
               </Button>
+              <PortionsNote className="text-center" />
             </form>
             {aside}
           </div>
