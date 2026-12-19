@@ -192,13 +192,15 @@ function impossible(
   };
 }
 
-function buildSuccess(
+export function buildSuccess(
   input: GeneratorInput,
-  plan: Plan,
+  plan: Pick<Plan, "recipes" | "totals">,
   groups: Slot[][],
   servingsPerMeal: number,
   slotServings: (slot: Slot) => number,
   byId: Map<string, Ingredient>,
+  /** Portions choisies à la main pour certains plats (sinon : la somme des repas couverts). */
+  dishServings?: (number | undefined)[],
 ): GeneratorSuccess {
   const days: DayMenu[] = DAY_LABELS.map((label, day) => ({
     day,
@@ -233,7 +235,7 @@ function buildSuccess(
       recipeId: r.id,
       recipeName: r.name,
       slots: groups[i],
-      servings: round2(groupServings(groups[i], slotServings)),
+      servings: round2(dishServings?.[i] ?? groupServings(groups[i], slotServings)),
     })),
     shoppingList,
     pantry,

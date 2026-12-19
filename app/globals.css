@@ -131,6 +131,18 @@
   animation: menu-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
+/* Cartes du résultat qui arrivent une à une (coupé si l'appareil demande moins d'animations). */
+@keyframes zen-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@utility animate-rise {
+  animation: zen-rise 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
 /* Impression (checklist) : on ne garde que le contenu de la page. */
 @media print {
   body > header,
