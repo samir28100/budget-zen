@@ -4,7 +4,9 @@ import { BUDGET_MAX, BUDGET_MIN, CHILD_PORTION } from "./constants";
 import { costPerServing } from "./cost";
 import { composeWeek, groupServings, groupSlots, weekSlots, type Plan } from "./compose";
 import { allowedRecipes } from "./filter";
-import { withBigAppetite } from "@/lib/nutrition";
+import { LEFTOVER_MAX_DAYS } from "@/lib/nutrition";
+import { householdRecipe } from "./profiles";
+import { pricedCatalog } from "./stores";
 import { buildShoppingList, round2 } from "./shopping-list";
 import type {
   Catalog,
@@ -21,35 +23,57 @@ export * from "./types";
 export { encodeInput, decodeInput } from "./code";
 export { randomSeed } from "./random";
 export { EXPRESS_MAX_MINUTES } from "./filter";
+export { profileCounts, profileSummary, PROFILE_LABELS, householdRecipe } from "./profiles";
+export { pricedCatalog, STORE_LABELS, SUPERMARKET_GAP } from "./stores";
 
 export { BUDGET_MIN, BUDGET_MAX, CHILD_PORTION } from "./constants";
 const CHEAPEST_SEED = 20261213;
 
 export const DAY_LABELS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
 
-export const inputSchema = z.object({
-  budget: z.number().int().min(BUDGET_MIN).max(BUDGET_MAX),
-  adults: z.number().int().min(1).max(6),
-  children: z.number().int().min(0).max(6),
-  meals: z
-    .object({ lunch: z.boolean(), dinner: z.boolean() })
-    .refine((m) => m.lunch || m.dinner, "Choisis au moins un repas"),
-  constraints: z.object({
-    vegetarian: z.boolean(),
-    porkFree: z.boolean(),
-    lactoseFree: z.boolean(),
-    noOven: z.boolean().optional(),
-  }),
-  mode: z.enum(["express", "batch"]),
-  bigAppetite: z.boolean().optional(),
-  childrenDays: z
-    .number()
-    .int()
-    .min(1, "Choisis au moins un jour avec les enfants")
-    .max(127)
-    .optional(),
-  seed: z.number().int().min(0).max(0xffffff),
-});
+export const inputSchema = z
+  .object({
+    budget: z.number().int().min(BUDGET_MIN).max(BUDGET_MAX),
+    adults: z.number().int().min(1).max(6),
+    children: z.number().int().min(0).max(6),
+    meals: z
+      .object({ lunch: z.boolean(), dinner: z.boolean() })
+      .refine((m) => m.lunch || m.dinner, "Choisis au moins un repas"),
+    constraints: z.object({
+      vegetarian: z.boolean(),
+      porkFree: z.boolean(),
+      lactoseFree: z.boolean(),
+      noOven: z.boolean().optional(),
+    }),
+    mode: z.enum(["express", "batch"]),
+    bigAppetite: z.boolean().optional(),
+    profiles: z
+      .object({ big: z.number().int().min(0).max(6), sport: z.number().int().min(0).max(6) })
+      .optional(),
+    store: z.enum(["discount", "supermarche"]).optional(),
+    smallFridge: z.boolean().optional(),
+    noFreezer: z.boolean().optional(),
+    fullWeek: z
+      .object({
+        breakfast: z.enum(["pain", "flocons", "cereales"]),
+        coffee: z.boolean(),
+        tea: z.boolean(),
+        juice: z.boolean(),
+        yogurtPot: z.boolean().optional(),
+      })
+      .optional(),
+    childrenDays: z
+      .number()
+      .int()
+      .min(1, "Choisis au moins un jour avec les enfants")
+      .max(127)
+      .optional(),
+    seed: z.number().int().min(0).max(0xffffff),
+  })
+  .refine(
+    (i) => !i.profiles || i.profiles.big + i.profiles.sport <= i.adults,
+    "Plus de profils que d'adultes",
+  );
 
 export const ALL_DAYS = 0b1111111;
 
@@ -76,7 +100,7 @@ export function servingsOnDay(input: GeneratorInput, day: number): number {
 /** Point d'entrée unique : compose une semaine sous le budget, ou explique pourquoi c'est impossible. */
 export function generateWeek(
   input: GeneratorInput,
-  catalog: Catalog = defaultCatalog,
+  baseCatalog: Catalog = defaultCatalog,
 ): GeneratorResult {
   const parsed = inputSchema.safeParse(input);
   if (!parsed.success) {
@@ -88,9 +112,12 @@ export function generateWeek(
     };
   }
 
+  // Prix du type de magasin choisi (discount par défaut, nos relevés).
+  const catalog = pricedCatalog(baseCatalog, input.store);
   const byId = new Map(catalog.ingredients.map((i) => [i.id, i]));
   const allowed = allowedRecipes(catalog, input);
-  const recipes = input.bigAppetite ? allowed.map(withBigAppetite) : allowed;
+  // Quantités adaptées aux profils des adultes (normal, gros appétit, sportif).
+  const recipes = allowed.map((r) => householdRecipe(r, input, byId));
   const slots = weekSlots(input.meals);
   const servingsPerMeal = servingsFor(input);
   const slotServings = (slot: Slot) => servingsOnDay(input, slot.day);
@@ -108,13 +135,25 @@ export function generateWeek(
   // Combien de repas couvre chaque plat cuisiné : 1 en express (puis 2 avec des restes si
   // le budget est serré), 2 ou 3 en batch cooking. Jamais plus de plats que de recettes.
   const minPerDish = Math.ceil(slots.length / recipes.length);
-  const base = input.mode === "batch" ? [slots.length >= 10 ? 3 : 2] : [1, 2];
+  // Petit frigo : jamais plus de 2 repas par session de cuisine.
+  const batchSize = input.smallFridge ? 2 : slots.length >= 10 ? 3 : 2;
+  const base = input.mode === "batch" ? [batchSize] : [1, 2];
   const perDishOptions = [...new Set(base.map((k) => Math.max(k, minPerDish)))];
 
-  const attempts = perDishOptions.map((perDish) => ({
-    perDish,
-    groups: groupSlots(slots, perDish),
-  }));
+  const attempts = perDishOptions
+    .map((perDish) => ({ perDish, groups: groupSlots(slots, perDish) }))
+    // Restes mangés dans les 3 jours (Santé publique France) : un plat cuisiné le jour J est
+    // mangé au plus tard le jour J + 2.
+    .filter(({ groups }) => groups.every((g) => g.at(-1)!.day - g[0].day < LEFTOVER_MAX_DAYS));
+  if (attempts.length === 0) {
+    return {
+      ok: false,
+      input,
+      reason: "not-enough-recipes",
+      explanation:
+        "Avec ces contraintes, il faudrait garder des restes plus de 3 jours au frigo. Essaie d'enlever une contrainte.",
+    };
+  }
 
   for (const { groups } of attempts) {
     const plan = composeWeek({
@@ -125,6 +164,7 @@ export function generateWeek(
       budget: input.budget,
       seed: input.seed,
       objective: "balanced",
+      smallFridge: input.smallFridge,
     });
     if (plan.totals.total <= input.budget && isValidPlan(plan)) {
       return buildSuccess(input, plan, groups, servingsPerMeal, slotServings, byId);
@@ -142,6 +182,7 @@ export function generateWeek(
       budget: input.budget,
       seed: CHEAPEST_SEED,
       objective: "cheapest",
+      smallFridge: input.smallFridge,
     });
     if (isValidPlan(plan) && (!cheapest || plan.totals.total < cheapest.plan.totals.total)) {
       cheapest = { plan, groups };
@@ -223,7 +264,11 @@ export function buildSuccess(
       });
     });
   });
-  const { groups: shoppingList, pantry } = buildShoppingList(plan.totals.needs, byId);
+  const { groups: shoppingList, pantry } = buildShoppingList(
+    plan.totals.needs,
+    byId,
+    plan.totals.secondTrip,
+  );
   const total = round2(plan.totals.total);
   return {
     ok: true,
@@ -239,6 +284,10 @@ export function buildSuccess(
     })),
     shoppingList,
     pantry,
+    needs: Object.fromEntries(plan.totals.needs),
+    ...(plan.totals.secondTrip
+      ? { secondTripNeeds: Object.fromEntries(plan.totals.secondTrip) }
+      : {}),
     total,
     groceriesTotal: round2(plan.totals.groceries),
     pantryTotal: round2(plan.totals.pantry),

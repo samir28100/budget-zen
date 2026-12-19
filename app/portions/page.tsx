@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/seo";
 import {
   BIG_APPETITE_FACTOR,
+  SPORT_PROTEIN_FACTOR,
   BONE_IN_POULTRY_PORTION_G,
   EGGS_PER_PORTION,
   LEGUMES_COOKED_PORTION_G,
@@ -105,10 +106,26 @@ export default function PortionsPage() {
         <section>
           <h2 className="text-2xl">Gros appétit</h2>
           <p className="mt-3">
-            Coche « Gros appétit » dans le générateur : les féculents et les légumes secs passent du
+            Choisis le profil « Gros appétit » (pour tout le foyer ou pour un seul adulte) : les féculents et les légumes secs passent du
             bas au haut de la fourchette officielle (de 200 à 250 g cuits, soit ×
             {fr(BIG_APPETITE_FACTOR)}), et le prix des courses est recalculé. Pour un appétit encore
             plus grand, ajoute simplement un adulte.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-2xl">Sportif</h2>
+          <p className="mt-3">
+            L&apos;Anses fixe la référence en protéines d&apos;un adulte à 0,83 g par kilo et par jour.
+            Pour un sportif entraîné (4 à 5 séances d&apos;au moins une heure par semaine), le besoin
+            monte à environ 1,1 g par kilo et par jour (rapport Afssa de 2007 sur les protéines,
+            résumé par le Cerin en 2011). Le profil « Sportif » multiplie donc les protéines de
+            chaque repas par 1,1 / 0,83, soit × {fr(SPORT_PROTEIN_FACTOR)}, avec les sources les
+            moins chères : lentilles, pois chiches, haricots, œufs, poulet, thon, ou un fromage
+            blanc nature en accompagnement. Pas de complément : la même source rappelle que
+            l&apos;essentiel des protéines doit venir de l&apos;alimentation. Pour un sportif de
+            loisir, le besoin ne diffère pas de celui de tout le monde : le profil « Normal »
+            suffit.
           </p>
         </section>
 

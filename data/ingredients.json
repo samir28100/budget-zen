@@ -851,6 +851,25 @@
     }
   },
   {
+    "id": "fromage-blanc",
+    "name": "Fromage blanc nature",
+    "aisle": "cremerie",
+    "unit": "g",
+    "pack": {
+      "size": 1000,
+      "label": "pot de 1 kg"
+    },
+    "price": 1.79,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": false
+    }
+  },
+  {
     "id": "pate-brisee",
     "name": "Pâte brisée",
     "aisle": "cremerie",

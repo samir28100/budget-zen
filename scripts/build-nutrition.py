@@ -68,6 +68,7 @@ MAPPING = {
     "mozzarella": ("19590", "laitage", None),
     "feta": ("12060", "laitage", None),
     "yaourt": ("19593", "laitage", None),
+    "fromage-blanc": ("19646", "laitage", None),
     "pate-brisee": ("23410", "feculent-pain", None),
     "pate-pizza": ("37001", "feculent-pain", None),
     "tortillas": ("7815", "feculent-pain", None),

@@ -1,0 +1,173 @@
+[
+  {
+    "id": "baguette",
+    "name": "Baguette",
+    "aisle": "boulangerie",
+    "unit": "g",
+    "pack": {
+      "size": 250,
+      "label": "baguette de 250 g"
+    },
+    "price": 0.45,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "confiture",
+    "name": "Confiture",
+    "aisle": "epicerie-sucree",
+    "unit": "g",
+    "pack": {
+      "size": 370,
+      "label": "pot de 370 g"
+    },
+    "price": 1.49,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "cereales",
+    "name": "Céréales du petit-déjeuner",
+    "aisle": "epicerie-sucree",
+    "unit": "g",
+    "pack": {
+      "size": 500,
+      "label": "paquet de 500 g"
+    },
+    "price": 1.59,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "cafe",
+    "name": "Café moulu",
+    "aisle": "boissons",
+    "unit": "g",
+    "pack": {
+      "size": 250,
+      "label": "paquet de 250 g"
+    },
+    "price": 2.99,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "the",
+    "name": "Thé",
+    "aisle": "boissons",
+    "unit": "piece",
+    "pack": {
+      "size": 25,
+      "label": "boîte de 25 sachets"
+    },
+    "price": 0.99,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "fromage-bloc",
+    "name": "Fromage en bloc (emmental, gouda…)",
+    "aisle": "cremerie",
+    "unit": "g",
+    "pack": {
+      "size": 250,
+      "label": "bloc de 250 g"
+    },
+    "price": 2.09,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": false
+    }
+  },
+  {
+    "id": "yaourt-gros-pot",
+    "name": "Yaourt nature en gros pot",
+    "aisle": "cremerie",
+    "unit": "g",
+    "pack": {
+      "size": 1000,
+      "label": "pot de 1 kg"
+    },
+    "price": 1.19,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": false
+    }
+  },
+  {
+    "id": "pommes",
+    "name": "Pommes",
+    "aisle": "fruits-legumes",
+    "unit": "g",
+    "pack": {
+      "size": 1500,
+      "label": "sachet de 1,5 kg"
+    },
+    "price": 2.49,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  },
+  {
+    "id": "jus-orange",
+    "name": "Jus d'orange",
+    "aisle": "boissons",
+    "unit": "ml",
+    "pack": {
+      "size": 1000,
+      "label": "brique de 1 L"
+    },
+    "price": 1.29,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    }
+  }
+]

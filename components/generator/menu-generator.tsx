@@ -3,11 +3,12 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowRight, Link2, RefreshCw } from "lucide-react";
+import { ArrowRight, Check, Link2, RefreshCw } from "lucide-react";
 import { BUDGET_MAX, BUDGET_MIN } from "@/lib/generator/constants";
 import { encodeInput } from "@/lib/generator/code";
 import { randomSeed } from "@/lib/generator/random";
-import type { GeneratorInput, GeneratorResult } from "@/lib/generator/types";
+import type { GeneratorInput, GeneratorResult, Profile } from "@/lib/generator/types";
+import { PROFILE_LABELS } from "@/lib/generator/profile-counts";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
@@ -20,6 +21,7 @@ import { Stepper } from "./stepper";
 import { PortionsNote } from "./portions-note";
 import { MenuEmailCard } from "./menu-email-card";
 import { countMenu } from "@/app/actions/count-menu";
+import { MoreOptions } from "./more-options";
 
 // L'algorithme, les données et l'affichage du résultat ne sont chargés qu'au premier usage :
 // la page d'accueil reste légère et rapide à afficher.
@@ -35,6 +37,20 @@ const DEFAULT_INPUT: GeneratorInput = {
   mode: "express",
   seed: 0,
 };
+
+const PROFILE_HELP: Record<Profile, string> = {
+  normal: "Portions adulte de référence",
+  big: "Plus de féculents et de légumes secs",
+  sport: "Protéines renforcées à chaque repas",
+};
+
+/** Profils adulte par adulte → nombre de « gros appétit » et de « sportifs ». */
+function countsOf(list: Profile[]) {
+  return {
+    big: list.filter((p) => p === "big").length,
+    sport: list.filter((p) => p === "sport").length,
+  };
+}
 
 const CONSTRAINTS = [
   { key: "vegetarian", label: "Végétarien" },
@@ -59,9 +75,28 @@ export function MenuGenerator({ intro, aside }: Props) {
   const [result, setResult] = useState<GeneratorResult | null>(null);
   const [pending, setPending] = useState(false);
   const [loadError, setLoadError] = useState(false);
+  const [profileList, setProfileList] = useState<Profile[]>(["normal", "normal"]);
+  const [perAdult, setPerAdult] = useState(false);
+  const [hygieneOpen, setHygieneOpen] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
 
   const update = (patch: Partial<GeneratorInput>) => setInput((prev) => ({ ...prev, ...patch }));
+
+  function setProfiles(list: Profile[]) {
+    setProfileList(list);
+    const c = countsOf(list);
+    update({ profiles: c.big || c.sport ? c : undefined, bigAppetite: undefined });
+  }
+  function setAdults(adults: number) {
+    const list = Array.from(
+      { length: adults },
+      (_, i) => profileList[i] ?? profileList[0] ?? "normal",
+    );
+    setProfileList(list);
+    const c = countsOf(list);
+    update({ adults, profiles: c.big || c.sport ? c : undefined });
+  }
+  const sameProfile = profileList.every((p) => p === profileList[0]);
   const noMeal = !input.meals.lunch && !input.meals.dinner;
 
   async function run(next: GeneratorInput) {
@@ -97,7 +132,19 @@ export function MenuGenerator({ intro, aside }: Props) {
     <>
       <section id="generateur" className="bg-zen-mint scroll-mt-16">
         <div className="container-zen grid gap-6 py-6 sm:gap-8 sm:py-12 lg:py-16 xl:grid-cols-[1fr_1.15fr] xl:gap-12">
-          <div className="xl:pt-6">{intro}</div>
+          <div className="xl:pt-6">
+            <ul aria-label="Le générateur en bref" className="mb-4 flex flex-wrap gap-2 sm:mb-6">
+              {["Gratuit.", "Rien à installer.", "Pas d'inscription."].map((t) => (
+                <li
+                  key={t}
+                  className="text-zen-green-dark inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-bold shadow-sm"
+                >
+                  <Check className="size-4" strokeWidth={3} aria-hidden /> {t}
+                </li>
+              ))}
+            </ul>
+            {intro}
+          </div>
           <div>
             <form
               onSubmit={onSubmit}
@@ -142,7 +189,7 @@ export function MenuGenerator({ intro, aside }: Props) {
                   value={input.adults}
                   min={1}
                   max={6}
-                  onChange={(adults) => update({ adults })}
+                  onChange={setAdults}
                 />
                 <Stepper
                   id="enfants"
@@ -158,22 +205,67 @@ export function MenuGenerator({ intro, aside }: Props) {
                     onChange={(childrenDays) => update({ childrenDays })}
                   />
                 )}
-                <div className="flex items-start gap-2 pt-1">
-                  <Checkbox
-                    id="gros-appetit"
-                    checked={input.bigAppetite ?? false}
-                    onCheckedChange={(v) => update({ bigAppetite: v === true })}
-                    aria-describedby="gros-appetit-aide"
-                  />
-                  <div>
-                    <Label htmlFor="gros-appetit" className="font-medium">
-                      Gros appétit
-                    </Label>
-                    <p id="gros-appetit-aide" className="text-zen-ink text-xs">
-                      Plus de pâtes, riz, pommes de terre et légumes secs dans chaque assiette.
-                    </p>
+              </fieldset>
+
+              {/* Profils */}
+              <fieldset>
+                <legend className="text-zen-green-dark mb-3 text-sm font-bold">
+                  {input.adults > 1 && perAdult ? "Profil de chaque adulte" : "Profil"}
+                </legend>
+                {!(input.adults > 1 && perAdult) ? (
+                  <RadioGroup
+                    value={sameProfile ? profileList[0] : ""}
+                    onValueChange={(p) => setProfiles(profileList.map(() => p as Profile))}
+                    className="grid-cols-3"
+                    aria-label="Profil"
+                  >
+                    {(["normal", "big", "sport"] as const).map((p) => (
+                      <RadioTile
+                        key={p}
+                        value={p}
+                        className="flex-col gap-0.5 px-2 py-3 text-center"
+                      >
+                        <span>{PROFILE_LABELS[p]}</span>
+                        <span className="text-zen-ink text-xs leading-tight font-normal">
+                          {PROFILE_HELP[p]}
+                        </span>
+                      </RadioTile>
+                    ))}
+                  </RadioGroup>
+                ) : (
+                  <div className="space-y-2">
+                    {profileList.map((value, i) => (
+                      <div key={i} className="flex items-center gap-3">
+                        <span className="w-20 shrink-0 text-sm font-semibold">Adulte {i + 1}</span>
+                        <RadioGroup
+                          value={value}
+                          onValueChange={(p) =>
+                            setProfiles(profileList.map((x, j) => (j === i ? (p as Profile) : x)))
+                          }
+                          className="flex-1 grid-cols-3"
+                          aria-label={`Profil de l'adulte ${i + 1}`}
+                        >
+                          {(["normal", "big", "sport"] as const).map((p) => (
+                            <RadioTile key={p} value={p} className="min-h-10 px-1 py-1.5 text-xs">
+                              {PROFILE_LABELS[p]}
+                            </RadioTile>
+                          ))}
+                        </RadioGroup>
+                      </div>
+                    ))}
                   </div>
-                </div>
+                )}
+                {input.adults > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setPerAdult(!perAdult)}
+                    className="text-zen-green-dark mt-2 min-h-9 text-sm font-semibold underline underline-offset-3"
+                  >
+                    {perAdult
+                      ? "Même profil pour tout le monde"
+                      : "Régler adulte par adulte (ex. 1 sportif + 1 normal)"}
+                  </button>
+                )}
               </fieldset>
 
               {/* Repas */}
@@ -247,6 +339,13 @@ export function MenuGenerator({ intro, aside }: Props) {
                 </RadioGroup>
               </fieldset>
 
+              <MoreOptions
+                input={input}
+                update={update}
+                hygiene={hygieneOpen}
+                onHygieneChange={setHygieneOpen}
+              />
+
               {loadError && (
                 <p role="alert" className="text-destructive text-sm font-semibold">
                   Le générateur n'a pas pu se charger. Recharge la page et réessaie.
@@ -275,7 +374,8 @@ export function MenuGenerator({ intro, aside }: Props) {
                 key={`${encodeInput(result.input)}`}
                 result={result}
                 animate
-                actions={
+                hygieneOpen={hygieneOpen}
+                actions={(code) => (
                   <>
                     <Button
                       variant="outline"
@@ -289,12 +389,12 @@ export function MenuGenerator({ intro, aside }: Props) {
                       variant="outline"
                       className="border-white/40 bg-transparent text-white hover:bg-white/10"
                     >
-                      <Link href={`/menu/${encodeInput(result.input)}`}>
+                      <Link href={`/menu/${code}`}>
                         <Link2 aria-hidden /> Lien de ce menu
                       </Link>
                     </Button>
                   </>
-                }
+                )}
                 footer={<MenuEmailCard code={encodeInput(result.input)} />}
               />
             ) : (

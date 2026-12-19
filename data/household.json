@@ -1,0 +1,212 @@
+[
+  {
+    "id": "dentifrice",
+    "name": "Dentifrice",
+    "aisle": "droguerie-hygiene",
+    "unit": "piece",
+    "pack": {
+      "size": 1,
+      "label": "tube de 75 ml"
+    },
+    "price": 0.99,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    },
+    "weeksForOnePerson": 6,
+    "kind": "hygiene"
+  },
+  {
+    "id": "gel-douche",
+    "name": "Gel douche",
+    "aisle": "droguerie-hygiene",
+    "unit": "piece",
+    "pack": {
+      "size": 1,
+      "label": "flacon de 250 ml"
+    },
+    "price": 1.19,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    },
+    "weeksForOnePerson": 4,
+    "kind": "hygiene"
+  },
+  {
+    "id": "shampoing",
+    "name": "Shampoing",
+    "aisle": "droguerie-hygiene",
+    "unit": "piece",
+    "pack": {
+      "size": 1,
+      "label": "flacon de 250 ml"
+    },
+    "price": 1.29,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    },
+    "weeksForOnePerson": 6,
+    "kind": "hygiene"
+  },
+  {
+    "id": "deodorant",
+    "name": "Déodorant",
+    "aisle": "droguerie-hygiene",
+    "unit": "piece",
+    "pack": {
+      "size": 1,
+      "label": "flacon de 200 ml"
+    },
+    "price": 1.69,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    },
+    "weeksForOnePerson": 6,
+    "kind": "hygiene"
+  },
+  {
+    "id": "papier-toilette",
+    "name": "Papier toilette",
+    "aisle": "droguerie-hygiene",
+    "unit": "piece",
+    "pack": {
+      "size": 1,
+      "label": "paquet de 12 rouleaux"
+    },
+    "price": 3.49,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    },
+    "weeksForOnePerson": 6,
+    "kind": "hygiene"
+  },
+  {
+    "id": "lessive",
+    "name": "Lessive liquide",
+    "aisle": "droguerie-hygiene",
+    "unit": "piece",
+    "pack": {
+      "size": 1,
+      "label": "bidon de 1,5 L (environ 30 lavages)"
+    },
+    "price": 4.49,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    },
+    "weeksForOnePerson": 15,
+    "kind": "menage"
+  },
+  {
+    "id": "liquide-vaisselle",
+    "name": "Liquide vaisselle",
+    "aisle": "droguerie-hygiene",
+    "unit": "piece",
+    "pack": {
+      "size": 1,
+      "label": "flacon de 500 ml"
+    },
+    "price": 0.89,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    },
+    "weeksForOnePerson": 8,
+    "kind": "menage"
+  },
+  {
+    "id": "produit-menager",
+    "name": "Produit ménager multi-usage",
+    "aisle": "droguerie-hygiene",
+    "unit": "piece",
+    "pack": {
+      "size": 1,
+      "label": "flacon de 1 L"
+    },
+    "price": 1.29,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    },
+    "weeksForOnePerson": 10,
+    "kind": "menage"
+  },
+  {
+    "id": "eponges",
+    "name": "Éponges",
+    "aisle": "droguerie-hygiene",
+    "unit": "piece",
+    "pack": {
+      "size": 1,
+      "label": "lot de 6"
+    },
+    "price": 0.99,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    },
+    "weeksForOnePerson": 8,
+    "kind": "menage"
+  },
+  {
+    "id": "sacs-poubelle",
+    "name": "Sacs poubelle",
+    "aisle": "droguerie-hygiene",
+    "unit": "piece",
+    "pack": {
+      "size": 1,
+      "label": "rouleau de 25 sacs de 30 L"
+    },
+    "price": 1.49,
+    "estimated": true,
+    "priceDate": "2026-12",
+    "store": "Enseigne discount (estimation)",
+    "diet": {
+      "vegetarian": true,
+      "porkFree": true,
+      "lactoseFree": true
+    },
+    "weeksForOnePerson": 12,
+    "kind": "menage"
+  }
+]

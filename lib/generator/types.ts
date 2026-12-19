@@ -7,6 +7,8 @@ export const AISLES = [
   "epicerie-salee",
   "epicerie-sucree",
   "condiments-epices",
+  "boissons",
+  "droguerie-hygiene",
 ] as const;
 export type Aisle = (typeof AISLES)[number];
 
@@ -19,6 +21,8 @@ export const AISLE_LABELS: Record<Aisle, string> = {
   "epicerie-salee": "Épicerie salée",
   "epicerie-sucree": "Épicerie sucrée",
   "condiments-epices": "Épices et condiments",
+  boissons: "Café, thé et boissons",
+  "droguerie-hygiene": "Hygiène et ménage",
 };
 
 export type Unit = "g" | "ml" | "piece";
@@ -89,8 +93,21 @@ export interface GeneratorInput {
     noOven?: boolean;
   };
   mode: CookingMode;
-  /** Gros appétit : féculents et légumes secs ×1,25 (haut de la fourchette des repères). */
+  /**
+   * Ancien réglage « gros appétit » pour tous les adultes (féculents et légumes secs ×1,25).
+   * Gardé pour les anciens liens ; équivaut à `profiles: { big: adults, sport: 0 }`.
+   */
   bigAppetite?: boolean;
+  /** Profil de chaque adulte : combien ont un gros appétit, combien sont sportifs (le reste : normal). */
+  profiles?: { big: number; sport: number };
+  /** Type de magasin : les prix relevés sont ceux d'une enseigne discount. */
+  store?: StoreType;
+  /** Petit frigo : sessions de 2 repas, courses en 2 fois, moins de frais à stocker. */
+  smallFridge?: boolean;
+  /** Pas de congélateur : aucun surgelé ni plat à congeler. */
+  noFreezer?: boolean;
+  /** Semaine complète : petits-déjeuners, pain, laitages, goûters, boissons (hors repas). */
+  fullWeek?: FullWeekOptions;
   /**
    * Garde alternée : jours où les enfants sont là, en masque de bits (bit 0 = lundi … bit 6 =
    * dimanche). 127 ou absent = toute la semaine.
@@ -98,6 +115,20 @@ export interface GeneratorInput {
   childrenDays?: number;
   /** Graine : même graine et mêmes paramètres = même semaine. */
   seed: number;
+}
+
+export type StoreType = "discount" | "supermarche";
+export type Profile = "normal" | "big" | "sport";
+export type BreakfastType = "pain" | "flocons" | "cereales";
+
+export interface FullWeekOptions {
+  breakfast: BreakfastType;
+  coffee: boolean;
+  tea: boolean;
+  /** Jus de fruits (boisson hors eau du robinet). */
+  juice: boolean;
+  /** Yaourt nature en gros pot de 1 kg plutôt qu'en pack de 4. */
+  yogurtPot?: boolean;
 }
 
 export interface Slot {
@@ -138,6 +169,8 @@ export interface ShoppingLine {
   /** Coût compté dans le total : paquets entiers, ou prorata pour le fond de placard. */
   cost: number;
   pantry: boolean;
+  /** Petit frigo : 0 = courses du début de semaine, 1 = courses du milieu de semaine. */
+  trip?: 0 | 1;
 }
 
 export interface ShoppingGroup {
@@ -166,6 +199,10 @@ export interface GeneratorSuccess {
   dishes: CookedDish[];
   shoppingList: ShoppingGroup[];
   pantry: ShoppingLine[];
+  /** Quantités exactes de la semaine, par ingrédient (objets simples : transmis au navigateur). */
+  needs: Record<string, number>;
+  /** Petit frigo : part des besoins achetée en milieu de semaine. */
+  secondTripNeeds?: Record<string, number>;
   /** Courses (paquets entiers) + fond de placard au prorata. */
   total: number;
   groceriesTotal: number;

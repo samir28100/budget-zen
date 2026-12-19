@@ -3,9 +3,13 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ImageDown, Minus, Plus, Recycle, Shuffle, ShoppingCart } from "lucide-react";
-import type { Family, GeneratorSuccess } from "@/lib/generator/types";
-import { withBigAppetite } from "@/lib/nutrition";
+import type { Family, FullWeekOptions, GeneratorSuccess } from "@/lib/generator/types";
 import { catalog } from "@/lib/generator/data";
+import { householdRecipe } from "@/lib/generator/profiles";
+import { profileCounts, profileSummary } from "@/lib/generator/profile-counts";
+import { pricedCatalog, SUPERMARKET_GAP } from "@/lib/generator/stores";
+import { coverage, weekView } from "@/lib/generator/week-extras";
+import { useStoredList } from "@/lib/local-store";
 import { encodeInput } from "@/lib/generator/code";
 import {
   dishIndexForDay,
@@ -23,16 +27,21 @@ import { Button } from "@/components/ui/button";
 import { PriceDisclaimer } from "@/components/marketing/price-disclaimer";
 import { DISH_COLORS, Plate } from "./plate";
 import { ShoppingChecklist } from "./shopping-checklist";
+import { WeekExtrasPanel } from "./week-extras-panel";
+import { RestOfMonthCard } from "./rest-of-month-card";
 
 const recipes = new Map(catalog.recipes.map((r) => [r.id, r]));
 const ingredients = new Map(catalog.ingredients.map((i) => [i.id, i]));
+const OWNED_KEY = "tlm-deja";
 const DAY_NAMES = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
 const DAY_LABELS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
 
 interface Props {
   result: GeneratorSuccess;
-  /** Boutons d'action affichés dans le récap (autre semaine, lien, PDF…). */
-  actions?: ReactNode;
+  /** Boutons d'action affichés dans le récap (autre semaine, lien, PDF…), selon le code du menu. */
+  actions?: ReactNode | ((code: string) => ReactNode);
+  /** Ouvre d'emblée le bloc « À racheter quand c'est fini » (option du formulaire). */
+  hygieneOpen?: boolean;
   /** Bloc affiché tout en bas, sous la liste de courses (inscription). */
   footer?: ReactNode;
   headingLevel?: "h1" | "h2";
@@ -84,6 +93,7 @@ export function WeekResult({
   footer,
   headingLevel = "h2",
   animate = false,
+  hygieneOpen = false,
 }: Props) {
   const Heading = headingLevel;
   const Sub = headingLevel === "h1" ? "h2" : "h3";
@@ -105,12 +115,50 @@ export function WeekResult({
     return same ? base : rebuildWeek(base, edits);
   }, [base, edits]);
 
-  const { input } = result;
+  const [fullWeek, setFullWeek] = useState<FullWeekOptions | undefined>(base.input.fullWeek);
+  const [hygiene, setHygiene] = useStoredList(`tlm-hygiene:${encodeInput(base.input)}`);
+  const [owned, setOwned] = useStoredList(OWNED_KEY);
+  const ownedKey = owned.join(",");
+  const hygieneKey = hygiene.join(",");
+  const view = useMemo(
+    () =>
+      weekView(result, {
+        fullWeek,
+        hygiene: hygieneKey ? hygieneKey.split(",") : [],
+        owned: ownedKey ? ownedKey.split(",") : [],
+      }),
+    [result, fullWeek, hygieneKey, ownedKey],
+  );
+  function setOwnedOne(id: string, on: boolean) {
+    setOwned(on ? [...owned, id] : owned.filter((x) => x !== id));
+  }
+
+  // Le menu tel qu'il est affiché (avec la semaine complète choisie ici) : lien, cases cochées.
+  const input = useMemo(
+    () => ({ ...result.input, ...(fullWeek ? { fullWeek } : { fullWeek: undefined }) }),
+    [result.input, fullWeek],
+  );
+  const code = encodeInput(input);
+  const pricedById = useMemo(
+    () => new Map(pricedCatalog(catalog, input.store).ingredients.map((i) => [i.id, i])),
+    [input.store],
+  );
+  const profiles = profileCounts(input);
+  const covered = coverage(
+    input,
+    result.days.reduce((n, d) => n + d.meals.length, 0),
+    {
+      fullWeek,
+      hygiene: view.hygiene.length > 0,
+    },
+  );
   const portions = result.dishes.reduce((s, d) => s + d.servings, 0);
   const mealCount = result.days.reduce((n, d) => n + d.meals.length, 0);
-  const shownTotal = useCountUp(result.total, animate);
-  const perPortion = portions > 0 ? result.total / portions : 0;
-  const platePerPortion = portions > 0 ? (result.total - result.leftoverValue) / portions : 0;
+  const shownTotal = useCountUp(view.total, animate);
+  const perPortion = portions > 0 ? view.mealsTotal / portions : 0;
+  const platePerPortion =
+    portions > 0 ? Math.max(0, view.mealsTotal - result.leftoverValue) / portions : 0;
+  const remaining = input.budget - view.total;
   const perLabel = input.children > 0 ? "par part et par repas" : "par personne et par repas";
   const mealsLabel =
     input.meals.lunch && input.meals.dinner
@@ -121,7 +169,8 @@ export function WeekResult({
 
   const dishes = result.dishes.map((d, i) => {
     const catalogRecipe = recipes.get(d.recipeId)!;
-    const r = input.bigAppetite ? withBigAppetite(catalogRecipe) : catalogRecipe;
+    // Quantités adaptées aux profils du foyer (gros appétit, sportif), comme dans le générateur.
+    const r = householdRecipe(catalogRecipe, input, pricedById);
     const first = d.slots[0];
     const meal = result.days[first.day].meals.find((m) => m.slot.meal === first.meal)!;
     return {
@@ -138,24 +187,39 @@ export function WeekResult({
   });
   const minutes = dishes.reduce((s, d) => s + d.recipe.minutes, 0);
   const current = dishes[Math.min(selected, dishes.length - 1)];
-  const storageKey = encodeInput(input);
+  const storageKey = encodeInput(result.input);
 
-  // Barre « Où vont tes X € » : chaque plat (au prorata), les paquets entamés, ce qui reste.
+  // Barre « Où vont tes X € » : chaque plat (au prorata), les paquets entamés, le reste de la
+  // semaine, l'hygiène, ce qui reste. « J'ai déjà » baisse les plats au prorata.
+  const mealsShare = result.total > 0 ? Math.min(1, view.mealsTotal / result.total) : 1;
   const bar = [
     ...dishes.map((d) => ({
       label: d.recipe.name,
       short: shortName(d.recipe.name),
-      amount: d.cost,
+      amount: d.cost * mealsShare,
       color: d.color.accent,
     })),
     {
       label: "Paquets entamés",
       short: "Paquets entamés",
-      amount: result.leftoverValue,
+      amount: result.leftoverValue * mealsShare,
       color: "rgb(255 255 255 / .22)",
     },
-    { label: "Gardés", short: "Gardés", amount: Math.max(0, result.remaining), color: "#f2b705" },
+    {
+      label: "Petits-déjeuners, pain, laitages, goûters, boissons",
+      short: "Reste de la semaine",
+      amount: view.extrasTotal,
+      color: "#9ad1b8",
+    },
+    {
+      label: "Hygiène et ménage",
+      short: "Hygiène, ménage",
+      amount: view.hygieneTotal,
+      color: "#c9b8e8",
+    },
+    { label: "Gardés", short: "Gardés", amount: Math.max(0, remaining), color: "#f2b705" },
   ].filter((b) => b.amount > 0.005);
+  const barScale = Math.max(input.budget, view.total);
 
   // Jours de fête de la semaine.
   const fetes = (dates ?? [])
@@ -254,10 +318,67 @@ export function WeekResult({
               </span>
             </Heading>
             <p className="mt-3 text-[15px] text-white/90">
-              Pour {formatPeople(input.adults, input.children)}, {mealsLabel},{" "}
-              {input.mode === "batch" ? "en batch cooking" : "en mode express"}.
+              {formatPeople(input.adults, input.children)} · {profileSummary(input)}, {mealsLabel},{" "}
+              {input.mode === "batch" ? "en batch cooking" : "en mode express"}
+              {input.smallFridge ? " · petit frigo" : ""}
+              {input.noFreezer ? ", sans congélateur" : ""}.
             </p>
-            <p className="mt-1 text-sm text-white/75">Prix moyens estimés en enseigne discount.</p>
+            <p className="mt-2 rounded-xl bg-white/10 px-3 py-2 text-sm leading-relaxed text-white/95">
+              <span aria-hidden>✅ </span>
+              <span className="font-bold">Compris :</span> {covered.included.join(", ")}
+              {covered.excluded.length > 0 && (
+                <>
+                  {" "}
+                  · <span aria-hidden>❌ </span>
+                  <span className="font-bold">Non compris :</span> {covered.excluded.join(", ")} —{" "}
+                  <a href="#semaine-complete" className="underline underline-offset-2">
+                    ajoute-les ci-dessous
+                  </a>
+                </>
+              )}
+            </p>
+            {view.overBudget > 0 && (
+              <div
+                role="status"
+                className="mt-3 rounded-xl bg-[#fff4d6] p-3 text-[15px] text-[#1f2937]"
+              >
+                <p className="font-bold">
+                  {formatEuros(view.total)}, soit {formatEuros(view.overBudget)} de plus que ton
+                  budget.
+                </p>
+                {view.alternatives.length > 0 && (
+                  <>
+                    <p className="mt-1 text-sm">Pour te rapprocher de ton budget :</p>
+                    <ul className="mt-1 space-y-1">
+                      {view.alternatives.map((a) => (
+                        <li
+                          key={a.label}
+                          className="flex items-center justify-between gap-3 text-sm"
+                        >
+                          <span className="min-w-0 flex-1">
+                            {a.label} <span className="font-bold">(−{formatEuros(a.saving)})</span>
+                          </span>
+                          <button
+                            type="button"
+                            className="min-h-9 shrink-0 rounded-full border border-[#1f2937]/30 px-3 font-semibold hover:bg-white"
+                            onClick={() => fullWeek && setFullWeek({ ...fullWeek, ...a.apply })}
+                          >
+                            Choisir
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </div>
+            )}
+            <p className="mt-2 text-sm text-white/75">
+              {input.store === "supermarche"
+                ? `Prix moyens estimés en supermarché classique (environ +${(SUPERMARKET_GAP * 100).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} % par rapport au discount, un ordre de grandeur).`
+                : "Prix moyens estimés en enseigne discount."}
+              {view.ownedSaving > 0 &&
+                ` « J'ai déjà » : ${formatEuros(view.ownedSaving)} en moins.`}
+            </p>
           </div>
           <div className="grid content-start gap-3">
             <div className="rounded-3xl bg-[#f2b705] p-5 text-[#1f2937] sm:p-6">
@@ -284,7 +405,7 @@ export function WeekResult({
                 <p className="text-sm text-white/85">en cuisine, en tout</p>
               </div>
               <div className="rounded-2xl bg-white/10 p-4">
-                <p className="text-2xl font-bold">{formatEuros(Math.max(0, result.remaining))}</p>
+                <p className="text-2xl font-bold">{formatEuros(Math.max(0, remaining))}</p>
                 <p className="text-sm text-white/85">gardés sur {formatEuros(input.budget, 0)}</p>
               </div>
             </div>
@@ -301,7 +422,7 @@ export function WeekResult({
             <ImageDown aria-hidden />{" "}
             {imageState === "working" ? "Préparation de l'image…" : "Enregistrer en image"}
           </Button>
-          {actions}
+          {typeof actions === "function" ? actions(code) : actions}
         </div>
         {imageState === "error" && (
           <p role="alert" className="relative mt-2 text-sm font-semibold text-white">
@@ -314,7 +435,7 @@ export function WeekResult({
             <Sub className="text-base text-white sm:text-lg" style={{ fontFamily: "inherit" }}>
               Où vont tes {formatEuros(input.budget, 0)}
             </Sub>
-            <span className="text-sm text-white/85">total {formatEuros(result.total)}</span>
+            <span className="text-sm text-white/85">total {formatEuros(view.total)}</span>
           </div>
           {/* Ordinateur : grands segments légendés. Mobile : barre simple. Légende en liste partout. */}
           <div className="hidden h-[4.5rem] gap-[3px] overflow-hidden rounded-2xl sm:flex">
@@ -324,12 +445,12 @@ export function WeekResult({
                 title={`${b.label} : ${formatEuros(b.amount)}`}
                 className="flex min-w-0 flex-col justify-center px-3"
                 style={{
-                  width: `${(b.amount / input.budget) * 100}%`,
+                  width: `${(b.amount / barScale) * 100}%`,
                   background: b.color,
                   color: b.label === "Paquets entamés" ? "#fff" : "#1f2937",
                 }}
               >
-                {b.amount / input.budget >= 0.12 && (
+                {b.amount / barScale >= 0.12 && (
                   <>
                     <span className="truncate text-[15px] font-bold">{b.short}</span>
                     <span className="truncate text-sm font-semibold">{formatEuros(b.amount)}</span>
@@ -342,7 +463,7 @@ export function WeekResult({
             {bar.map((b) => (
               <div
                 key={b.label}
-                style={{ width: `${(b.amount / input.budget) * 100}%`, background: b.color }}
+                style={{ width: `${(b.amount / barScale) * 100}%`, background: b.color }}
               />
             ))}
           </div>
@@ -375,7 +496,9 @@ export function WeekResult({
           </Sub>
           <p className="text-zen-ink text-[15px]">
             {input.mode === "batch"
-              ? "Tu cuisines une fois, tu manges deux ou trois fois."
+              ? input.smallFridge
+                ? "Petit frigo : tu cuisines une fois, tu manges deux fois, et les restes sont mangés dans les 3 jours."
+                : "Tu cuisines une fois, tu manges deux ou trois fois."
               : "Des plats rapides, prêts en 20 minutes maximum."}
           </p>
         </div>
@@ -493,6 +616,14 @@ export function WeekResult({
               </Button>
             </span>
           </div>
+          {profiles.sport > 0 && (
+            <p className="text-zen-ink mt-3 text-sm">
+              Profil sportif : protéines renforcées
+              {current.recipe.ingredients.some((l) => l.id === "fromage-blanc")
+                ? ", avec du fromage blanc nature en accompagnement ou en dessert."
+                : " (plus de légumes secs, d'œufs, de poulet ou de thon)."}
+            </p>
+          )}
           <Sub2 className="mt-5 text-base">Ingrédients</Sub2>
           <ul className="mt-2">
             {current.recipe.ingredients.map((l) => {
@@ -638,7 +769,19 @@ export function WeekResult({
         )}
       </section>
 
-      {/* 5. La liste de courses */}
+      {/* 5. Semaine complète, hygiène et ménage */}
+      <WeekExtrasPanel
+        input={input}
+        view={view}
+        fullWeek={fullWeek}
+        onFullWeekChange={setFullWeek}
+        hygiene={hygiene}
+        onHygieneChange={setHygiene}
+        hygieneOpen={hygieneOpen}
+        headingLevel={Sub2 === "h3" ? "h3" : "h4"}
+      />
+
+      {/* 6. La liste de courses */}
       <section id="liste-courses" aria-labelledby="liste-courses-titre" className="scroll-mt-24">
         <Sub id="liste-courses-titre" className="text-[1.65rem] sm:text-4xl">
           Ta liste de courses pour la semaine
@@ -648,13 +791,24 @@ export function WeekResult({
           compte des paquets entiers comme en magasin, et tes cases restent cochées si tu recharges
           la page.
         </p>
+        {view.twoTrips && (
+          <p className="text-zen-ink mb-4 text-[15px]">
+            {view.shoppingList.some((g) => g.lines.some((l) => l.trip === 1))
+              ? "Petit frigo : les courses se font en 2 fois, pour ne pas stocker trop de frais. On compte des paquets entiers à chaque fois."
+              : "Petit frigo : cette semaine, les produits frais fragiles sont mangés en début de semaine. Un seul passage suffit."}
+          </p>
+        )}
         <ShoppingChecklist
-          result={result}
+          result={view}
           storageKey={storageKey}
           headingLevel={Sub2 === "h3" ? "h3" : "h4"}
+          owned={view.owned}
+          onOwnedChange={setOwnedOne}
         />
         <PriceDisclaimer className="mt-4" />
       </section>
+
+      <RestOfMonthCard />
 
       {footer}
     </div>

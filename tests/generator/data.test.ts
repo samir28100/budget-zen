@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { catalog } from "@/lib/generator/data";
-import { catalogSchema } from "@/lib/generator/schema";
+import { catalogSchema, ingredientSchema } from "@/lib/generator/schema";
+import { extraIngredients, householdItems } from "@/lib/generator/week-extras";
 import { recipeDiet } from "@/lib/generator/filter";
 
 const byId = new Map(catalog.ingredients.map((i) => [i.id, i]));
@@ -21,10 +22,23 @@ describe("données du générateur", () => {
     for (const i of catalog.ingredients) expect(typeof i.estimated).toBe("boolean");
   });
 
-  it("chaque ingrédient sert dans au moins une recette", () => {
-    const used = new Set(catalog.recipes.flatMap((r) => r.ingredients.map((l) => l.id)));
+  it("chaque ingrédient sert dans au moins une recette (ou au profil « Sportif »)", () => {
+    // Le fromage blanc n'est ajouté que par le profil « Sportif » (voir lib/nutrition).
+    const used = new Set([
+      "fromage-blanc",
+      ...catalog.recipes.flatMap((r) => r.ingredients.map((l) => l.id)),
+    ]);
     const unused = catalog.ingredients.filter((i) => !used.has(i.id)).map((i) => i.id);
     expect(unused).toEqual([]);
+  });
+
+  it("les ajouts « semaine complète » et l'hygiène ont des données valides et des prix estimés", () => {
+    for (const i of [...extraIngredients, ...householdItems]) {
+      expect(ingredientSchema.safeParse(i).success, i.id).toBe(true);
+      expect(i.estimated, i.id).toBe(true);
+      expect(byId.has(i.id), `${i.id} en double avec le catalogue`).toBe(false);
+    }
+    for (const h of householdItems) expect(h.weeksForOnePerson).toBeGreaterThan(0);
   });
 
   it("une recette avec du lardon n'est ni végétarienne ni sans porc", () => {

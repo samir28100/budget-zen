@@ -2,6 +2,8 @@ import nutritionJson from "@/data/nutrition.json";
 import type { Ingredient, Recipe } from "@/lib/generator/types";
 import {
   BIG_APPETITE_FACTOR,
+  CHEAP_PROTEIN_IDS,
+  SPORT_PROTEIN_FACTOR,
   BONE_IN_POULTRY_PORTION_G,
   EGGS_PER_PORTION,
   LEGUMES_COOKED_PORTION_G,
@@ -156,5 +158,78 @@ export function withBigAppetite(recipe: Recipe): Recipe {
         ? { ...line, qtyPerServing: line.qtyPerServing * BIG_APPETITE_FACTOR }
         : line,
     ),
+  };
+}
+
+/** Portions de référence de protéines apportées par une ligne de recette (0 si ce n'en est pas). */
+export function proteinPortionsOf(
+  line: { id: string; qtyPerServing: number },
+  byId: Map<string, Ingredient>,
+): number {
+  const ingredient = byId.get(line.id);
+  const entry = nutrition.ingredients[line.id];
+  if (!ingredient || !entry) return 0;
+  if (entry.group === "oeuf") return line.qtyPerServing / EGGS_PER_PORTION;
+  const grams = gramsOf(ingredient, entry, line.qtyPerServing);
+  if (grams === null) return 0;
+  switch (entry.group) {
+    case "vpo":
+      return grams / MEAT_FISH_PORTION_G;
+    case "vpo-os":
+      return grams / BONE_IN_POULTRY_PORTION_G;
+    case "legumineuse":
+      return (grams * (entry.cookedYield ?? 1)) / LEGUMES_COOKED_PORTION_G;
+    case "laitage":
+      return entry.per100g
+        ? (grams * entry.per100g.protein) / 100 / nutrition.referenceFish.protein
+        : 0;
+    default:
+      return 0;
+  }
+}
+
+const CHEAP = new Set(CHEAP_PROTEIN_IDS);
+
+/**
+ * Recette « Sportif » : les protéines de la portion sont multipliées par SPORT_PROTEIN_FACTOR
+ * (1,1 / 0,83 g/kg/j, voir references.ts). Le supplément vient des sources les moins chères :
+ * - si la recette en contient (lentilles, pois chiches, œufs, poulet, thon…) et qu'elles font au
+ *   moins la moitié de ses protéines, ce sont elles qu'on augmente ;
+ * - sinon, on ajoute du fromage blanc nature (des œufs si la semaine est sans lactose).
+ * Le reste de l'assiette ne bouge pas.
+ */
+export function withSport(
+  recipe: Recipe,
+  byId: Map<string, Ingredient>,
+  options: { lactoseFree?: boolean } = {},
+): Recipe {
+  const total = recipe.ingredients.reduce((s, l) => s + proteinPortionsOf(l, byId), 0);
+  const cheap = recipe.ingredients
+    .filter((l) => CHEAP.has(l.id))
+    .reduce((s, l) => s + proteinPortionsOf(l, byId), 0);
+  const extra = (SPORT_PROTEIN_FACTOR - 1) * total;
+  if (extra <= 0) return recipe;
+  if (cheap >= total / 2 && cheap > 0) {
+    const k = 1 + extra / cheap;
+    return {
+      ...recipe,
+      ingredients: recipe.ingredients.map((l) =>
+        CHEAP.has(l.id) ? { ...l, qtyPerServing: l.qtyPerServing * k } : l,
+      ),
+    };
+  }
+  const sideId = options.lactoseFree ? "oeufs" : "fromage-blanc";
+  const side = byId.get(sideId);
+  if (!side) return recipe;
+  const perUnit = proteinPortionsOf({ id: sideId, qtyPerServing: 1 }, byId);
+  const qty = extra / perUnit;
+  const existing = recipe.ingredients.find((l) => l.id === sideId);
+  return {
+    ...recipe,
+    ingredients: existing
+      ? recipe.ingredients.map((l) =>
+          l.id === sideId ? { ...l, qtyPerServing: l.qtyPerServing + qty } : l,
+        )
+      : [...recipe.ingredients, { id: sideId, qtyPerServing: qty }],
   };
 }
