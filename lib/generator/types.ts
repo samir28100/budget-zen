@@ -67,6 +67,11 @@ export interface Recipe {
   batchFriendly: boolean;
   /** true si la recette demande un four. */
   oven: boolean;
+  /**
+   * Repas de fête petit budget : jamais tiré au sort dans une semaine normale, proposé seulement
+   * le 24 au soir, le 25, le 31 au soir et le 1er janvier (bouton « Le remplacer par… »).
+   */
+  festive?: boolean;
   ingredients: { id: string; qtyPerServing: number }[];
   steps: string[];
 }

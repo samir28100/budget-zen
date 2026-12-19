@@ -264,6 +264,10 @@ export function buildSuccess(
       });
     });
   });
+  // Midi avant soir dans chaque journée (un repas de fête peut être ajouté après coup).
+  for (const day of days) {
+    day.meals.sort((a, b) => Number(a.slot.meal === "dinner") - Number(b.slot.meal === "dinner"));
+  }
   const { groups: shoppingList, pantry } = buildShoppingList(
     plan.totals.needs,
     byId,

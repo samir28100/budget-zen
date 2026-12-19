@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { MenuGenerator } from "@/components/generator/menu-generator";
 import { Suspense } from "react";
 import { PriceDisclaimer } from "@/components/marketing/price-disclaimer";
-import { MenuCounter, VisitCounter } from "@/components/marketing/public-counters";
+import { MenuCounter, WeekMenuCounter } from "@/components/marketing/public-counters";
 import { SampleMenus } from "@/components/marketing/sample-menus";
 import { KitBlock } from "@/components/marketing/kit-block";
 import { PhilosophyIntro } from "@/components/marketing/philosophy-intro";
@@ -75,33 +75,6 @@ export default function HomePage() {
         }
       />
 
-      <section aria-labelledby="fin-de-mois-titre" className="container-zen pt-16">
-        <div className="bg-zen-cream relative rotate-[-0.6deg] rounded-sm p-6 shadow-[0_10px_30px_-12px_rgb(31_41_55/0.25)] sm:p-10">
-          {/* Le petit bout de scotch, pour l'effet « note collée sur le frigo ». */}
-          <span
-            aria-hidden
-            className="absolute -top-3 left-1/2 h-6 w-28 -translate-x-1/2 rotate-2 bg-white/70 shadow-sm"
-          />
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <p className="kicker">nouveau</p>
-              <h2 id="fin-de-mois-titre" className="mt-2 text-3xl sm:text-4xl">
-                Plus que 40 € et 10 jours avant la paie{"\u00a0"}?
-              </h2>
-              <p className="text-zen-ink mt-3 max-w-2xl">
-                Dis-moi ce qu'il reste dans tes placards. Je te sors les repas jusqu'au jour de la
-                paie, et la petite liste de ce qui manque. Rien de plus.
-              </p>
-            </div>
-            <Button asChild size="lg" className="shrink-0">
-              <Link href="/fin-de-mois">
-                Faire mon plan fin de mois <ArrowRight aria-hidden />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
       <PhilosophyIntro />
 
       <section aria-labelledby="menus-types" className="container-zen pb-16">
@@ -151,7 +124,7 @@ export default function HomePage() {
       <div className="container-zen pt-16">
         <KitBlock />
         <Suspense fallback={null}>
-          <VisitCounter className="mt-12 justify-center" />
+          <WeekMenuCounter className="mt-12 justify-center" />
         </Suspense>
       </div>
     </>

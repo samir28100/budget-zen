@@ -22,7 +22,7 @@ export async function GET(request: Request): Promise<Response> {
     });
   }
 
-  const { menus, visits } = await readCounts();
+  const { menus, visits, menusWeek } = await readCounts();
   const show = (n: number | null) => (n === null ? "indisponible" : formatCounter(n));
   const now = new Intl.DateTimeFormat("fr-FR", {
     dateStyle: "long",
@@ -49,7 +49,8 @@ export async function GET(request: Request): Promise<Response> {
 <h1>Compteurs du site</h1>
 <div class="row"><span>Visites</span><span class="n">${show(visits)}</span></div>
 <div class="row"><span>Menus générés</span><span class="n">${show(menus)}</span></div>
-<p>Chiffres en direct au ${now}. Sur le site public, ils restent cachés tant qu'ils sont sous 300.</p>
+<div class="row"><span>Menus des 7 derniers jours</span><span class="n">${show(menusWeek)}</span></div>
+<p>Chiffres en direct au ${now}. Sur le site public, le total des menus reste caché sous 300, et celui des 7 derniers jours sous 20 (il démarre à 0 le jour de la mise en ligne). Les visites ne sont plus affichées sur le site.</p>
 </body>
 </html>`;
 

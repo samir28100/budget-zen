@@ -2962,5 +2962,283 @@
       "Ajoute thon, maïs et tomates en dés.",
       "Assaisonne."
     ]
+  },
+  {
+    "id": "poulet-fete-ail-citron",
+    "name": "Poulet rôti à l'ail et au citron, pommes de terre fondantes et haricots verts",
+    "family": "volaille",
+    "minutes": 65,
+    "batchFriendly": false,
+    "oven": true,
+    "festive": true,
+    "ingredients": [
+      {
+        "id": "poulet-cuisses",
+        "qtyPerServing": 250
+      },
+      {
+        "id": "pommes-de-terre",
+        "qtyPerServing": 220
+      },
+      {
+        "id": "haricots-verts",
+        "qtyPerServing": 150
+      },
+      {
+        "id": "citron",
+        "qtyPerServing": 0.25
+      },
+      {
+        "id": "ail",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "herbes-provence",
+        "qtyPerServing": 0.5
+      },
+      {
+        "id": "huile-olive",
+        "qtyPerServing": 10
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Préchauffe le four à 200 °C. Coupe les pommes de terre en gros morceaux et le citron en quartiers.",
+      "Dans un grand plat, mets les cuisses de poulet, les pommes de terre, les gousses d'ail entières et les quartiers de citron. Arrose d'huile d'olive, sale, poivre et ajoute les herbes.",
+      "Enfourne 50 minutes en retournant à mi-cuisson, jusqu'à ce que la peau soit dorée et les pommes de terre fondantes.",
+      "Pendant ce temps, fais cuire les haricots verts 10 minutes à l'eau bouillante salée.",
+      "Écrase l'ail rôti dans le jus du plat et sers bien chaud."
+    ]
+  },
+  {
+    "id": "poulet-creme-champignons",
+    "name": "Poulet à la crème et aux champignons, riz et haricots verts",
+    "family": "volaille",
+    "minutes": 30,
+    "batchFriendly": false,
+    "oven": false,
+    "festive": true,
+    "ingredients": [
+      {
+        "id": "poulet-filet",
+        "qtyPerServing": 120
+      },
+      {
+        "id": "champignons",
+        "qtyPerServing": 125
+      },
+      {
+        "id": "creme",
+        "qtyPerServing": 50
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "beurre",
+        "qtyPerServing": 8
+      },
+      {
+        "id": "riz",
+        "qtyPerServing": 90
+      },
+      {
+        "id": "haricots-verts",
+        "qtyPerServing": 100
+      },
+      {
+        "id": "persil",
+        "qtyPerServing": 0.15
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Fais cuire le riz et, à côté, les haricots verts 10 minutes à l'eau bouillante salée.",
+      "Coupe le poulet en morceaux, émince l'oignon et les champignons.",
+      "Dans une poêle, fais dorer le poulet dans le beurre 5 minutes, puis réserve-le.",
+      "Dans la même poêle, fais revenir l'oignon et les champignons jusqu'à ce qu'ils rendent leur eau.",
+      "Remets le poulet, verse la crème, sale, poivre et laisse mijoter 5 minutes. Parsème de persil et sers avec le riz et les haricots."
+    ]
+  },
+  {
+    "id": "colin-fete-puree",
+    "name": "Colin sauce crème au citron, purée maison et épinards",
+    "family": "poisson",
+    "minutes": 35,
+    "batchFriendly": false,
+    "oven": false,
+    "festive": true,
+    "ingredients": [
+      {
+        "id": "colin",
+        "qtyPerServing": 130
+      },
+      {
+        "id": "creme",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "citron",
+        "qtyPerServing": 0.25
+      },
+      {
+        "id": "pommes-de-terre",
+        "qtyPerServing": 220
+      },
+      {
+        "id": "lait",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "beurre",
+        "qtyPerServing": 10
+      },
+      {
+        "id": "epinards",
+        "qtyPerServing": 150
+      },
+      {
+        "id": "muscade",
+        "qtyPerServing": 0.2
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Épluche les pommes de terre et fais-les cuire 20 minutes à l'eau salée.",
+      "Écrase-les avec le lait chaud, la moitié du beurre, du sel et une pointe de muscade.",
+      "Fais chauffer les épinards à la poêle avec le reste du beurre.",
+      "Fais cuire le colin 4 minutes de chaque côté à la poêle, à feu moyen.",
+      "Hors du feu, verse la crème et le jus du citron dans la poêle, mélange et nappe le poisson. Sers avec la purée et les épinards."
+    ]
+  },
+  {
+    "id": "tarte-fete-courge",
+    "name": "Tarte de fête à la butternut, champignons et emmental, salade verte",
+    "family": "galette-tarte",
+    "minutes": 60,
+    "batchFriendly": false,
+    "oven": true,
+    "festive": true,
+    "ingredients": [
+      {
+        "id": "pate-brisee",
+        "qtyPerServing": 0.35
+      },
+      {
+        "id": "courge",
+        "qtyPerServing": 180
+      },
+      {
+        "id": "champignons",
+        "qtyPerServing": 80
+      },
+      {
+        "id": "oeufs",
+        "qtyPerServing": 1.5
+      },
+      {
+        "id": "creme",
+        "qtyPerServing": 40
+      },
+      {
+        "id": "emmental",
+        "qtyPerServing": 35
+      },
+      {
+        "id": "muscade",
+        "qtyPerServing": 0.2
+      },
+      {
+        "id": "salade",
+        "qtyPerServing": 0.25
+      },
+      {
+        "id": "vinaigre",
+        "qtyPerServing": 3
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Préchauffe le four à 190 °C. Épluche la butternut, coupe-la en petits dés et fais-la cuire 10 minutes à la vapeur ou à l'eau.",
+      "Fais revenir les champignons émincés 5 minutes à la poêle.",
+      "Déroule la pâte dans un moule et pique le fond à la fourchette. Répartis la butternut et les champignons.",
+      "Bats les œufs avec la crème, la moitié de l'emmental, du sel, du poivre et la muscade. Verse sur les légumes et parsème du reste d'emmental.",
+      "Enfourne 35 minutes, jusqu'à ce que la tarte soit dorée. Sers avec la salade assaisonnée."
+    ]
+  },
+  {
+    "id": "curry-fete-courge",
+    "name": "Curry de fête à la butternut et aux pois chiches, lait de coco et riz",
+    "family": "legumineuses",
+    "minutes": 40,
+    "batchFriendly": false,
+    "oven": false,
+    "festive": true,
+    "ingredients": [
+      {
+        "id": "courge",
+        "qtyPerServing": 200
+      },
+      {
+        "id": "pois-chiches",
+        "qtyPerServing": 180
+      },
+      {
+        "id": "lait-coco",
+        "qtyPerServing": 60
+      },
+      {
+        "id": "oignons",
+        "qtyPerServing": 30
+      },
+      {
+        "id": "ail",
+        "qtyPerServing": 3
+      },
+      {
+        "id": "curry",
+        "qtyPerServing": 2
+      },
+      {
+        "id": "riz",
+        "qtyPerServing": 70
+      },
+      {
+        "id": "citron",
+        "qtyPerServing": 0.15
+      },
+      {
+        "id": "huile",
+        "qtyPerServing": 5
+      },
+      {
+        "id": "sel",
+        "qtyPerServing": 1
+      }
+    ],
+    "steps": [
+      "Épluche la butternut et coupe-la en cubes. Émince l'oignon et l'ail.",
+      "Dans une cocotte, fais revenir l'oignon et l'ail dans l'huile, puis ajoute le curry 1 minute.",
+      "Ajoute la butternut, le lait de coco et un verre d'eau. Laisse mijoter 20 minutes à couvert.",
+      "Ajoute les pois chiches égouttés et laisse chauffer 5 minutes. Sale et ajoute un filet de jus de citron.",
+      "Pendant ce temps, fais cuire le riz. Sers le curry bien chaud sur le riz."
+    ]
   }
 ]

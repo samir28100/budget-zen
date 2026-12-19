@@ -8,6 +8,9 @@ const {
   isMenuKind,
   isValidSeedKey,
   readCounts,
+  dayKey,
+  lastSevenDayKeys,
+  WEEK_THRESHOLD,
   recordVisit,
   restRunner,
   tcpRunner,
@@ -88,13 +91,15 @@ describe("recordMenu", () => {
       true,
     );
     expect(calls).toHaveLength(1);
-    const [cmd, , nKeys, seen, total, perKind, ttl] = calls[0].command;
+    const [cmd, , nKeys, seen, total, perKind, day, ttl, dayTtl] = calls[0].command;
     expect(cmd).toBe("EVAL");
-    expect(nKeys).toBe(3);
+    expect(nKeys).toBe(4);
     expect(seen).toBe("compteur:vu:semaine:abc");
     expect(total).toBe("compteur:menus");
     expect(perKind).toBe("compteur:menus:semaine");
+    expect(day).toMatch(/^compteur:menus:jour:\d{4}-\d{2}-\d{2}$/);
     expect(ttl).toBe(86400);
+    expect(dayTtl).toBe(8 * 86400);
     expect((calls[0].init.headers as Record<string, string>).Authorization).toBe("Bearer jeton");
   });
 
@@ -145,21 +150,48 @@ describe.skipIf(!process.env.REDIS_TEST_URL)("connexion directe REDIS_URL", () =
     expect(await recordMenu("semaine", "abc", { runner })).toBe(false);
     expect(await recordMenu("fin-de-mois", "abc", { runner })).toBe(true);
     expect(await recordVisit({ runner })).toBe(true);
-    expect(await readCounts({ runner })).toEqual({ menus: 2, visits: 1 });
+    expect(await readCounts({ runner })).toEqual({ menus: 2, visits: 1, menusWeek: 2 });
     expect(Number(await runner(["TTL", "compteur:vu:semaine:abc"]))).toBeGreaterThan(86000);
-    expect(await runner(["KEYS", "*"])).toHaveLength(6); // 2 marques « déjà vu », 3 totaux de menus, 1 total de visites
+    expect(Number(await runner(["TTL", dayKey(new Date())]))).toBeGreaterThan(8 * 86000);
+    expect(await runner(["KEYS", "*"])).toHaveLength(7); // 2 marques « déjà vu », 3 totaux de menus, 1 du jour, 1 total de visites
   });
 });
 
 describe("readCounts", () => {
-  it("lit les deux totaux en une seule requête", async () => {
-    const { calls, fetchImpl } = fakeRedis(["1248", "9876"]);
-    expect(await readCounts({ runner: restRunner(config, fetchImpl) })).toEqual({
+  it("lit les totaux et les 7 derniers jours en une seule requête", async () => {
+    const now = new Date("2026-12-19T12:00:00Z");
+    const { calls, fetchImpl } = fakeRedis(["1248", "9876", "5", "10", null, "3", "0", "1", "2"]);
+    expect(await readCounts({ runner: restRunner(config, fetchImpl), now })).toEqual({
       menus: 1248,
       visits: 9876,
+      menusWeek: 21,
     });
     expect(calls).toHaveLength(1);
-    expect(calls[0].command).toEqual(["MGET", "compteur:menus", "compteur:visites"]);
+    expect(calls[0].command).toEqual([
+      "MGET",
+      "compteur:menus",
+      "compteur:visites",
+      ...lastSevenDayKeys(now),
+    ]);
+  });
+
+  it("compte les jours à l'heure de Paris", () => {
+    expect(dayKey(new Date("2026-12-19T23:30:00Z"))).toBe("compteur:menus:jour:2026-12-20");
+    expect(lastSevenDayKeys(new Date("2026-12-19T12:00:00Z"))).toEqual([
+      "compteur:menus:jour:2026-12-19",
+      "compteur:menus:jour:2026-12-18",
+      "compteur:menus:jour:2026-12-17",
+      "compteur:menus:jour:2026-12-16",
+      "compteur:menus:jour:2026-12-15",
+      "compteur:menus:jour:2026-12-14",
+      "compteur:menus:jour:2026-12-13",
+    ]);
+  });
+
+  it("n'affiche les menus de la semaine qu'à partir de 20", () => {
+    expect(WEEK_THRESHOLD).toBe(20);
+    expect(counterToDisplay(19, WEEK_THRESHOLD)).toBeNull();
+    expect(counterToDisplay(42, WEEK_THRESHOLD)).toBe(42);
   });
 
   it("renvoie 0 quand rien n'a encore été compté", async () => {
@@ -167,6 +199,7 @@ describe("readCounts", () => {
     expect(await readCounts({ runner: restRunner(config, fetchImpl) })).toEqual({
       menus: 0,
       visits: 0,
+      menusWeek: 0,
     });
   });
 
@@ -176,7 +209,12 @@ describe("readCounts", () => {
     expect(await readCounts({ runner: restRunner(config, fetchImpl) })).toEqual({
       menus: null,
       visits: null,
+      menusWeek: null,
     });
-    expect(await readCounts({ runner: null })).toEqual({ menus: null, visits: null });
+    expect(await readCounts({ runner: null })).toEqual({
+      menus: null,
+      visits: null,
+      menusWeek: null,
+    });
   });
 });

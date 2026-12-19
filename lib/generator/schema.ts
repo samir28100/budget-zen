@@ -24,6 +24,8 @@ export const recipeSchema = z.object({
   batchFriendly: z.boolean(),
   /** true si la recette demande un four (gratin, quiche, rôti…). */
   oven: z.boolean(),
+  /** Repas de fête : proposé seulement les jours de fête, jamais dans une semaine normale. */
+  festive: z.boolean().optional(),
   ingredients: z.array(z.object({ id: z.string(), qtyPerServing: z.number().positive() })).min(1),
   steps: z.array(z.string().min(1)).min(1),
 });

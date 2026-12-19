@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
-import { ImageDown, Minus, Plus, Recycle, Shuffle, ShoppingCart } from "lucide-react";
-import type { Family, FullWeekOptions, GeneratorSuccess } from "@/lib/generator/types";
+import { BookOpen, ImageDown, Minus, Plus, Recycle, Shuffle, ShoppingCart } from "lucide-react";
+import type { Family, FullWeekOptions, GeneratorSuccess, Slot } from "@/lib/generator/types";
 import { catalog } from "@/lib/generator/data";
 import { householdRecipe } from "@/lib/generator/profiles";
 import { profileCounts, profileSummary } from "@/lib/generator/profile-counts";
@@ -12,15 +12,17 @@ import { coverage, weekView } from "@/lib/generator/week-extras";
 import { useStoredList } from "@/lib/local-store";
 import { encodeInput } from "@/lib/generator/code";
 import {
-  dishIndexForDay,
   editsOf,
-  festiveCandidate,
-  FESTIVE_RECIPES,
+  festiveIdeas,
+  festiveSlot,
   rebuildWeek,
   swapDish,
+  withFestive,
+  withoutFestive,
+  type FestiveChange,
   type WeekEdits,
 } from "@/lib/generator/adjust";
-import { feteOn, shortDate, upcomingWeek, weekRange } from "@/lib/fetes";
+import { feteMeal, feteOn, shortDate, upcomingWeek, weekRange } from "@/lib/fetes";
 import { formatPeople, formatQuantity } from "@/lib/format";
 import { formatEuros } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -34,6 +36,8 @@ const recipes = new Map(catalog.recipes.map((r) => [r.id, r]));
 const ingredients = new Map(catalog.ingredients.map((i) => [i.id, i]));
 const OWNED_KEY = "tlm-deja";
 const DAY_NAMES = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
+/** Libellé des restes de paquets entamés, identique dans le récap et la barre du budget. */
+const PANTRY_LABEL = "Reste dans tes placards";
 const DAY_LABELS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
 
 interface Props {
@@ -101,6 +105,10 @@ export function WeekResult({
 
   const [edits, setEdits] = useState<WeekEdits>(() => editsOf(base));
   const [attempts, setAttempts] = useState<number[]>(() => base.dishes.map(() => 0));
+  /** Repas de fête mis au menu, par jour (0 = lundi), pour pouvoir revenir au plat prévu. */
+  const [festiveChanges, setFestiveChanges] = useState<Record<number, FestiveChange>>({});
+  /** « Une autre idée » : décalage dans la liste des repas de fête possibles, par jour. */
+  const [ideaShift, setIdeaShift] = useState<Record<number, number>>({});
   const [selected, setSelected] = useState(0);
   const [notice, setNotice] = useState<string | null>(null);
   const [imageState, setImageState] = useState<"idle" | "working" | "error">("idle");
@@ -110,6 +118,8 @@ export function WeekResult({
 
   const result = useMemo(() => {
     const same =
+      !edits.groups &&
+      edits.recipeIds.length === base.dishes.length &&
       edits.recipeIds.every((id, i) => id === base.dishes[i]?.recipeId) &&
       edits.servings.every((s) => s === undefined);
     return same ? base : rebuildWeek(base, edits);
@@ -155,9 +165,13 @@ export function WeekResult({
   const portions = result.dishes.reduce((s, d) => s + d.servings, 0);
   const mealCount = result.days.reduce((n, d) => n + d.meals.length, 0);
   const shownTotal = useCountUp(view.total, animate);
-  const perPortion = portions > 0 ? view.mealsTotal / portions : 0;
-  const platePerPortion =
-    portions > 0 ? Math.max(0, view.mealsTotal - result.leftoverValue) / portions : 0;
+  // Part des paquets entamés comptée dans le total (baissée au prorata par « J'ai déjà »).
+  const mealsShare = result.total > 0 ? Math.min(1, view.mealsTotal / result.total) : 1;
+  const inPantry = result.leftoverValue * mealsShare;
+  const showPantry = inPantry >= 0.5;
+  // Chiffre principal : ce qui est vraiment mangé, par personne et par repas. Les restes de
+  // paquets (riz, pâtes…) restent dans les placards et sont annoncés à part.
+  const platePerPortion = portions > 0 ? Math.max(0, view.mealsTotal - inPantry) / portions : 0;
   const remaining = input.budget - view.total;
   const perLabel = input.children > 0 ? "par part et par repas" : "par personne et par repas";
   const mealsLabel =
@@ -182,16 +196,18 @@ export function WeekResult({
       ppp: meal.costPerServing,
       when: `${DAY_LABELS[first.day]} ${first.meal === "lunch" ? "midi" : "soir"}`,
       day: first.day,
+      order: slotOrder(first),
       color: DISH_COLORS[i % DISH_COLORS.length],
     };
   });
+  // Les cartes suivent l'ordre de la semaine (un repas de fête ajouté arrive à sa place).
+  const shownDishes = [...dishes].sort((a, b) => a.order - b.order);
   const minutes = dishes.reduce((s, d) => s + d.recipe.minutes, 0);
   const current = dishes[Math.min(selected, dishes.length - 1)];
   const storageKey = encodeInput(result.input);
 
   // Barre « Où vont tes X € » : chaque plat (au prorata), les paquets entamés, le reste de la
   // semaine, l'hygiène, ce qui reste. « J'ai déjà » baisse les plats au prorata.
-  const mealsShare = result.total > 0 ? Math.min(1, view.mealsTotal / result.total) : 1;
   const bar = [
     ...dishes.map((d) => ({
       label: d.recipe.name,
@@ -200,9 +216,9 @@ export function WeekResult({
       color: d.color.accent,
     })),
     {
-      label: "Paquets entamés",
-      short: "Paquets entamés",
-      amount: result.leftoverValue * mealsShare,
+      label: PANTRY_LABEL,
+      short: "Dans tes placards",
+      amount: inPantry,
       color: "rgb(255 255 255 / .22)",
     },
     {
@@ -221,27 +237,75 @@ export function WeekResult({
   ].filter((b) => b.amount > 0.005);
   const barScale = Math.max(input.budget, view.total);
 
-  // Jours de fête de la semaine.
-  const fetes = (dates ?? [])
-    .map((date, day) => ({ date, day, label: feteOn(date) }))
-    .filter((f): f is { date: Date; day: number; label: string } => !!f.label);
-  const festive = fetes.length > 0 ? fetes[fetes.length - 1] : null;
-  const festiveIndex = festive ? dishIndexForDay(result, festive.day) : -1;
-  const festiveId =
-    festiveIndex < 0
-      ? null
-      : FESTIVE_RECIPES.includes(edits.recipeIds[festiveIndex])
-        ? edits.recipeIds[festiveIndex]
-        : festiveCandidate(base, edits, festiveIndex);
-  const festiveOn = festiveIndex >= 0 && festiveId === edits.recipeIds[festiveIndex];
+  // Jours de fête de la semaine : le repas concerné (24 et 31 au soir, 25 et 1er à midi),
+  // le plat prévu, et une vraie idée de repas de fête qui tient dans le budget.
+  const fetes = useMemo(
+    () =>
+      (dates ?? []).flatMap((date, day) => {
+        const label = feteOn(date);
+        const prefer = feteMeal(date);
+        const slot = label && prefer ? festiveSlot(base, day, prefer) : null;
+        return label && slot ? [{ date, day, label, slot }] : [];
+      }),
+    [dates, base],
+  );
+  const festiveView = useMemo(
+    () =>
+      fetes.map((f, k) => {
+        const meal = result.days[f.day].meals.find((m) => m.slot.meal === f.slot.meal)!;
+        const change = festiveChanges[f.day] ?? null;
+        if (change) return { ...f, meal, change, idea: null, ideasCount: 0 };
+        const ideas = festiveIdeas(base, edits, f.slot);
+        // Le moins cher d'abord (une idée différente pour chaque jour de fête de la semaine) ;
+        // « Une autre idée » passe au suivant.
+        const idea = ideas.length > 0 ? ideas[(k + (ideaShift[f.day] ?? 0)) % ideas.length] : null;
+        return { ...f, meal, change, idea, ideasCount: ideas.length };
+      }),
+    [fetes, festiveChanges, ideaShift, base, edits, result],
+  );
+
+  function dishIndexOf(slot: Slot, groups = result.dishes.map((d) => d.slots)) {
+    return groups.findIndex((g) => g.some((s) => s.day === slot.day && s.meal === slot.meal));
+  }
+
+  function applyFestive(f: (typeof festiveView)[number]) {
+    if (!f.idea) return;
+    const { edits: next, change } = withFestive(base, edits, f.slot, f.idea.recipeId);
+    setEdits(next);
+    setFestiveChanges((c) => ({ ...c, [f.day]: change }));
+    setSelected(dishIndexOf(f.slot, next.groups ?? base.dishes.map((d) => d.slots)));
+    setNotice(null);
+  }
+
+  function undoFestive(f: (typeof festiveView)[number]) {
+    if (!f.change) return;
+    const next = withoutFestive(base, edits, f.change);
+    setEdits(next);
+    setFestiveChanges((c) => {
+      const copy = { ...c };
+      delete copy[f.day];
+      return copy;
+    });
+    setSelected(dishIndexOf(f.slot, next.groups ?? base.dishes.map((d) => d.slots)));
+  }
+
+  /** Affiche la recette d'un plat et y descend (sur mobile, elle est sous les cartes). */
+  function showRecipe(index: number) {
+    setSelected(index);
+    document.getElementById("fiche-plat")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   function changeDish(index: number) {
-    const next = swapDish(base, edits, index, attempts[index]);
+    const next = swapDish(base, edits, index, attempts[index] ?? 0);
     if (!next) {
       setNotice("Aucun autre plat ne tient dans ton budget pour ce repas.");
       return;
     }
-    setAttempts((a) => a.map((n, i) => (i === index ? n + 1 : n)));
+    setAttempts((a) => {
+      const copy = [...a];
+      copy[index] = (copy[index] ?? 0) + 1;
+      return copy;
+    });
     setEdits(next);
     setSelected(index);
     setNotice(
@@ -255,22 +319,109 @@ export function WeekResult({
     setEdits({ ...edits, servings });
   }
 
-  function applyFestive() {
-    if (festiveIndex < 0 || !festiveId) return;
-    const recipeIds = [...edits.recipeIds];
-    recipeIds[festiveIndex] = festiveOn ? base.dishes[festiveIndex].recipeId : festiveId;
-    setEdits({ ...edits, recipeIds });
-    setSelected(festiveIndex);
+  /** Bandeau du jour de fête, avec le repas de fête petit budget proposé ou mis au menu. */
+  function festiveBlock(f: (typeof festiveView)[number]) {
+    const when = `${DAY_LABELS[f.day]} ${f.date.getDate()} ${f.date.getMonth() === 0 ? "janvier" : "décembre"}, ${f.slot.meal === "lunch" ? "midi" : "soir"}`;
+    const moment = f.slot.meal === "lunch" ? "ce midi" : "ce soir";
+    const shownId = f.change ? f.meal.recipeId : f.idea?.recipeId;
+    const shown = shownId ? recipes.get(shownId) : undefined;
+    const delta = f.idea ? f.idea.total - result.total : 0;
+    return (
+      <div className="overflow-hidden rounded-3xl border-2 border-[#c0392b] bg-white">
+        <p className="bg-[#c0392b] px-4 py-2.5 text-lg font-bold text-white sm:px-5">
+          {f.label}
+          <span className="block text-sm font-semibold text-white/90">{when}</span>
+        </p>
+        <div className="flex flex-col gap-4 p-4 sm:p-5">
+          <p className="text-[15px]">
+            {f.change ? (
+              <>
+                <span className="font-bold">Au menu {moment} :</span> {f.meal.recipeName}, un repas
+                de fête petit budget, à {formatEuros(f.meal.costPerServing)} la part (prix estimé).
+                Le total et la liste de courses sont à jour.
+              </>
+            ) : (
+              <>
+                <span className="font-bold">Prévu {moment} :</span> {f.meal.recipeName}
+                {f.meal.isLeftover ? " (resservi)" : ""}.
+              </>
+            )}
+          </p>
+          {!f.change && f.idea && shown && (
+            <div className="bg-muted flex items-center gap-3 rounded-2xl p-3">
+              <Plate family={shown.family as Family} size={64} />
+              <p className="min-w-0 flex-1 text-[15px]">
+                <span className="text-zen-green-dark block text-xs font-bold tracking-wide uppercase">
+                  Idée de repas de fête
+                </span>
+                <span className="font-semibold">{shown.name}</span>
+                <span className="text-zen-ink block text-sm">
+                  {formatEuros(f.idea.costPerServing)} la part (prix estimé).{" "}
+                  {delta > 0.005
+                    ? `Avec les paquets entiers à acheter, ta semaine passe à ${formatEuros(f.idea.total)} (+${formatEuros(delta)}), sous ton budget de ${formatEuros(input.budget, 0)}.`
+                    : `Ta semaine reste à ${formatEuros(f.idea.total)}, sous ton budget de ${formatEuros(input.budget, 0)}.`}
+                </span>
+              </p>
+            </div>
+          )}
+          {!f.change && !f.idea && (
+            <p className="text-zen-ink text-sm">
+              {Object.keys(festiveChanges).length > 0
+                ? "Avec ton budget, pas de deuxième repas de fête possible cette semaine. Ton plat prévu reste au menu."
+                : "Aucun repas de fête de nos recettes ne tient dans ton budget avec tes réglages cette semaine. Ton plat prévu reste au menu."}
+            </p>
+          )}
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+            {f.change ? (
+              <>
+                <Button
+                  onClick={() => showRecipe(dishIndexOf(f.slot))}
+                  className="bg-[#c0392b] text-white hover:bg-[#a93226]"
+                >
+                  <BookOpen aria-hidden /> Voir la recette
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => undoFestive(f)}
+                  className="border-2 border-[#c0392b] text-[#c0392b] hover:bg-[#fbe9e7]"
+                >
+                  Revenir au plat prévu
+                </Button>
+              </>
+            ) : (
+              f.idea && (
+                <>
+                  <Button
+                    onClick={() => applyFestive(f)}
+                    className="h-auto min-h-11 bg-[#c0392b] py-2 whitespace-normal text-white hover:bg-[#a93226]"
+                  >
+                    Le remplacer par un repas de fête petit budget
+                  </Button>
+                  {f.ideasCount > 1 && (
+                    <Button
+                      variant="outline"
+                      onClick={() => setIdeaShift((x) => ({ ...x, [f.day]: (x[f.day] ?? 0) + 1 }))}
+                    >
+                      <Shuffle aria-hidden /> Une autre idée
+                    </Button>
+                  )}
+                </>
+              )
+            )}
+          </div>
+        </div>
+      </div>
+    );
   }
 
   async function saveImage() {
     setImageState("working");
     try {
       const { renderStory, shareOrDownload } = await import("@/lib/story-image");
-      const shown = dishes.slice(0, dishes.length > 7 ? 6 : 7);
+      const shown = shownDishes.slice(0, shownDishes.length > 7 ? 6 : 7);
       const blob = await renderStory({
         headline: formatEuros(result.total),
-        perPerson: `${formatEuros(perPortion)} ${perLabel}`,
+        perPerson: `${formatEuros(platePerPortion)} ${perLabel}`,
         details: `${mealCount} repas pour ${formatPeople(input.adults, input.children)} · ${dishes.length} plats à cuisiner`,
         dishes: shown.map((d) => ({
           when: d.when,
@@ -386,15 +537,19 @@ export function WeekResult({
                 className="text-5xl leading-none font-semibold tracking-tight tabular-nums sm:text-6xl"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                {formatEuros(perPortion)}
+                {formatEuros(platePerPortion)}
               </p>
               <p className="mt-2 text-base font-bold sm:text-lg">{perLabel}</p>
-              {result.leftoverValue >= 0.5 && (
-                <p className="mt-1 text-sm">
-                  Dont {formatEuros(platePerPortion)} dans l&apos;assiette. Le reste, ce sont les
-                  paquets entamés qui restent dans tes placards.
-                </p>
-              )}
+              <p className="mt-1 text-sm">
+                Tu dépenses {formatEuros(view.total)}.
+                {showPantry && (
+                  <>
+                    {" "}
+                    Dans ce montant, {formatEuros(inPantry)} restent dans tes placards (riz, pâtes,
+                    semoule…) pour la semaine suivante.
+                  </>
+                )}
+              </p>
               {input.children > 0 && (
                 <p className="mt-1 text-sm">Un enfant compte pour 0,6 part.</p>
               )}
@@ -447,7 +602,7 @@ export function WeekResult({
                 style={{
                   width: `${(b.amount / barScale) * 100}%`,
                   background: b.color,
-                  color: b.label === "Paquets entamés" ? "#fff" : "#1f2937",
+                  color: b.label === PANTRY_LABEL ? "#fff" : "#1f2937",
                 }}
               >
                 {b.amount / barScale >= 0.12 && (
@@ -479,10 +634,11 @@ export function WeekResult({
               </li>
             ))}
           </ul>
-          {result.leftoverValue >= 0.5 && (
+          {showPantry && (
             <p className="mt-3 text-sm text-white/85">
-              « Paquets entamés » : ce qui reste dans tes placards pour la semaine suivante (riz,
-              pâtes, semoule…).
+              « {PANTRY_LABEL} » : la partie des paquets que tu ne finis pas cette semaine (riz,
+              pâtes, semoule…). Elle est comptée dans tes {formatEuros(view.total)}, et sert la
+              semaine suivante.
             </p>
           )}
         </div>
@@ -511,7 +667,7 @@ export function WeekResult({
           </p>
         )}
         <ol className="-mx-4 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pt-1 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3 xl:grid-cols-5">
-          {dishes.map((d) => {
+          {shownDishes.map((d) => {
             const on = d.index === current.index;
             return (
               <li
@@ -521,7 +677,7 @@ export function WeekResult({
               >
                 <button
                   type="button"
-                  onClick={() => setSelected(d.index)}
+                  onClick={() => showRecipe(d.index)}
                   aria-pressed={on}
                   aria-label={`Voir la recette : ${d.recipe.name}`}
                   className="group flex flex-1 flex-col text-left"
@@ -552,6 +708,12 @@ export function WeekResult({
                         {formatEuros(d.ppp)} / part
                       </span>
                     </span>
+                    <span
+                      className={`mt-3 flex min-h-10 items-center justify-center gap-1.5 rounded-full text-sm font-bold ${on ? "bg-zen-ink text-white" : "bg-zen-mint text-zen-green-dark group-hover:bg-zen-mint/70"}`}
+                    >
+                      <BookOpen className="size-4" aria-hidden />
+                      {on ? "Recette affichée" : "Voir la recette"}
+                    </span>
                   </span>
                 </button>
                 <button
@@ -569,8 +731,9 @@ export function WeekResult({
 
       {/* 3. La recette du plat choisi */}
       <section
+        id="fiche-plat"
         aria-labelledby="recette"
-        className="shadow-lift grid overflow-hidden rounded-[1.75rem] bg-white md:grid-cols-[17rem_1fr] lg:grid-cols-[19rem_1fr_1fr]"
+        className="shadow-lift grid scroll-mt-20 overflow-hidden rounded-[1.75rem] bg-white md:grid-cols-[17rem_1fr] lg:grid-cols-[19rem_1fr_1fr]"
       >
         <div
           className="flex flex-col items-center justify-center gap-4 p-6"
@@ -730,41 +893,22 @@ export function WeekResult({
                     );
                   })}
                 </div>
+                {festiveView
+                  .filter((f) => f.day === day.day)
+                  .map((f) => (
+                    <div key={f.day} className="lg:hidden">
+                      {festiveBlock(f)}
+                    </div>
+                  ))}
               </li>
             );
           })}
         </ol>
-        {festive && festiveId && (
-          <div className="mt-4 flex flex-col gap-4 rounded-3xl border-2 border-[#c0392b] bg-white p-4 sm:flex-row sm:items-center sm:p-5">
-            <Plate family={recipes.get(festiveId)!.family as Family} size={72} />
-            <div className="flex-1">
-              <p className="text-sm font-bold tracking-wide text-[#c0392b] uppercase">
-                {DAY_LABELS[festive.day]} {festive.date.getDate()} · {festive.label}
-              </p>
-              <p className="mt-1 text-base">
-                {festiveOn ? (
-                  <>
-                    <span className="font-bold">C'est au menu :</span>{" "}
-                    {recipes.get(festiveId)!.name}, un repas de fête petit budget.
-                  </>
-                ) : (
-                  <>
-                    <span className="font-bold">Un repas de fête petit budget ?</span>{" "}
-                    {recipes.get(festiveId)!.name}, pour rester dans ton budget.
-                  </>
-                )}
-              </p>
-            </div>
-            <Button
-              onClick={applyFestive}
-              className={
-                festiveOn
-                  ? "border-2 border-[#c0392b] bg-white text-[#c0392b] hover:bg-[#fbe9e7]"
-                  : "bg-[#c0392b] text-white hover:bg-[#a93226]"
-              }
-            >
-              {festiveOn ? "Revenir au plat prévu" : "Le mettre au menu"}
-            </Button>
+        {festiveView.length > 0 && (
+          <div className="mt-4 hidden gap-4 lg:grid lg:grid-cols-2">
+            {festiveView.map((f) => (
+              <div key={f.day}>{festiveBlock(f)}</div>
+            ))}
           </div>
         )}
       </section>
@@ -823,4 +967,9 @@ function formatPortions(n: number) {
 /** Nom court pour les cases du planning et la barre du budget. */
 function shortName(name: string) {
   return name.split(/,| et | aux /)[0].trim();
+}
+
+/** Ordre d'un repas dans la semaine (lundi midi = 0, lundi soir = 1…). */
+function slotOrder(s: Slot) {
+  return s.day * 2 + (s.meal === "dinner" ? 1 : 0);
 }

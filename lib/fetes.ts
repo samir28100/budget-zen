@@ -2,11 +2,12 @@
  * Jours de fête affichés dans le planning de la semaine (« clin d'œil » + idée de repas de
  * fête petit budget). Dates fixes seulement : pas de calcul de Pâques ou de l'Ascension.
  */
-export const FETES: Record<string, string> = {
-  "12-24": "🎄 Réveillon de Noël",
-  "12-25": "🎄 Joyeux Noël",
-  "12-31": "🥂 Réveillon du Nouvel An",
-  "01-01": "🥂 Bonne année",
+export const FETES: Record<string, { label: string; meal: "lunch" | "dinner" }> = {
+  // Le 24 et le 31 : le repas du soir (réveillon). Le 25 et le 1er : le repas de midi.
+  "12-24": { label: "🎄 Réveillon de Noël", meal: "dinner" },
+  "12-25": { label: "🎄 Joyeux Noël", meal: "lunch" },
+  "12-31": { label: "🥂 Réveillon du Nouvel An", meal: "dinner" },
+  "01-01": { label: "🥂 Bonne année", meal: "lunch" },
 };
 
 /**
@@ -24,9 +25,18 @@ export function upcomingWeek(now: Date): Date[] {
   });
 }
 
+function feteKey(date: Date) {
+  return `${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
+/** « 🎄 Joyeux Noël », ou null si ce n'est pas un jour de fête. */
 export function feteOn(date: Date): string | null {
-  const key = `${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-  return FETES[key] ?? null;
+  return FETES[feteKey(date)]?.label ?? null;
+}
+
+/** Le repas de fête de ce jour-là (le soir du réveillon, le midi du 25 et du 1er). */
+export function feteMeal(date: Date): "lunch" | "dinner" | null {
+  return FETES[feteKey(date)]?.meal ?? null;
 }
 
 const dayMonth = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short" });
