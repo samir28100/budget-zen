@@ -150,3 +150,105 @@
     display: none !important;
   }
 }
+
+/* Feuille d'impression de la liste de courses (« Imprimer / PDF ») : cachée à l'écran. */
+.tlm-print-sheet {
+  display: none;
+}
+
+@media print {
+  html.tlm-print-list,
+  html.tlm-print-list body {
+    background: #fff !important;
+  }
+  html.tlm-print-list body > *:not(.tlm-print-sheet) {
+    display: none !important;
+  }
+  html.tlm-print-list .tlm-print-sheet {
+    display: block;
+    color: #1d2b25;
+    font-family: var(--font-sans);
+    font-size: 9.5pt;
+    line-height: 1.25;
+  }
+  .tlm-print-sheet h1 {
+    margin: 0 0 3mm;
+    font-family: var(--font-display, serif);
+    font-size: 17pt;
+    font-weight: 700;
+    color: #1f5c43;
+  }
+  .tlm-print-sheet .tlm-print-trip {
+    margin: 3mm 0 2mm;
+    font-size: 11pt;
+    font-weight: 700;
+  }
+  .tlm-print-sheet .tlm-print-cols {
+    columns: 2;
+    column-gap: 8mm;
+  }
+  .tlm-print-sheet section {
+    break-inside: avoid;
+    margin-bottom: 3.5mm;
+  }
+  .tlm-print-sheet h3 {
+    margin: 0 0 1mm;
+    padding-bottom: 0.6mm;
+    border-bottom: 0.4mm solid #1f5c43;
+    font-size: 9pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #1f5c43;
+  }
+  .tlm-print-sheet ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tlm-print-sheet li {
+    display: flex;
+    align-items: baseline;
+    gap: 2mm;
+    padding: 0.7mm 0;
+  }
+  .tlm-print-sheet .tlm-print-box {
+    flex: none;
+    width: 3.2mm;
+    height: 3.2mm;
+    border: 0.3mm solid #1d2b25;
+    border-radius: 0.6mm;
+    transform: translateY(0.4mm);
+  }
+  .tlm-print-sheet .tlm-print-name {
+    flex: 1;
+    font-weight: 600;
+  }
+  .tlm-print-sheet .tlm-print-qty {
+    flex: none;
+    max-width: 45%;
+    text-align: right;
+    color: #4a5a53;
+  }
+  .tlm-print-sheet .tlm-print-total {
+    margin: 2mm 0 0;
+    padding-top: 2mm;
+    border-top: 0.4mm solid #1d2b25;
+    font-size: 12pt;
+    font-weight: 700;
+  }
+  .tlm-print-sheet footer {
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    margin-top: 5mm;
+    font-size: 9pt;
+    font-weight: 600;
+    color: #1f5c43;
+  }
+  .tlm-print-sheet .tlm-print-note {
+    margin-left: auto;
+    font-weight: 400;
+    color: #4a5a53;
+  }
+}
