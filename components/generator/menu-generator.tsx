@@ -254,11 +254,14 @@ export function MenuGenerator({ intro, aside }: Props) {
           <div className="mt-10">
             {result.ok ? (
               <WeekResult
+                key={`${encodeInput(result.input)}`}
                 result={result}
+                animate
                 actions={
                   <>
                     <Button
-                      variant="accent"
+                      variant="outline"
+                      className="border-white/40 bg-transparent text-white hover:bg-white/10"
                       onClick={() => run({ ...result.input, seed: randomSeed() })}
                     >
                       <RefreshCw aria-hidden /> Générer une autre semaine
