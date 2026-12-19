@@ -1,9 +1,10 @@
 import { catalog as defaultCatalog } from "./data";
 import { computeTotals } from "./cost";
-import { groupServings } from "./compose";
+import { groupServings, tripOf } from "./compose";
 import { allowedRecipes } from "./filter";
 import { buildSuccess, servingsOnDay } from "./index";
-import { withBigAppetite } from "@/lib/nutrition";
+import { householdRecipe } from "./profiles";
+import { pricedCatalog } from "./stores";
 import type { Catalog, GeneratorSuccess, Recipe, Slot } from "./types";
 
 /**
@@ -43,20 +44,23 @@ export function editsOf(result: GeneratorSuccess): WeekEdits {
 export function rebuildWeek(
   base: GeneratorSuccess,
   edits: WeekEdits,
-  catalog: Catalog = defaultCatalog,
+  baseCatalog: Catalog = defaultCatalog,
 ): GeneratorSuccess {
+  const catalog = pricedCatalog(baseCatalog, base.input.store);
   const byId = new Map(catalog.ingredients.map((i) => [i.id, i]));
   const recipesById = new Map(catalog.recipes.map((r) => [r.id, r]));
   const groups = base.dishes.map((d) => d.slots);
   const slotServings = (slot: Slot) => servingsOnDay(base.input, slot.day);
-  // Même réglage « gros appétit » que generateWeek, sinon une semaine retouchée le perdrait.
+  // Mêmes profils (gros appétit, sportif) que generateWeek, sinon une semaine retouchée les perdrait.
   const recipes = edits.recipeIds
     .map((id) => recipesById.get(id)!)
-    .map((r) => (base.input.bigAppetite ? withBigAppetite(r) : r));
+    .map((r) => householdRecipe(r, base.input, byId));
   const servings = groups.map((g, i) => edits.servings[i] ?? groupServings(g, slotServings));
   const totals = computeTotals(
-    recipes.map((recipe, i) => ({ recipe, servings: servings[i] })),
+    recipes.map((recipe, i) => ({ recipe, servings: servings[i], trip: tripOf(groups[i]) })),
     byId,
+    {},
+    { twoTrips: base.input.smallFridge },
   );
   return buildSuccess(
     base.input,

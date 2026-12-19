@@ -111,10 +111,13 @@ export function MenuPdf({ result, url }: { result: GeneratorSuccess; url: string
               <Text style={s.aisleLabel}>{eur(g.subtotal)}</Text>
             </View>
             {g.lines.map((l) => (
-              <View key={l.ingredientId} style={s.line}>
+              <View key={`${l.ingredientId}-${l.trip ?? 0}`} style={s.line}>
                 <View style={s.box} />
                 <View style={s.lineName}>
-                  <Text>{t(l.name)}</Text>
+                  <Text>
+                    {t(l.name)}
+                    {l.trip === 1 ? " (courses du jeudi)" : ""}
+                  </Text>
                   <Text style={s.small}>
                     {l.packs} × {t(l.packLabel)} · utilisé : {t(formatQuantity(l.needed, l.unit))}
                   </Text>

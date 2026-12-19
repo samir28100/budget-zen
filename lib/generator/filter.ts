@@ -15,7 +15,7 @@ export function recipeDiet(recipe: Recipe, byId: Map<string, Ingredient>) {
 
 export function allowedRecipes(
   catalog: Catalog,
-  input: Pick<GeneratorInput, "constraints" | "mode">,
+  input: Pick<GeneratorInput, "constraints" | "mode" | "noFreezer">,
 ): Recipe[] {
   const byId = new Map(catalog.ingredients.map((i) => [i.id, i]));
   return catalog.recipes.filter((r) => {
@@ -27,6 +27,9 @@ export function allowedRecipes(
     if (input.constraints.porkFree && !diet.porkFree) return false;
     if (input.constraints.lactoseFree && !diet.lactoseFree) return false;
     if (input.constraints.noOven && r.oven) return false;
+    // Pas de congélateur : pas de surgelés (un sachet entamé ne se garde pas) et rien à congeler.
+    if (input.noFreezer && r.ingredients.some((l) => byId.get(l.id)!.aisle === "surgeles"))
+      return false;
     if (input.mode === "express" && r.minutes > EXPRESS_MAX_MINUTES) return false;
     if (input.mode === "batch" && !r.batchFriendly) return false;
     return true;

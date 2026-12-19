@@ -36,6 +36,14 @@ ne la respecte pas.
 **Gros appétit** : féculents et légumes secs × 1,25 (de 200 à 250 g cuits, haut de la fourchette
 GEM-RCN). Le reste ne change pas, et le prix est recalculé avec les mêmes paquets.
 
+**Sportif** : protéines de la portion × 1,1 / 0,83 ≈ 1,33 (Anses : référence adulte 0,83 g/kg/j ;
+Afssa 2007, résumé par le Cerin en 2011 : sportif d'endurance entraîné ≈ 1,1 g/kg/j). Le
+supplément vient des sources les moins chères (légumes secs, œufs, poulet, thon) ou d'un fromage
+blanc nature (Ciqual 19646). Détail recette par recette : `docs/generateur-retours-utilisateurs.md`.
+
+**Profils par adulte** : avec 1 sportif + 1 normal, chaque ligne de la recette est la moyenne des
+deux profils, pondérée par les portions de la semaine (enfants : portion normale × 0,6).
+
 **Affichage** : aucune calorie n'est affichée. Une mention discrète renvoie vers `/portions`.
 
 ## Données manquantes ou approchées

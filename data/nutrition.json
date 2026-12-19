@@ -693,6 +693,19 @@
         "fiber": 0.0
       }
     },
+    "fromage-blanc": {
+      "group": "laitage",
+      "ciqual": {
+        "code": "19646",
+        "name": "Fromage blanc, nature, 2-3% MG",
+        "group": "produits laitiers frais et alternatives végétales"
+      },
+      "per100g": {
+        "kcal": 75.7,
+        "protein": 7.28,
+        "fiber": 0.019
+      }
+    },
     "pate-brisee": {
       "group": "feculent-pain",
       "ciqual": {
